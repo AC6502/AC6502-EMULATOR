@@ -6,7 +6,7 @@ Cartridge fixtures
 `tools/make-fixtures.js` and checked in CI by `npm run fixtures:check`.
 
 They are the **shared oracle** for the Flash Cart rollout: this emulator's
-mapper, the 6502-PICOCALC port, 6502-DEV's DB Emulator and `6502-flash` itself
+mapper, the 6502-PICOCALC port, 6502-DEV's DB Controller and `6502-flash` itself
 all check against these files rather than against each other, which is the only
 way four independent implementations of the same contract end up agreeing rather
 than sharing a bug. The contract they test is 6502-VCS `PLAN.md` §§1–4.

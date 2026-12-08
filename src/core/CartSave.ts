@@ -3,7 +3,7 @@
  *
  * **6502-VCS `PLAN.md` §4** is the normative copy and specifies this container
  * byte for byte, because the Flash Helper's host tool, this emulator, the
- * PicoCalc port and the DB Emulator all read and write it. The reference
+ * PicoCalc port and 6502-DEV's DB Controller all read and write it. The reference
  * implementation is `Firmware/FH Programmer/host/src/sav.js`; `sample.sav` in
  * `src/tests/fixtures/cart/` is the shared oracle.
  *
