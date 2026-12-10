@@ -650,7 +650,7 @@ describe('wait.for', () => {
   })
 
   /**
-   * The regression that shipped in 3.2.1 and broke two 6502-DOCS samples.
+   * The regression that shipped in 3.2.1 and broke two AC6502-DOCS samples.
    *
    * A harness waits for one thing, then waits for the next, and builds its
    * transcript out of what each call returned. When 3.2.1 cut `output` at the
@@ -857,7 +857,7 @@ describe('wait.for', () => {
 
   /**
    * The other half of that rule, and the bug it was written for
-   * (6502-EMULATOR#1): "continue" only means continue to a caller that has been
+   * (AC6502-EMULATOR#1): "continue" only means continue to a caller that has been
    * told what it is continuing from. A one-shot client arms a watchpoint, makes
    * the machine trigger it, and then asks to run on and be told about the next
    * stop — but the stop it wanted has already fired, unwitnessed, and for a

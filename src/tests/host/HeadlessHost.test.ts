@@ -103,7 +103,7 @@ describe('HeadlessHost', () => {
     })
 
     /**
-     * A breakpoint that never fires must not change the run (6502-EMULATOR#2).
+     * A breakpoint that never fires must not change the run (AC6502-EMULATOR#2).
      *
      * This is the bug as it was found: a paste into BASIC behaved differently
      * depending on whether *any* exec breakpoint was armed, even one at an

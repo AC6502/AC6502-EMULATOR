@@ -24,6 +24,6 @@ make -C samples/vdp-modes run      # and run it in this repository's emulator
 | [vdp-font/](vdp-font/) | the built-in font of VDP-SPEC draft 0.5: as reset installs it, reloaded by `FONT`, and loaded where `L0PAT` points |
 | [flash-cart/](flash-cart/) | a 128K banked cartridge: three banks read through one window, and a byte the cartridge programs into its own flash |
 
-These are *not* the AC6502 sample programs. Those live in the `6502-DOCS`
+These are *not* the AC6502 sample programs. Those live in the `AC6502-DOCS`
 repository, are what the documentation walks through, and are built and checked
 there. What is here exists to be booted by a test.

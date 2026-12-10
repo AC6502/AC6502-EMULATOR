@@ -268,7 +268,7 @@ taps are attached only while a watchpoint exists.
 breakpoint changes how the run loop is driven, not when anything happens in
 emulated time: a run with a breakpoint that never fires is cycle-for-cycle the
 run without it, down to the cycle each byte of a paste reaches the ACIA. It was
-not always so — see 6502-EMULATOR#2, where one unreached breakpoint moved every
+not always so — see AC6502-EMULATOR#2, where one unreached breakpoint moved every
 chunk boundary and decided whether a race in EhBASIC crashed.
 
 ### reg

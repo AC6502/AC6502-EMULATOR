@@ -383,7 +383,7 @@ export class BankedCart {
    * `$E000–$FFFF` is the fixed region and ignores the register entirely;
    * `$C000–$DFFF` is the window. Selecting the absent U2 reads open bus, which
    * every emulator in the rollout models as `$FF` — a deliberate simplification,
-   * recorded in 6502-DOCS `ACCURACY.md`.
+   * recorded in AC6502-DOCS `ACCURACY.md`.
    */
   read(address: number, cycle: number = Infinity): number {
     if (address >= BankedCart.FIXED) {

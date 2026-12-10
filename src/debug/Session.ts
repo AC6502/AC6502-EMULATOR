@@ -109,7 +109,7 @@ export class Session {
    * resuming past it would wait for a stop that never comes. A debugger that
    * has just been handed that stop and says the same thing is asking the first.
    * So the stop carries a mark, set when it is emitted and cleared the moment a
-   * client is told. (6502-EMULATOR#1.)
+   * client is told. (AC6502-EMULATOR#1.)
    */
   private stopUnreported = false
 
@@ -400,7 +400,7 @@ export class Session {
    * so arming a breakpoint that never fires used to shift when each pasted byte
    * reached the ACIA, and with it when its IRQ landed. A debugger that changes
    * the timing of the program it is watching is not much of a debugger.
-   * (6502-EMULATOR#2.)
+   * (AC6502-EMULATOR#2.)
    *
    * A budget that runs out mid-instruction leaves it mid-instruction, exactly as
    * the fast path's `runCycles` does; the next chunk finishes it. Only a stop

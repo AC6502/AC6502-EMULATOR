@@ -10,7 +10,7 @@ import type { KeyCap } from '../../renderer/src/keyboard/layout'
 /**
  * The on-screen board against the board it is a picture of.
  *
- * Two documents in 6502-DOCS are the source — `assets/keyboard/keyboard-layout.json`
+ * Two documents in AC6502-DOCS are the source — `assets/keyboard/keyboard-layout.json`
  * for where the caps are and what is printed on them, and
  * `docs/reference/keyboard-matrix.md` for what each switch sends — and the table
  * in `keyboard/layout.ts` is a transcription of both. What a transcription gets

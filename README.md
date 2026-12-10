@@ -16,8 +16,8 @@ just start typing) and the machine is audible.
 The same build also ships an `embed.html` page for putting a machine in an
 `<iframe>` on your own site — see [Embedding](#embedding).
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> [The emulator chapter](https://acwright.github.io/6502-DOCS/using/emulator) is the tutorial half of this README.
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
+> [The emulator chapter](https://docs.ac6502.org/using/emulator) is the tutorial half of this README.
 
 > **3.0 adds a second video card.** The **TMS9918A** of 2.x is still here, unchanged,
 > and is still the default. Beside it is the **6502-PICOVDP** of
@@ -98,8 +98,8 @@ Because the emulator captures all keystrokes as emulated keyboard input, a norma
 
 The **⌨** button raises the board's own keyboard: the same 67 keys in the same
 places at the same widths as the hardware, taken from
-[the keyboard chapter](https://acwright.github.io/6502-DOCS/using/keyboard) and
-[the keyboard matrix](https://acwright.github.io/6502-DOCS/reference/keyboard-matrix).
+[the keyboard chapter](https://docs.ac6502.org/using/keyboard) and
+[the keyboard matrix](https://docs.ac6502.org/reference/keyboard-matrix).
 
 Presses go in as USB HID codes, so the machine cannot tell it from a real
 keyboard: Shift and Ctrl go down and up around the key rather than being resolved
@@ -610,8 +610,8 @@ Exit codes: `0` ran to completion, `1` usage or load error, `2` timed out,
 ### Install
 
 ```sh
-git clone https://github.com/acwright/6502-EMULATOR.git
-cd 6502-EMULATOR
+git clone https://github.com/AC6502/AC6502-EMULATOR.git
+cd AC6502-EMULATOR
 npm install
 ```
 
@@ -684,7 +684,7 @@ brew install cc65      # macOS; apt-get install cc65 on Debian/Ubuntu
 They run as a separate Jest project (`jest.conformance.cjs`) and a separate CI job,
 so `npm test` stays fast. **Anything that touches `src/core/CPU.ts` should be run
 past `npm run test:conformance` before it is committed, and the same change made in
-the [KIMULATOR](https://github.com/acwright/6502-KIMulator) project** — the two
+the [KIMULATOR](https://github.com/AC6502/AC6502-KIMULATOR) project** — the two
 copies of the file are kept byte-identical. The whole thing takes about ten seconds
 once the data is on disk.
 
@@ -893,7 +893,7 @@ Electron renderer, and in a browser tab.
 - [docs/AGENTS.md](docs/AGENTS.md) — driving the emulator from an agent or a test script
 - [docs/DEBUG-PROTOCOL.md](docs/DEBUG-PROTOCOL.md) — the debug protocol reference
 - [examples/](examples/) — worked examples that CI runs
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site, whose sample harness drives this CLI
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site, whose sample harness drives this CLI
 
 
 ## Architecture

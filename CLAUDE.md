@@ -37,10 +37,10 @@ instruction of extra latency. That test pins current behaviour on purpose; if yo
 fix it, that test is what should change, and read its comment first — the fix has
 snapshot-format and debugger-stepping consequences.
 
-## The CPU core is shared with 6502-KIMULATOR
+## The CPU core is shared with AC6502-KIMULATOR
 
 `src/core/CPU.ts` and `src/tests/W65C02S.test.ts` are kept **byte-identical** with
-the copies in the sibling `6502-KIMULATOR` repository, along with
+the copies in the sibling `AC6502-KIMULATOR` repository, along with
 `src/tests/Interrupts.test.ts`, `src/tests/conformance/`, `jest.conformance.cjs` and
 `scripts/fetch-conformance-tests.mjs`. A CPU fix in one is a CPU fix in both — make
 the change in both places and run both test suites, or the two machines drift.

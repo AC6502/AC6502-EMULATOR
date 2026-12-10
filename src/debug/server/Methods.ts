@@ -1564,7 +1564,7 @@ export function createMethods(target: DebugTarget): MethodTable {
       // next stop has already missed the one it wanted, and for a one-off write
       // there is no next one: it would wait out its whole timeout while the
       // answer sat in front of it. So an unreported stop is answered instead of
-      // resumed. (6502-EMULATOR#1.)
+      // resumed. (AC6502-EMULATOR#1.)
       if (wantStop && !session.isRunning) {
         const paused: StopReason = { kind: 'paused' }
         const retained: StopReason | undefined = mode

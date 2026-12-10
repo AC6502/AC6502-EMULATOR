@@ -9,9 +9,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/acwright/6502-Emulator.git"
+    "url": "https://github.com/AC6502/AC6502-EMULATOR.git"
   },
-  "homepage": "https://github.com/acwright/6502-Emulator",
+  "homepage": "https://github.com/AC6502/AC6502-EMULATOR",
   "license": "MIT",
   "main": "./out/main/index.js",
   "desktopName": "ac6502-emulator.desktop",

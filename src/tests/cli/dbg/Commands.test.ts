@@ -375,7 +375,7 @@ describe('wait command', () => {
    * once the caller has been told what it is continuing from. A watchpoint that
    * fired between two `6502 dbg` processes has been told to nobody, and for a
    * one-off write there is no next stop to wait for, so this used to time out
-   * (6502-EMULATOR#1).
+   * (AC6502-EMULATOR#1).
    */
   it('--stopped --run answers with a stop nobody has been told about', async () => {
     program(session, 0xc000, 0xa9, 0x01, 0x8d, 0x00, 0x03) // LDA #$01; STA $0300
@@ -447,7 +447,7 @@ describe('send command', () => {
   })
 
   /**
-   * The DOCS case that found this (6502-EMULATOR bug 21): a pattern matching
+   * The DOCS case that found this (AC6502-EMULATOR bug 21): a pattern matching
    * mid-line while the machine keeps printing. The transcript holds everything
    * received — cutting it at the match would take the rest of the chunk away
    * from a caller that just concatenates what each call returns — and

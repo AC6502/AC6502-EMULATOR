@@ -177,7 +177,7 @@ describe('Storage (Compact Flash in IDE Mode)', () => {
     })
   })
 
-  describe('As a real card does (6502-EMULATOR#3)', () => {
+  describe('As a real card does (AC6502-EMULATOR#3)', () => {
     const readStatus = (card: Storage): number => card.read(0x07)
 
     it('reads $50 when ready: RDY and DSC', () => {

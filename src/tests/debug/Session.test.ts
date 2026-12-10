@@ -144,7 +144,7 @@ describe('Session', () => {
 
   /**
    * A breakpoint that never fires must not change the program it is watching
-   * (6502-EMULATOR#2).
+   * (AC6502-EMULATOR#2).
    *
    * The instrumented run loop used to step whole instructions, so a chunk ran
    * past its budget by up to one instruction and every later chunk boundary

@@ -19,7 +19,7 @@ import type { KeyCap } from '../../renderer/src/keyboard/layout'
  * repo claims will happen. If any one of the three is a transcription away from
  * the other two, this is where it shows up rather than under someone's thumb.
  *
- * 6502-KIMULATOR has no keyboard controller to check against — it puts `code`
+ * AC6502-KIMULATOR has no keyboard controller to check against — it puts `code`
  * on the wire directly — so this test is this repo's alone. Its copy of
  * `KeyboardLayout.test.ts` is the shared one.
  */
