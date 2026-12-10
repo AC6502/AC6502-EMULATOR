@@ -379,7 +379,7 @@ echoed the next character, so `SerialChrout` spun on a TDRE that never set and
 the machine stopped answering. That is what the board does, and it was the
 firmware's bug.
 
-**Neither bundled ROM does any more.** 6502-BIOS `v1.6` (`BIOS.bin`) and
+**Neither bundled ROM does any more.** AC6502-BIOS `v1.6` (`BIOS.bin`) and
 `v2.0.2` (`BIOS2.bin`) lower RTS around each byte sent, decline to send while
 the input buffer is over its high mark rather than reopen the gate, never lap
 the input ring, and read the data register only when a byte is really there.
@@ -594,7 +594,7 @@ snapshot: taken with the tms9918a video card; this machine has picovdp — relau
 
 So a version 1 snapshot from 2.7.0, which bundled BIOS 1.6, restores on
 `--vdp tms9918a` once it is given the 1.6 it was taken on: that 1.6 has been
-rebuilt three times since (6502-BIOS `27bd4e0`, `f858890` and the `v1.6` tag as
+rebuilt three times since (AC6502-BIOS `27bd4e0`, `f858890` and the `v1.6` tag as
 it now stands), and the bundled `BIOS.bin` is the newest of those, so without
 `--rom` it needs `force`.
 `src/tests/fixtures/BIOS-1.6-emulator-2.7.0.bin` is the original image. One from

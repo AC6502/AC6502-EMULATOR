@@ -746,7 +746,7 @@ describe('Snapshot', () => {
 
       /**
        * The BIOS 1.6 it was saved against. The bundled 1.6 has since been
-       * rebuilt three times (6502-BIOS `27bd4e0`, BASIC lowers RTS as it reads;
+       * rebuilt three times (AC6502-BIOS `27bd4e0`, BASIC lowers RTS as it reads;
        * `f858890`, the serial output path drops RTS around each byte; and the
        * `v1.6` tag as it stands, which adds the ring, IRQ and flooded-console
        * fixes the bench turned up), which a snapshot rightly refuses to restore

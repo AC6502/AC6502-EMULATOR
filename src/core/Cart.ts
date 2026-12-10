@@ -1,7 +1,7 @@
 /**
  * Cartridges: the flat 32K ROM cart, and the banked flash cart.
  *
- * The contract implemented here is **6502-VCS `PLAN.md` §§1–3**, which is the
+ * The contract implemented here is **AC6502-VCS `PLAN.md` §§1–3**, which is the
  * normative copy: three emulators and one programmer have to agree bit for bit,
  * so the rules live in that plan rather than in any one implementation. The
  * section markers below (`§2`, `§3`) cite it.

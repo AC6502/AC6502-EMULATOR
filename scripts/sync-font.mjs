@@ -97,7 +97,7 @@ function render(bytes, { commit, sha256 }) {
  * Font \`$00\` (VDP-SPEC §7): CP437, 6 × 8. 256 glyphs of 8 row bytes, glyph *n*
  * at offset *n* × 8, b7 the leftmost pixel and b1:0 always 0.
  *
- * The same bytes 6502-BIOS v1.x keeps at \`$B800\` (\`Chars.asm\`); the card
+ * The same bytes AC6502-BIOS v1.x keeps at \`$B800\` (\`Chars.asm\`); the card
  * writes them to \`$0800\` at reset and on a \`FONT\` command.
  */
 export const FONT_6X8_CP437: Uint8Array = Uint8Array.from([

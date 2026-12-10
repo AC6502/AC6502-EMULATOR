@@ -72,7 +72,7 @@ const USB_HID_TO_ASCII: { [key: number]: number } = {
  * The firmware's matrixMap: each matrix position's base ASCII code, letters in
  * capitals. $FF is a switch that types nothing (CAPS, META, ALT, FN), $FE a
  * modifier (SHIFT at row 5 column 4, CTRL at row 7 column 0). Copied from the
- * AB Controller (6502-ACE `Firmware/AB Controller/src/main.cpp`), which the
+ * AB Controller (AC6502-ACE `Firmware/AB Controller/src/main.cpp`), which the
  * COB's KEH Controller and the VCS's IB Controller share.
  */
 const MATRIX_MAP: readonly (readonly number[])[] = [

@@ -2,9 +2,9 @@
  * The serial cards an R6551 sits on, and where each of its modem-control
  * inputs comes from.
  *
- * Read out of the schematics: `6502-COB/Hardware/Serial Card/Rev 1.0`,
- * `6502-COB/Hardware/Serial Card Pro/Rev 1.0` and
- * `6502-ACE/Hardware/ACE Board/Rev 1.1`. A pin whose net reaches the DB-9
+ * Read out of the schematics: `AC6502-COB/Hardware/Serial Card/Rev 1.0`,
+ * `AC6502-COB/Hardware/Serial Card Pro/Rev 1.0` and
+ * `AC6502-ACE/Hardware/ACE Board/Rev 1.1`. A pin whose net reaches the DB-9
  * through the level shifter is `cable`; one tied off is `ground`; one on a
  * 1×3 header is `jumper`, and the jumper picks one of the other two.
  *
@@ -20,8 +20,8 @@
  * `ACIA.dataTerminalReady`).
  *
  * Every jumper has been fitted at ground on every board built, which is also
- * what the emulator did before it modelled any of this (6502-COB `09988ca`,
- * 6502-ACE `b181f70`). Ground is asserted, so a card with its jumpers there
+ * what the emulator did before it modelled any of this (AC6502-COB `09988ca`,
+ * AC6502-ACE `b181f70`). Ground is asserted, so a card with its jumpers there
  * behaves exactly as one with the lines tied off.
  *
  * This is the hardware, not a menu. Which cards an app offers is the app's

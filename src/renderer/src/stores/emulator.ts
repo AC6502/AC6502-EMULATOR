@@ -217,7 +217,7 @@ export const useEmulatorStore = defineStore('emulator', () => {
    * Insert a cartridge over $C000-$FFFF and reset so it takes its own vectors.
    *
    * `save` is a flash cart's overlay: where it belongs, and what is already
-   * there. 6502-VCS `PLAN.md` §4 — the bytes are laid over the image in memory
+   * there. AC6502-VCS `PLAN.md` §4 — the bytes are laid over the image in memory
    * and the `.crt` is never touched. A save that belongs to a different build
    * of the cart is reported in `loadWarning`, exactly where a bad image size is
    * reported, and the cart starts without it; the file is left alone.
@@ -319,7 +319,7 @@ export const useEmulatorStore = defineStore('emulator', () => {
   }
 
   /**
-   * The five cartridge sizes of 6502-VCS `PLAN.md` §1, refused in the same
+   * The five cartridge sizes of AC6502-VCS `PLAN.md` §1, refused in the same
    * shape and the same place a wrong-sized ROM is.
    *
    * Until 3.4 this was one size, and everything else was the message below.

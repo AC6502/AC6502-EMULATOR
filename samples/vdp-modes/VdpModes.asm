@@ -37,7 +37,7 @@
 ; =============================================================================
 ;   The machine
 ; =============================================================================
-;   Declared here rather than pulled in from `6502.inc` in the 6502-CRT
+;   Declared here rather than pulled in from `6502.inc` in the AC6502-CRT
 ;   template: this repository is the emulator, not the assembly toolchain, and
 ;   six symbols are cheaper to read than a vendored copy of the whole include.
 

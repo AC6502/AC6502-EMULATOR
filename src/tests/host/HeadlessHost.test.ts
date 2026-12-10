@@ -280,7 +280,7 @@ describe('HeadlessHost', () => {
       /**
        * **This was a real BIOS bug, and these two cases used to assert it.**
        *
-       * Until 6502-BIOS `v1.6` and `v2.0.1`, the IRQ handler raised RTS —
+       * Until AC6502-BIOS `v1.6` and `v2.0.1`, the IRQ handler raised RTS —
        * command register `$01`, TIC `00` — when `INPUT_BUFFER` reached `$F0`
        * bytes, and nothing lowered it again before the next character went out.
        * On a real R6551 TIC `00` turns the transmitter off as well as raising

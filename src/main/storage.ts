@@ -154,7 +154,7 @@ export class StorageService {
   // ── Flash cart saves ───────────────────────────────────────────────────────
 
   /**
-   * Write a flash cart's `.sav` overlay beside its `.crt` (6502-VCS
+   * Write a flash cart's `.sav` overlay beside its `.crt` (AC6502-VCS
    * `PLAN.md` §4).
    *
    * The path comes from the renderer because that is where the cartridge was

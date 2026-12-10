@@ -1,15 +1,15 @@
 Cartridge fixtures
 ==================
 
-**These four files are not maintained here.** They are byte copies of 6502-VCS
+**These four files are not maintained here.** They are byte copies of AC6502-VCS
 `Firmware/FH Programmer/host/test/fixtures/`, generated there by
 `tools/make-fixtures.js` and checked in CI by `npm run fixtures:check`.
 
 They are the **shared oracle** for the Flash Cart rollout: this emulator's
-mapper, the 6502-PICOCALC port, 6502-DEV's DB Controller and `6502-flash` itself
+mapper, the 6502-PICOCALC port, AC6502-DEV's DB Controller and `6502-flash` itself
 all check against these files rather than against each other, which is the only
 way four independent implementations of the same contract end up agreeing rather
-than sharing a bug. The contract they test is 6502-VCS `PLAN.md` §§1–4.
+than sharing a bug. The contract they test is AC6502-VCS `PLAN.md` §§1–4.
 
 A change there is a change here. `src/tests/Cart.test.ts` quotes the checksums,
 so a stale copy fails rather than passing quietly against the wrong bytes.
@@ -54,9 +54,9 @@ emulator can boot what the Helper will burn.
 `sample.sav`
 ------------
 
-A three-sector overlay against `banked-128K.crt`, in the container of 6502-VCS
+A three-sector overlay against `banked-128K.crt`, in the container of AC6502-VCS
 `PLAN.md` §4: sectors 0, 28 and 29, deliberately non-contiguous. Sectors 28 and
-29 are bank 14, the highest usable bank, where the 6502-CRT template tells a
+29 are bank 14, the highest usable bank, where the AC6502-CRT template tells a
 cartridge to keep its saves.
 
 It carries the image's size and CRC-32, which is what stops a save being laid

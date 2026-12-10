@@ -3,7 +3,7 @@
  *
  * Every machine in the family is drawn, built and tested at 1 MHz. 2 MHz is an
  * ACE Rev 1.1's PHI2 SELECT option, at the builder's risk: on the bench
- * (6502-ACE, 2026-11-11) an ACE read its RAM clean at 2 MHz with the Hitachi
+ * (AC6502-ACE, 2026-11-11) an ACE read its RAM clean at 2 MHz with the Hitachi
  * HM62256LP-70 at U7 that its parts list now orders (2026-11-28), on the
  * 74HC00 at U14, where an Alliance AS6C62256 misread. No other machine is
  * cleared for it. So the emulator offers it as a Setting with a note beside

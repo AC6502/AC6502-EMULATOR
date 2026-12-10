@@ -285,7 +285,7 @@ export class Machine {
   }
 
   /**
-   * Insert a cartridge. The image's length picks the mapper (6502-VCS
+   * Insert a cartridge. The image's length picks the mapper (AC6502-VCS
    * `PLAN.md` §1 rule 2); any other length is dropped and leaves whatever was
    * in the slot alone, rather than half-loading.
    */
@@ -515,7 +515,7 @@ export class Machine {
   private writeBus(address: number, data: number): void {
     switch(true) {
       // $C000-$DFFF is flash WEB, $E000-$FFFF latches the bank register
-      // (6502-VCS PLAN.md §2). On a flat ROM cart both do nothing, so a legacy
+      // (AC6502-VCS PLAN.md §2). On a flat ROM cart both do nothing, so a legacy
       // cartridge behaves exactly as it did before this case existed.
       case (this.cart !== undefined && address >= Cart.CODE && address <= Cart.END):
         this.cart.write(address, data, this.cycles)

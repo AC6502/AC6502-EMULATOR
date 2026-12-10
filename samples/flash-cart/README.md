@@ -16,9 +16,9 @@ make run            # run it in this repository's emulator
 | `three-banks` | three lines of text, each read from a different 8 KB bank at the same forty addresses |
 | `self-programmed` | a byte programmed into the save bank by a JEDEC sequence, and read back off the chip |
 
-The contract it is built against is **6502-VCS `PLAN.md` §§1–3**, which is the
+The contract it is built against is **AC6502-VCS `PLAN.md` §§1–3**, which is the
 normative copy; `flash-cart.cfg` is a byte copy of that project's
-`6502-128K.cfg`, so what is booted here is what the 6502-CRT template builds.
+`6502-128K.cfg`, so what is booted here is what the AC6502-CRT template builds.
 
 Three banks, one window
 -----------------------
@@ -48,7 +48,7 @@ Writing to itself
 -----------------
 
 The second screen runs the JEDEC program sequence of §3 against bank `$0E`,
-which is where 6502-CRT's template tells a cartridge to keep its saves — the
+which is where AC6502-CRT's template tells a cartridge to keep its saves — the
 highest usable bank on a 128K part, and flash sector 28. It reads `$C000` before
 and after and prints both, so the screen says what came *off the chip* rather
 than what the routine believed it wrote:

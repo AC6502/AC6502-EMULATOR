@@ -66,7 +66,7 @@ const basicProgram = Uint8Array.from([
   0x00, 0x00, // end marker
 ])
 
-/** The 6502-PRG stub (10 SYS 2060) followed by four bytes of machine code. */
+/** The AC6502-PRG stub (10 SYS 2060) followed by four bytes of machine code. */
 const prgImage = Uint8Array.from([
   0x0a, 0x08, 0x0a, 0x00, 0xa5, 0x32, 0x30, 0x36, 0x30, 0x00, // line 10
   0x00, 0x00, // end marker at $080A

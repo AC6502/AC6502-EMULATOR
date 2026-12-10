@@ -84,7 +84,7 @@ the same forty addresses in three different 8 KB banks, so a bank read wrong is
 a line that says the wrong number; its second checkpoint is a byte the cartridge
 programmed into its own flash and then read back off the chip, from a routine
 running in RAM because a busy chip answers instruction fetches too. Nothing
-about the VDP is new in it, which is the point — it measures 6502-VCS
+about the VDP is new in it, which is the point — it measures AC6502-VCS
 `PLAN.md` §§2–3 with the card held still. (On BIOS 1.x every fixture booted through
 `InitCharacters`, which copied the same 2,048 bytes to `$0800` first; BIOS 2.0's
 `KernalInit` uploads no character set, and `vdp-modes/` loads its own with

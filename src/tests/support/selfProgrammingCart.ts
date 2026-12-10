@@ -104,7 +104,7 @@ class Asm {
  * `$00` holds the byte to program and `$01` the bank to program it in, so that
  * `PROG` is one routine called twice rather than two copies of the JEDEC
  * sequence. The unlock writes go to banks 2 and 1, which is where CPU `$D555`
- * and `$CAAA` translate to flash `$5555` and `$2AAA` (6502-VCS `PLAN.md` §3).
+ * and `$CAAA` translate to flash `$5555` and `$2AAA` (AC6502-VCS `PLAN.md` §3).
  */
 function ramRoutine(): Uint8Array {
   const a = new Asm(RAM_ROUTINE)

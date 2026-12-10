@@ -41,7 +41,7 @@ const POLL_CYCLES = 50_000
 const MAX_WAIT_CYCLES = 20_000_000
 
 /**
- * The 6502-PRG template's startup stub (`10 SYS 2060`) followed by machine code
+ * The AC6502-PRG template's startup stub (`10 SYS 2060`) followed by machine code
  * at $080C that immediately returns to BASIC. The end-of-program marker sits at
  * $080A, so a line-chain walk stops well short of the real end of the image.
  */
@@ -469,7 +469,7 @@ describe('JOY() reads the joystick through the settle wait (§5.6)', () => {
  * spins. See `ACIA.transmitterEnabled`.
  *
  * **The chip fact is what these hold, and it has not changed.** What has
- * changed is the ROM underneath them. The 1.6 bundled here is now 6502-BIOS
+ * changed is the ROM underneath them. The 1.6 bundled here is now AC6502-BIOS
  * tag `v1.6`, where `SerialChrout` lowers RTS around every byte it sends, so
  * the firmware no longer leaves TIC `00` standing while it wants to transmit
  * and the second transcript no longer reproduces from BASIC: on the bench, with
@@ -522,7 +522,7 @@ describe('TIC 00 turns the transmitter off (bench test, 2026-09-17)', () => {
   it('no longer hangs BASIC, because SerialChrout lowers RTS around each byte', () => {
     const h = new Harness().boot()
 
-    // The bench transcript on 6502-BIOS 27bd4e0 stopped here, mid-reply, with
+    // The bench transcript on AC6502-BIOS 27bd4e0 stopped here, mid-reply, with
     // the machine ignoring CR and Ctrl-C. On the v1.6 tag the reply completes.
     const reply = h.attempt(`POKE ${SC_CMD},1`)
     expect(reply).toContain(`POKE ${SC_CMD},1`)

@@ -64,7 +64,7 @@ deadlocked on a long paste over the serial console.
 
 `v1.8` and `v2.2.0` are the same three changes:
 
-- **A `GOTO` or `GOSUB` typed at the prompt runs the program** (6502-BIOS issue
+- **A `GOTO` or `GOSUB` typed at the prompt runs the program** (AC6502-BIOS issue
   #3). It used to print `OK` and run nothing.
 - **The RTC probe clears a DS1501's Crystal Select bit** (issue #4), which
   powers up undefined and, set, runs the clock slow.

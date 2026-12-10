@@ -57,7 +57,7 @@ export type StorageDelta =
  * 0xEF: Set Features (accepted but not implemented)
  *
  * It follows a real card, and the SD controller firmware that answers as one
- * (6502-COB `Firmware/SCP Controller/core/ata.c`, `identify.c`): ready reads
+ * (AC6502-COB `Firmware/SCP Controller/core/ata.c`, `identify.c`): ready reads
  * $50 (RDY and DSC); a count of 0 moves 256 sectors; a command written during
  * a transfer ends it with ABRT; IDENTIFY's word 0 is $848A, its strings put the
  * first character of each pair in the high byte, and words 7–8 are the card's

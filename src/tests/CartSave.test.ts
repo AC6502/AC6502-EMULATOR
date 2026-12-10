@@ -17,7 +17,7 @@ import {
 } from '../core/CartSave'
 
 // The shared oracle again; see fixtures/cart/README.md. `sample.sav` is the
-// container 6502-VCS's host tool wrote, and the only proof that this reader and
+// container AC6502-VCS's host tool wrote, and the only proof that this reader and
 // that writer agree.
 const fixture = (name: string): Uint8Array =>
   new Uint8Array(readFileSync(join(__dirname, 'fixtures', 'cart', name)))
@@ -44,7 +44,7 @@ const programByte = (cart: BankedCart, address: number, value: number): void => 
 
 describe('the .sav container', () => {
 
-  // 6502-VCS PLAN.md §4 states this header byte for byte, because four
+  // AC6502-VCS PLAN.md §4 states this header byte for byte, because four
   // implementations have to agree on it without talking to each other.
   test('lays its header out as the plan does', () => {
     const img = image()
@@ -61,7 +61,7 @@ describe('the .sav container', () => {
     expect(sav.length).toBe(SAVE_HEADER_SIZE + SAVE_RECORD_SIZE)
   })
 
-  test('reads the fixture 6502-VCS wrote', () => {
+  test('reads the fixture AC6502-VCS wrote', () => {
     const save = decodeSave(fixture('sample.sav'))
     expect(save.version).toBe(1)
     expect(save.imageSize).toBe(0x20000)
@@ -189,7 +189,7 @@ describe('a cart and its overlay', () => {
   test('records the sector a program touched, and only that one', () => {
     const img = image()
     const cart = cartFromImage(img) as BankedCart
-    setBank(cart, 14) // where the 6502-CRT template keeps its saves
+    setBank(cart, 14) // where the AC6502-CRT template keeps its saves
     programByte(cart, 0xC000, 0x00)
 
     const sectors = overlayFor(img, cart)

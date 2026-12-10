@@ -9,7 +9,7 @@ import {
 } from '../support/selfProgrammingCart'
 
 /**
- * The renderer's end of 6502-VCS `PLAN.md` §4: a cartridge goes in with
+ * The renderer's end of AC6502-VCS `PLAN.md` §4: a cartridge goes in with
  * whatever it had programmed last time, and what it programs this time comes
  * back out on eject, on the next cartridge, and on quit.
  *

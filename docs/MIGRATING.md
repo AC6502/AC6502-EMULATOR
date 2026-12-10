@@ -39,12 +39,12 @@ The short version:
   different ROM: they hold BIOS 1.6, and the PICOVDP now boots 2.0. Relaunch with
   `--rom` naming the same 1.6 image, or restore with `force`. **The bundled
   `BIOS.bin` is no longer that image:** 1.6 has been rebuilt three times since
-  3.1.1 (6502-BIOS `27bd4e0`, `f858890` and the `v1.6` tag as it now stands, all
+  3.1.1 (AC6502-BIOS `27bd4e0`, `f858890` and the `v1.6` tag as it now stands, all
   serial flow-control fixes), and a snapshot is matched on the ROM, not the
   version string, which has said `v1.6` throughout.
   `src/tests/fixtures/BIOS-1.6-emulator-2.7.0.bin` is the 1.6 that 2.7.0 through
   3.1.1 shipped.
-- **`BIOS2.bin` moved from 6502-BIOS `v2.0` to `v2.0.1` and, in 3.2.0, to
+- **`BIOS2.bin` moved from AC6502-BIOS `v2.0` to `v2.0.1` and, in 3.2.0, to
   `v2.0.2`** — the flow-control fixes on the 2.x line, then the border a first
   `COLOR` asks for. A PICOVDP snapshot taken against either earlier image needs
   `force` or a `--rom` naming it. The version string has said `v2.0` throughout,

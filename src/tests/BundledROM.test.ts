@@ -15,7 +15,7 @@
  * from the web build — and from the end-to-end tests in BIOS.test.ts, which read
  * the renderer copy and would go on passing.
  *
- * Both are build artifacts of 6502-BIOS and are never edited here —
+ * Both are build artifacts of AC6502-BIOS and are never edited here —
  * assets/roms/README.md names the tag each was taken from. The digests below are
  * that record made executable, and they matter more than usual for 1.x: `v1.6`
  * has been reissued in place several times, with the same banner every time, so
@@ -30,14 +30,14 @@ const ROOT = join(__dirname, '../..')
 const ROMS = [
   {
     file: 'BIOS.bin',
-    // 6502-BIOS tag v1.8 (932021a429bf2c9cdc3a9cbd6a974bef9268e183) — the 1.x line: 1.7, plus a
+    // AC6502-BIOS tag v1.8 (932021a429bf2c9cdc3a9cbd6a974bef9268e183) — the 1.x line: 1.7, plus a
     // direct GOTO that runs, the DS1501's Crystal Select bit cleared, and the serial mirror
     sha256: '0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51',
     banner: /6502 BIOS v1\.\d+/
   },
   {
     file: 'BIOS2.bin',
-    // 6502-BIOS tag v2.2.0 (1603ed1b7316a27b5b29ec894a181cf7ff1ac4fd) — v2.1.0, plus the same three changes as 1.8
+    // AC6502-BIOS tag v2.2.0 (1603ed1b7316a27b5b29ec894a181cf7ff1ac4fd) — v2.1.0, plus the same three changes as 1.8
     sha256: 'ff71d4182e9810932205645383e831dc50f5c2f84edeec5512dc42f351b62181',
     banner: /AC6502 BIOS v2\.\d+/
   }

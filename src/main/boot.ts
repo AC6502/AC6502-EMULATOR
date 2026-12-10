@@ -69,7 +69,7 @@ export async function readBootPayload(config: BootConfig): Promise<BootPayload> 
   const rom = config.rom ? await media(config.rom, 'ROM') : undefined
   const cart = config.cart ? await media(config.cart, 'cartridge') : undefined
 
-  // The `.sav` beside the `.crt` (6502-VCS PLAN.md §4). A missing one is the
+  // The `.sav` beside the `.crt` (AC6502-VCS PLAN.md §4). A missing one is the
   // ordinary first run and not an error, so unlike everything else here it is
   // read without collecting a failure: the path is what the renderer needs
   // either way, since that is where this session's writes will go.

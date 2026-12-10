@@ -180,7 +180,7 @@ export interface BankedCartState {
   bank: number
   /**
    * What the cart has programmed into itself since it was loaded, as a base64
-   * `.sav` container (6502-VCS `PLAN.md` §4) — absent when it has programmed
+   * `.sav` container (AC6502-VCS `PLAN.md` §4) — absent when it has programmed
    * nothing, which is every cart that does not write to its own flash.
    *
    * The container rather than a bare run of sectors because it already says

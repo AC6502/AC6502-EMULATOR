@@ -26,7 +26,7 @@ import {
 export class UsageError extends Error {}
 
 /**
- * 6502-VCS `PLAN.md` §1 rules 2 and 3, applied to a file about to be loaded.
+ * AC6502-VCS `PLAN.md` §1 rules 2 and 3, applied to a file about to be loaded.
  *
  * Rule 2 — the size picks the mapper — makes anything but the five legal
  * lengths an error, and it is raised here rather than left to `loadCart`'s

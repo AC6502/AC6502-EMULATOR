@@ -12,7 +12,7 @@ import {
   describeCartSize
 } from '../core/Cart'
 
-// The shared oracle. These four files come from 6502-VCS
+// The shared oracle. These four files come from AC6502-VCS
 // `Firmware/FH Programmer/host/test/fixtures/`; see fixtures/cart/README.md.
 const fixture = (name: string): Uint8Array =>
   new Uint8Array(readFileSync(join(__dirname, 'fixtures', 'cart', name)))
@@ -54,7 +54,7 @@ const unlock = (cart: BankedCart, cycle = Infinity): void => {
 
 describe('fixtures', () => {
   // If one of these moves, every other repository checking against these files
-  // has to be told. They are quoted in 6502-VCS PLAN.md and in the ROLLOUT.
+  // has to be told. They are quoted in AC6502-VCS PLAN.md and in the ROLLOUT.
   test('carry the published checksums', () => {
     expect(crc32hex(fixture('legacy.crt'))).toBe('98a4e0fd')
     expect(crc32hex(fixture('legacy-512K.crt'))).toBe('bdaa7346')

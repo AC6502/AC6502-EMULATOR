@@ -352,7 +352,7 @@ gate on a prompt.
 
 **Both bundled BIOSes are safe to paste into.** With flow control on, a long
 program pasted into BASIC arrives whole; with it off, lines are lost to overrun
-and the machine stays up. That is 6502-BIOS `v1.6` (`BIOS.bin`, the TMS9918A's)
+and the machine stays up. That is AC6502-BIOS `v1.6` (`BIOS.bin`, the TMS9918A's)
 and `v2.0.2` (`BIOS2.bin`, the PICOVDP's), which are what is bundled.
 
 It used to deadlock, and a machine running an older ROM still will. Raising RTS

@@ -74,7 +74,7 @@ export interface AppApi {
      *
      * The only cartridge write there is. The `.crt` itself is opened read-only
      * by every host in this repository and has no IPC channel at all, which is
-     * 6502-VCS `PLAN.md` §4's requirement expressed as an absence.
+     * AC6502-VCS `PLAN.md` §4's requirement expressed as an absence.
      */
     saveCartSave(path: string, data: Uint8Array): Promise<void>
   }

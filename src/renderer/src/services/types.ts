@@ -41,7 +41,7 @@ export interface IPersistenceService {
 }
 
 /**
- * Where one cartridge's flash overlay is kept (6502-VCS `PLAN.md` §4).
+ * Where one cartridge's flash overlay is kept (AC6502-VCS `PLAN.md` §4).
  *
  * A path when the cartridge came from one — `<stem>.sav` beside the `.crt`, so
  * that `6502-flash merge` can find it. A CRC-32 when it did not, which is every

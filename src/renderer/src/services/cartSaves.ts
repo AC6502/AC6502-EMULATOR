@@ -4,7 +4,7 @@ import type { ICartSaveService, CartSaveTarget } from './types'
 /**
  * Where a flash cart's `.sav` overlay is kept, per host.
  *
- * 6502-VCS `PLAN.md` §4 gives each host its own answer — the desktop and the
+ * AC6502-VCS `PLAN.md` §4 gives each host its own answer — the desktop and the
  * CLI put the file beside the `.crt`, the web build keys it by the image's
  * CRC-32 — but the container is the same bytes either way, so this is the only
  * part that differs and the store does not have to know which it got.

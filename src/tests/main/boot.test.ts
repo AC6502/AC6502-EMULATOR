@@ -101,7 +101,7 @@ describe('readBootPayload', () => {
 })
 
 /**
- * 6502-VCS `PLAN.md` §4's sidecar, on the one path where main has a filename to
+ * AC6502-VCS `PLAN.md` §4's sidecar, on the one path where main has a filename to
  * find it by. Everything here is about the `.crt` staying untouched: main reads
  * a `.sav` beside it, and never writes either.
  */

@@ -15,7 +15,7 @@ import {
 } from '../support/selfProgrammingCart'
 
 /**
- * 6502-VCS `PLAN.md` §4 through the CLI: a cartridge programs its own flash,
+ * AC6502-VCS `PLAN.md` §4 through the CLI: a cartridge programs its own flash,
  * the writes land in a `.sav` beside the image, and **the `.crt` is never
  * touched**.
  *

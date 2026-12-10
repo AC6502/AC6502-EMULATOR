@@ -188,7 +188,7 @@ Raw machine code with no BASIC stub belongs in the **BIN** row with an explicit 
 - Default: 19200 8-N-1 (matches the real machine's boot configuration). Serial is not connected on startup.  
 - **The port is the far end of the emulated machine's cable** — where a terminal or another computer would plug into the board — not a terminal for a real board. The machine does the handshake itself: its RTS drives the port's RTS line, and the port's CTS, DCD and DSR reach the card's pins wherever a jumper connects them to the cable. The port opens with no flow control of this computer's own, which would fight the machine for the RTS line. Before 3.3 the port had its own **Flow Control** setting; it is gone, and a settings file that has it is migrated once, keeping everything else.  
 - **Serial card** (both builds, saved) is the machine's end of the cable: the **ACE**'s own R6551 (the default), the COB's **Serial Card** or its **Serial Card Pro**, and the jumpers that card has — `CTS EN` on the ACE and the Serial Card, `DCD EN` on the ACE, `DCD Select` on the Pro. At **Ground**, where every board is built, the pin is always asserted and the far end cannot reach it; that is the default, and the machine every earlier version emulated. At **Cable** the far end drives it: CTS dropped stops the transmitter, and DCD dropped turns the receiver off and loses what arrives. With `CTS EN` on the cable and a far end that is not asserting CTS the machine looks dead — no banner, no echo — until CTS comes back, and then everything arrives; that is what the board does. With no port connected the lines are held asserted. Moving a jumper is not a power cycle.  
-- **Terminal honours RTS** (both builds, saved) is the far end's manners, for when it has none of its own: on by default, as a terminal set up for the board should be. Bytes the port delivers wait on its side of the cable while the machine holds the ACIA's RTS high, and go in order when it drops. Off is a terminal that ignores RTS: bytes go regardless, a long paste can overrun the BIOS's buffer, and whatever arrives while the ACIA's receiver is off is lost. It is `--peer-rts` on the command line (formerly `--[no-]flow-control`, which still works). A settings file from 3.1.1 or earlier is migrated to on once, because those versions saved the old default with any other change. With it on, a long paste into BASIC arrives whole on **both** bundled ROMs; with it off, lines are lost to overrun and neither hangs. The deadlock that used to make a long paste unsafe — raising RTS turns the R6551's transmitter off, so the next echo waits for good — is fixed from 6502-BIOS `v1.6` (`BIOS.bin`) and `v2.0.1` (`BIOS2.bin`) on, and what ships here is `v1.6` and `v2.0.2`.
+- **Terminal honours RTS** (both builds, saved) is the far end's manners, for when it has none of its own: on by default, as a terminal set up for the board should be. Bytes the port delivers wait on its side of the cable while the machine holds the ACIA's RTS high, and go in order when it drops. Off is a terminal that ignores RTS: bytes go regardless, a long paste can overrun the BIOS's buffer, and whatever arrives while the ACIA's receiver is off is lost. It is `--peer-rts` on the command line (formerly `--[no-]flow-control`, which still works). A settings file from 3.1.1 or earlier is migrated to on once, because those versions saved the old default with any other change. With it on, a long paste into BASIC arrives whole on **both** bundled ROMs; with it off, lines are lost to overrun and neither hangs. The deadlock that used to make a long paste unsafe — raising RTS turns the R6551's transmitter off, so the next echo waits for good — is fixed from AC6502-BIOS `v1.6` (`BIOS.bin`) and `v2.0.1` (`BIOS2.bin`) on, and what ships here is `v1.6` and `v2.0.2`.
 
 **CF Card**  
 - Electron: **Select…** opens a file dialog; the chosen `.img` or `.bin` is loaded into the emulator immediately and persisted across restarts. When a custom image is selected, an **✕** button reverts to the default image (the selected file is left untouched on disk).  
@@ -418,7 +418,7 @@ Two commands read the register a banked cart is otherwise invisible without —
 
 `samples/flash-cart/` is a worked cartridge: three banks drawn through one
 window, and a byte it programs into its own flash and reads back. The normative
-rules for all of this are 6502-VCS `PLAN.md` §§1–4, and
+rules for all of this are AC6502-VCS `PLAN.md` §§1–4, and
 [docs/handoff/6502-VCS.md](docs/handoff/6502-VCS.md) is what this emulator
 guarantees against them.
 
@@ -553,7 +553,7 @@ reachable from every page the user has open. See
   a terminal.
 - **A long paste into BASIC is safe on both bundled ROMs.** It once was not:
   raising RTS turns the R6551's transmitter off (below), so firmware that raised
-  it and then echoed a character waited for good — on the board as here. 6502-BIOS
+  it and then echoed a character waited for good — on the board as here. AC6502-BIOS
   `v1.6` (`BIOS.bin`) and `v2.0.1` (`BIOS2.bin`) fix it, and `v1.6` and `v2.0.2`
   are what is bundled: the serial output path lowers RTS around each byte, declines to send
   at all while the input buffer is over its high mark, never laps the input ring,
@@ -886,8 +886,8 @@ Electron renderer, and in a browser tab.
 
 - [AC6502 Hardware](https://github.com/AC6502/AC6502-ACE) — the real machine, and the index of the whole family
 - [6502 BIOS](https://github.com/AC6502/AC6502-BIOS) — firmware source; the bundled ROM is built from it
-- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-CRT](https://github.com/AC6502/AC6502-CRT) — templates for programs and cartridges; both have a `make run` that launches this app
-- [6502-ASM](https://github.com/AC6502/AC6502-ASM) / [6502-BAS](https://github.com/AC6502/AC6502-BAS) — example programs and BASIC listings to run
+- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — templates for programs and cartridges; both have a `make run` that launches this app
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) / [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — example programs and BASIC listings to run
 - [cffs](https://github.com/AC6502/AC6502-CFFS) — builds the CompactFlash images the CF card accepts
 - [bastok](https://github.com/AC6502/AC6502-BASTOK) — tokenizes BASIC listings into the `.prg` images the program loader accepts
 - [docs/AGENTS.md](docs/AGENTS.md) — driving the emulator from an agent or a test script
@@ -960,11 +960,11 @@ card, so its video and graphics chapters, colour tables and the Graphics II and
 Multicolor samples still run as written. They will move to the PICOVDP once the
 firmware is confirmed working and the family moves to it. [docs/handoff/6502-DOCS.md](docs/handoff/6502-DOCS.md) lists what needs to
 change there. [docs/handoff/6502-BIOS.md](docs/handoff/6502-BIOS.md) is the
-matching list for the Kernal, which 6502-BIOS 2.x has since built; what is live
+matching list for the Kernal, which AC6502-BIOS 2.x has since built; what is live
 in it now is how a changed BIOS comes back here.
 
 **The `-1M` flash cart has not met silicon.** Two chips are modelled and
-6502-CRT lays the second out after the fixed bank; both pass their own tests and
+AC6502-CRT lays the second out after the fixed bank; both pass their own tests and
 neither has been burnt. [docs/handoff/6502-VCS.md](docs/handoff/6502-VCS.md) is what this
 emulator guarantees to the hardware and where it stops short of it.
 

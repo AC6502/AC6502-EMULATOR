@@ -5,7 +5,7 @@
 ; =============================================================================
 ;   A 131,072-byte AC6502 Flash Cart (SST39SF010A) that draws two screens and
 ;   then stops. It is the golden fixture for everything the 32K cart cannot
-;   reach, which is to say for 6502-VCS `PLAN.md` §§2-3.
+;   reach, which is to say for AC6502-VCS `PLAN.md` §§2-3.
 ;
 ;     1s   three-banks      three lines of text, each read out of a different
 ;                           8 KB bank through the $C000-$DFFF window
@@ -40,10 +40,10 @@ VC_REG              := $9C01     ; W   — command port, port A
 VC_STATUS           := $9C01     ; R   — status port, port A
 
 ; =============================================================================
-;   The mapper (6502-VCS PLAN.md §2)
+;   The mapper (AC6502-VCS PLAN.md §2)
 ; =============================================================================
 ;   The bank register is write-only at ANY address in $E000-$FFFF; $E000 is the
-;   convention 6502-CRT's template uses. A write there latches the register and
+;   convention AC6502-CRT's template uses. A write there latches the register and
 ;   reaches no flash, which is why this program can store to an address inside
 ;   its own code without disturbing a byte of it.
 ;
@@ -65,7 +65,7 @@ CMD_UNLOCK_1        = $AA
 CMD_UNLOCK_2        = $55
 CMD_PROGRAM         = $A0
 
-; Where the 6502-CRT template tells a cartridge to keep its saves: the highest
+; Where the AC6502-CRT template tells a cartridge to keep its saves: the highest
 ; usable bank, which on a 128K part is $0E and flash sector 28.
 SAVE_BANK           = $0E
 SAVE_VALUE          = $5A        ; $FF & $5A is $5A — a program only clears bits

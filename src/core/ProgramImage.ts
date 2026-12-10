@@ -38,7 +38,7 @@ const RAM_TOP = 0x8000
 /** Largest program image that fits in $0800-$7FFF. */
 export const MAX_PROGRAM_SIZE = RAM_TOP - PROGRAM_LOAD_ADDRESS
 
-/** BASIC workspace pointers — see BIOS.inc in the 6502-BIOS repo. */
+/** BASIC workspace pointers — see BIOS.inc in the AC6502-BIOS repo. */
 const BAS_TXTTAB = 0x035d // start of program text
 const BAS_VARTAB = 0x035f // end of program / start of variables
 const BAS_ARYTAB = 0x0361 // start of arrays

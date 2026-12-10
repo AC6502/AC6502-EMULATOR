@@ -64,14 +64,14 @@ ROM, and the bundled 1.6 has since been rebuilt, so the snapshot test boots this
 
 | | |
 |---|---|
-| Source | 6502-BIOS tag `v1.6` as first released (`71e1e66`) |
+| Source | AC6502-BIOS tag `v1.6` as first released (`71e1e66`) |
 | SHA-256 | `fc0002d0ae25240ed36cfa4bea12735ee71fb05017651bf726520af0658be0a0` |
 | `crc32` | `cf427859` |
 | Size | 32768 bytes |
 
 The current BIOS fixtures are not here: `src/renderer/public/roms/BIOS.bin` and
 `BIOS2.bin` are already committed, are what the app ships, and are
-byte-identical with the `BIOS.bin` at 6502-BIOS tags `v1.6` (`8acb4fc`, sha256
+byte-identical with the `BIOS.bin` at AC6502-BIOS tags `v1.6` (`8acb4fc`, sha256
 `4b4154af…d8c56`, still `v1.6` in every visible string) and `v2.0.2`
 (`bd476a8`, sha256 `7a71252d…1d70e`, still `v2.0` in every visible string).
 `assets/roms/README.md` is the record of both.

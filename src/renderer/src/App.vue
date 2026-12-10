@@ -128,7 +128,7 @@ onMounted(async () => {
   //     by finishing its pointer fixup once it is.
   if (boot?.cart) {
     // A flash cart's `.sav` rides along with it: main read the file, and the
-    // path is where this session's writes go back (6502-VCS PLAN.md §4).
+    // path is where this session's writes go back (AC6502-VCS PLAN.md §4).
     store.loadCart(
       boot.cart.bytes,
       boot.cart.label,

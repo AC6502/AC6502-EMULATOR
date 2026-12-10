@@ -242,7 +242,7 @@ describe('KeyboardEncoderAttachment', () => {
 
   // The matrix keyboard is switches at rows (PA) and columns (PB), and the two
   // sticks hold those same lines: JOYSTICK A the rows, JOYSTICK B the columns.
-  // What P17's bench found the final firmware does (6502-ACE AB Controller).
+  // What P17's bench found the final firmware does (AC6502-ACE AB Controller).
   describe('The matrix keyboard behind a held stick', () => {
     const LEFT = 0x40  // PB6 on JOYSTICK B: column 6 (6 ESC U CAPS K X / DOWN)
     const K = 0x0E, X = 0x1B, Q = 0x14, SEMI = 0x33, SHIFT = 0xE1, CTRL = 0xE0, ONE = 0x1E, F1 = 0x3A
