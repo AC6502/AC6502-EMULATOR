@@ -273,11 +273,11 @@ describe('SettingsService', () => {
     })
 
     /**
-     * The behaviour, not just the fields. 3.2.2's machine had CTS, DCD and DSR
+     * The behavior, not just the fields. 3.2.2's machine had CTS, DCD and DSR
      * hardwired asserted: nothing the far end did could reach them. The
      * migrated machine has every jumper at ground, so a far end dropping every
      * line it has changes nothing about sending or receiving — and the far end
-     * honours RTS exactly as the file said. (DSR follows the cable on the ACE;
+     * honors RTS exactly as the file said. (DSR follows the cable on the ACE;
      * it gates nothing, and 3.2.2 had no port that could drop it.)
      */
     it('builds a machine that behaves as 3.2.2\'s did, whatever the far end does', () => {
@@ -295,7 +295,7 @@ describe('SettingsService', () => {
         expect(acia.pinAsserted('dcd')).toBe(true)
         expect(machine.flowControl).toBe(flowControl)
 
-        // RTS raised: the far end holds its bytes exactly when it honours RTS.
+        // RTS raised: the far end holds its bytes exactly when it honors RTS.
         machine.write(0x9002, 0x01)
         expect(machine.serialReady).toBe(!flowControl)
         rmSync(settingsFile)

@@ -208,7 +208,7 @@ async function toggleRun() {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  /* The column above centres its children, which left this bar shrink-to-fit —
+  /* The column above centers its children, which left this bar shrink-to-fit —
      so instead of wrapping it grew past both edges of the screen and took
      Settings off the right-hand side with it. Wrapping can only work against a
      width, and this is the width. */

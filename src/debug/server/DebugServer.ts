@@ -211,7 +211,7 @@ export class DebugServer {
   }
 
   //
-  // Authorisation
+  // Authorization
   //
 
   /**
@@ -223,7 +223,7 @@ export class DebugServer {
    * server is reachable from any site the browser visits, and without this a
    * page could POST `mem.write` — or read the CF image — at will.
    */
-  private authorise(request: IncomingMessage): string | undefined {
+  private authorize(request: IncomingMessage): string | undefined {
     const origin = request.headers.origin
     if (typeof origin === 'string' && origin !== '') {
       const allowed = this.options.allowedOrigins ?? []
@@ -252,7 +252,7 @@ export class DebugServer {
       return
     }
 
-    const denied = this.authorise(request)
+    const denied = this.authorize(request)
     if (denied) {
       sendJSON(reply, 401, { error: denied })
       return
@@ -304,7 +304,7 @@ export class DebugServer {
       return
     }
 
-    const denied = this.authorise(request)
+    const denied = this.authorize(request)
     if (denied) {
       socket.write(`HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n${denied}`)
       socket.destroy()

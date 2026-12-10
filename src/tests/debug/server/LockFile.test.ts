@@ -38,7 +38,7 @@ describe('writing', () => {
     expect(readLock(path)).toMatchObject({ port: 4321, token: 'a-token' })
   })
 
-  // The file holds the token that authorises driving the machine and reading
+  // The file holds the token that authorizes driving the machine and reading
   // its CF image, so it must not be world-readable.
   it('writes it readable only by its owner', () => {
     writeLock(path, lock())
@@ -103,7 +103,7 @@ describe('the default location', () => {
   })
 
   // Needed so tests and parallel instances can be kept apart.
-  it('honours an overridden home', () => {
+  it('honors an overridden home', () => {
     const previous = process.env.SIXTY5O2_HOME
     process.env.SIXTY5O2_HOME = temp
     try {

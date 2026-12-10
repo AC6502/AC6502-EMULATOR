@@ -56,7 +56,7 @@ export const ErrorCode = {
   LOAD_FAILED: -32001,
   /** The token was missing or wrong. */
   UNAUTHORIZED: -32002,
-  /** A request that could not be honoured in the machine's current state. */
+  /** A request that could not be honored in the machine's current state. */
   INVALID_STATE: -32003
 } as const
 

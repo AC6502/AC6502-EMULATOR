@@ -224,7 +224,7 @@ describe('BIOS boot', () => {
     expect(h.out).toMatch(/30718 BYTES FREE/i)
   })
 
-  it('initialises the BASIC workspace that isBasicReady() looks for', () => {
+  it('initializes the BASIC workspace that isBasicReady() looks for', () => {
     expect(h.word(BAS_TXTTAB)).toBe(0x0800)
     expect(h.word(BAS_VARTAB)).toBe(0x0802)
     expect(isBasicReady(h.machine)).toBe(true)
@@ -498,7 +498,7 @@ describe('TIC 00 turns the transmitter off (bench test, 2026-09-17)', () => {
     const acia = h.machine.io5 as ACIA
 
     // Write the command register from outside the CPU, so the bytes that follow
-    // are the chip's behaviour and not some path the firmware took around it.
+    // are the chip's behavior and not some path the firmware took around it.
     h.machine.write(0x9002, 0x01)
     expect(acia.transmitterEnabled).toBe(false)
 

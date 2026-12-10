@@ -4,7 +4,7 @@
  * Two sources, and neither is derived from the other:
  *
  *   • `assets/keyboard/keyboard-layout.json` in AC6502-DOCS — the board's KLE
- *     layout. Every position, width, legend and keycap colour below is that
+ *     layout. Every position, width, legend and keycap color below is that
  *     file, converted from KLE's cursor-and-offset form to absolute `x`.
  *   • `docs/reference/keyboard-matrix.md` — what the AB Controller sends when a
  *     switch closes.

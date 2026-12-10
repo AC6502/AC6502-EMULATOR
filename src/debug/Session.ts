@@ -32,7 +32,7 @@ export type StepKind = 'instruction' | 'cycle' | 'over' | 'out'
  * Ceiling on how far step-over and step-out will run before giving up.
  *
  * They track call depth across JSR and RTS, which hand-rolled stack juggling
- * can desynchronise. A bound means that shows up as a stop rather than a hang.
+ * can desynchronize. A bound means that shows up as a stop rather than a hang.
  */
 export const STEP_CYCLE_LIMIT = 50_000_000
 
@@ -354,7 +354,7 @@ export class Session {
           kind: 'trap',
           detail:
             `step-${mode} ran ${STEP_CYCLE_LIMIT} cycles without returning; ` +
-            'the call depth may have been desynchronised by stack manipulation'
+            'the call depth may have been desynchronized by stack manipulation'
         }
       }
     }

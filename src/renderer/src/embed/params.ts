@@ -113,7 +113,7 @@ export const DEFAULT_EMBED_CF_SIZE = ONE_MB
  */
 export const PERSISTENT_CF_SIZE = 256 * ONE_MB
 
-/** Largest `cfsize` we will honour, in megabytes. */
+/** Largest `cfsize` we will honor, in megabytes. */
 const MAX_CF_SIZE_MB = 256
 
 const DISPLAY_NAMES: Record<string, string> = {

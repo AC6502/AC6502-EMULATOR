@@ -628,7 +628,7 @@ describe('video commands', () => {
     token = listening.token
   }
 
-  it('video summarises the mode, the status registers and both ports', async () => {
+  it('video summarizes the mode, the status registers and both ports', async () => {
     session.machine.video()!.setRegister(0x0d, 0x04) // VMODE: Full
     const { exitCode, out } = await run('video')
     expect(exitCode).toBe(ExitCode.OK)

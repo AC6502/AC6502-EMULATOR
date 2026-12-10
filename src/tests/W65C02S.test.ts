@@ -270,7 +270,7 @@ describe('W65C02S conformance', () => {
     it('INC and DEC absolute indexed with X stay at the NMOS 7, crossing or not', () => {
       // The exception to the line above, and the reason Table 4-1 cannot be
       // read on its own here: it prices addressing modes, and by that reading
-      // these would be 6 like the shifts. The CMOS optimisation only reached
+      // these would be 6 like the shifts. The CMOS optimization only reached
       // the shifters. The data sheet's opcode matrix, and every published table
       // after it, keeps INC $nnnn,X and DEC $nnnn,X at a flat 7 — no note 1.
       place(0x8000, 0xfe, 0x00, 0x20, 0xfe, 0xff, 0x20) // INC $2000,X  INC $20FF,X
@@ -698,7 +698,7 @@ describe('W65C02S conformance', () => {
 
     it('implements the published addressing mode for every opcode', () => {
       // The one that matters most: the mode fixes the instruction's width, and
-      // a wrong width desynchronises every instruction after it.
+      // a wrong width desynchronizes every instruction after it.
       const drifted = MATRIX.flatMap(([, mode], opcode) =>
         mode === modeOf(opcode)
           ? []

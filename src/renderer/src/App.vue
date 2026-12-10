@@ -107,7 +107,7 @@ onMounted(async () => {
   store.init({ vdp, ...(boot?.rtc ? { rtc: boot.rtc } : {}) })
 
   // 3. Load saved CF card + NVRAM data into the machine BEFORE the CPU starts.
-  //    This ensures the BIOS can detect and initialise the storage on boot.
+  //    This ensures the BIOS can detect and initialize the storage on boot.
   await persistence.load()
 
   // 4. Load the ROM: the one the command line named, else the bundled BIOS.
@@ -116,7 +116,7 @@ onMounted(async () => {
   ))
   if (rom) {
     // loadROM resets, so the CPU starts at the BIOS entry point instead of the
-    // uninitialised address it took when the machine was constructed empty.
+    // uninitialized address it took when the machine was constructed empty.
     store.loadROM(rom.bytes, rom.label)
   } else {
     console.warn('[App] BIOS not loaded — machine will run without a ROM')
@@ -151,7 +151,7 @@ onMounted(async () => {
     await serial.connect(settings?.serialConfig, boot.serialPort)
   }
 
-  // 5. In Electron, initialise audio BEFORE starting the machine so the
+  // 5. In Electron, initialize audio BEFORE starting the machine so the
   //    AudioWorklet is ready when the BIOS plays its startup beep.
   //
   //    A browser will only start an AudioContext from a user gesture, and the
@@ -208,9 +208,9 @@ watch(() => store.isRunning, async (running, wasRunning) => {
 
 <style scoped>
 /*
-  Children stretch across the window; each one centres its own contents.
+  Children stretch across the window; each one centers its own contents.
 
-  This used to centre them instead, which made every child shrink-to-fit — so the
+  This used to center them instead, which made every child shrink-to-fit — so the
   control bar sized itself to its contents and ran off both edges of a phone
   rather than wrapping, and anything else dropped in here would do the same. The
   canvas already worked around it with `align-self: stretch`; making it the rule

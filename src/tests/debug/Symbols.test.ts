@@ -73,7 +73,7 @@ not a label line
     expect(parseViceLabels(sample).resolve('foo')).toBe(0x1234)
   })
 
-  it('skips comments and anything unrecognised rather than failing', () => {
+  it('skips comments and anything unrecognized rather than failing', () => {
     expect(parseViceLabels(sample).size).toBe(4)
   })
 

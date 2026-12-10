@@ -31,7 +31,7 @@ const CF_SIZE = 64 * 1024
  *
  * Serial rather than video because that is what a headless run boots as, and it
  * exercises the case where a snapshot has an Empty card in io8 — the one slot
- * whose contents change the machine's behaviour rather than just its state.
+ * whose contents change the machine's behavior rather than just its state.
  */
 function machine(overrides: SlotConfig = {}): Machine {
   const m = new Machine({ io4: new Storage(CF_SIZE), io8: new Empty(), ...overrides })
@@ -525,7 +525,7 @@ describe('Snapshot', () => {
       expect(wire(captureSnapshot(restored)).bus).toBe(0x5a)
     })
 
-    // A snapshot saved before the bus was modelled has no `bus`. It restores as
+    // A snapshot saved before the bus was modeled has no `bus`. It restores as
     // 0, which nothing running can see: the first bus access replaces it.
     it('restores a snapshot without one, as 0', () => {
       const { bus: _bus, ...older } = wire(captureSnapshot(machine()))

@@ -67,7 +67,7 @@ const REPEATS = 5
  * twice as often at 2 MHz. So the floor stays at the standard clock, and 2 MHz
  * is measured and reported beside it, not gated.
  *
- * Measured headless, which is the most favourable place the engine runs. The
+ * Measured headless, which is the most favorable place the engine runs. The
  * desktop app and the browser run the same engine on a thread they share with
  * drawing, audio and the UI, and the browser build runs on phones and tablets
  * that are slower than the machine a developer benchmarks on. A floor of 1.0
@@ -239,7 +239,7 @@ function worstCase(engine) {
 
   const sprites = []
   for (let slot = 0; slot < 64; slot++) {
-    const x = slot * 4 // 0-252: every sprite overlaps its neighbours
+    const x = slot * 4 // 0-252: every sprite overlaps its neighbors
     const attributes = (random() & 0x3f) | (slot & 1 ? 0x40 : 0)
     sprites.push(SPRATTR + slot * 4)
     vram(SPRATTR + slot * 4 + 1, x)

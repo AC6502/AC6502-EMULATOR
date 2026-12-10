@@ -164,7 +164,7 @@ function writeMutePreference(value: boolean): void {
   try {
     localStorage.setItem(LS_KEY_MUTED, value ? '1' : '0')
   } catch {
-    /* quota or private mode — the session still honours the choice */
+    /* quota or private mode — the session still honors the choice */
   }
 }
 

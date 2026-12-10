@@ -16,7 +16,7 @@ start_emulator
 
 # A running emulator publishes where to reach it, so a client needs no
 # configuration. ~/.6502/session.json is 0600 — it holds the token that
-# authorises driving the machine and reading its CF image.
+# authorizes driving the machine and reading its CF image.
 LOCK="${SIXTY5O2_HOME:-$HOME/.6502}/session.json"
 show "cat $LOCK"
 node -e '

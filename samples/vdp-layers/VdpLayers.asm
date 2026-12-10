@@ -8,9 +8,9 @@
 ;   by a test poking registers.
 ;
 ;   Full mode, 40 x 30 of 8 x 8, edge to edge across the whole 320 x 240 frame,
-;   both layers 4bpp with a colour byte per cell:
+;   both layers 4bpp with a color byte per cell:
 ;
-;     Layer 0   sky above, brick below, and a grey post every fifth column with
+;     Layer 0   sky above, brick below, and a gray post every fifth column with
 ;               the attribute byte's b6 set — §12 level 4, which is in front of
 ;               an ordinary sprite. Index 0 opaque, so it covers the backdrop.
 ;               Scrolls left one pixel a frame, and up one pixel every eighth.
@@ -32,7 +32,7 @@
 ;                 slot 3  (200, 20)  b6 clear — level 2: behind both
 ;
 ;   Between them the four sprites show every one of §12's six levels resolving
-;   against a neighbour, and they show it moving: a sprite is occluded and
+;   against a neighbor, and they show it moving: a sprite is occluded and
 ;   revealed as a post scrolls across it, which no static picture proves. Slot 2
 ;   is the one that separates 5 from 6 — the same sprite, in front of half the
 ;   band it crosses and behind the other half.
@@ -59,7 +59,7 @@ VC_DATA             := $9C00     ; R/W — VRAM data, auto-incrementing (§4)
 VC_REG              := $9C01     ; W   — command port, port A
 VC_STATUS           := $9C01     ; R   — status port, port A
 
-KernalInit          := $A078     ; Probe and initialise the I/O cards
+KernalInit          := $A078     ; Probe and initialize the I/O cards
 
 ; =============================================================================
 ;   VDP registers (§5)

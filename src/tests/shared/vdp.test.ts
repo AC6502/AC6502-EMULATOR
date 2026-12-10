@@ -44,7 +44,7 @@ describe('the video card selection', () => {
     expect(romWantsPicovdp(bios)).toBe(true)
   })
 
-  it('recognises a 2.x BIOS by its banner', () => {
+  it('recognizes a 2.x BIOS by its banner', () => {
     const rom = new Uint8Array(0x8000)
     rom.set(Buffer.from('AC6502 BIOS v2.0', 'latin1'), 0x1234)
     expect(romWantsPicovdp(rom)).toBe(true)

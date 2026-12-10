@@ -7,7 +7,7 @@ import { JoystickAttachment as J } from '../core/IO/Attachments/JoystickAttachme
  *
  * The presets are the only way to reach the primary stick without a gamepad,
  * and a laptop has no numpad — so "arrows moves the stick the way it is
- * labelled" is the whole point of the feature, and a swapped bit here is a
+ * labeled" is the whole point of the feature, and a swapped bit here is a
  * game that walks the wrong way with nothing else looking broken.
  */
 describe('JOY(1) keyboard presets', () => {
@@ -66,7 +66,7 @@ describe('JOY(1) keyboard presets', () => {
       .toBe(J.BUTTON_UP | J.BUTTON_RIGHT | J.BUTTON_A)
   })
 
-  it('reports a centred stick for the off preset, whatever is held', () => {
+  it('reports a centered stick for the off preset, whatever is held', () => {
     const map = JOYSTICK_PRESETS.off
     expect(keyboardMask(map, held('ArrowUp', 'Numpad8', 'Space'))).toBe(0)
     // An unbound signal is the empty string; nothing may match it, or every

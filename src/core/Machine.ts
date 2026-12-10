@@ -35,7 +35,7 @@ export type SlotConfig = Partial<Record<SlotName, IO>>
  * The serial card a machine is built with when nothing names one: the ACE's own
  * R6551, with `CTS EN` and `DCD EN` at ground, where every board has them.
  * Ground is asserted, so this is the machine as it was before cards and jumpers
- * were modelled.
+ * were modeled.
  */
 export const DEFAULT_SERIAL_CARD: SerialCardConfig = {
   card: 'ace',

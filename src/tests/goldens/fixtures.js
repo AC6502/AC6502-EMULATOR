@@ -78,7 +78,7 @@ const RTC_READING = Object.freeze({
  * error. Eight is not a margin picked to make something pass — it is the largest
  * that error can be over the sixteen colors of row 0, `max |v - round(v/17)*17|`,
  * reached by light green's `$5E` → `$66` and three others. A pixel that moves
- * further than one colour's quantization has not been quantized.
+ * further than one color's quantization has not been quantized.
  *
  * The pixel frame was always the tolerant one, kept as the artifact a person
  * can look at when an index frame differs and the diff is not obvious. Index
@@ -372,7 +372,7 @@ function runFixture(engine, fixture, onCapture, options = {}) {
     } else if (step.capture !== undefined) {
       onCapture(step.capture, captureState(machine))
     } else {
-      throw new Error(`${fixture.name}: unrecognised step ${JSON.stringify(step)}`)
+      throw new Error(`${fixture.name}: unrecognized step ${JSON.stringify(step)}`)
     }
   }
 

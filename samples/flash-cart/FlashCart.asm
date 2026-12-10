@@ -97,7 +97,7 @@ DISP_ON             = $40
 SPR_OFF             = $26        ; `SPRCTRL` b0 clear: sprites off
 
 VMODE_TEXT          = $01        ; 40 x 24 cells of 6 x 8 (§9)
-CTRL_1BPP_CELL      = $30        ; 1bpp, a colour byte per cell, enabled
+CTRL_1BPP_CELL      = $30        ; 1bpp, a color byte per cell, enabled
 
 ; =============================================================================
 ;   VRAM layout
@@ -451,7 +451,7 @@ HexDigit:
   adc #'0'
   rts
 
-; One ink per row, so that every cell's colour byte is read rather than one
+; One ink per row, so that every cell's color byte is read rather than one
 ; value being written 960 times.
 DrawAttributes:
   lda #<ATTR

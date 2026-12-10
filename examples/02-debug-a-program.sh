@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Debug a machine-code routine: load it, break on it, step through it, read the
-# registers, then patch it and watch the behaviour change — with no rebuild and
+# registers, then patch it and watch the behavior change — with no rebuild and
 # no restart.
 #
 # The emulator serves a JSON-RPC protocol on a loopback port and publishes where
@@ -90,7 +90,7 @@ dbg step --over
 printed=$(dbg wait --serial 'X' --timeout 5s --json)
 expect 'the routine printed X' "$(printf '%s' "$printed" | json matched)" true
 
-say '7. Patch the routine in place and watch the behaviour change'
+say '7. Patch the routine in place and watch the behavior change'
 
 show '6502 dbg mem write 0x7F01 59   # $59 = "Y"'
 dbg mem write 0x7F01 59

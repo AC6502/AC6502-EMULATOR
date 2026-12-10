@@ -286,7 +286,7 @@
 
         <label class="joystick-toggle">
           <input type="checkbox" :checked="store.flowControl" @change="chooseFlowControl(($event.target as HTMLInputElement).checked)" />
-          <span>Terminal honours RTS</span>
+          <span>Terminal honors RTS</span>
         </label>
 
         <p class="debug-hint">
@@ -778,7 +778,7 @@ async function toggleCli() {
   cliStatus.value = await window.api!.cli.status()
 }
 
-// ── Initialisation ────────────────────────────────────────────────────────────
+// ── Initialization ────────────────────────────────────────────────────────────
 
 let offDebugStatus: (() => void) | undefined
 

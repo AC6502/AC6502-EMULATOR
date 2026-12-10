@@ -8,7 +8,7 @@ import type { JumperPosition, SerialCardConfig, SerialPin } from './SerialCard'
  * ACIA - Emulates the Rockwell R6551 ACIA (Asynchronous Communications
  * Interface Adapter) on the Serial Card, and the far end of its cable.
  *
- * The chip is modelled register for register from Rockwell's R6551 data sheet
+ * The chip is modeled register for register from Rockwell's R6551 data sheet
  * (Document No. 29651N90, Rev. 4, June 1987; "the data sheet" below), where it
  * is explicit, and from the 1981 Rev. 1 sheet and Synertek's SY6551 sheet where
  * they agree with it. It is not a WDC 65C51, which differs.
@@ -30,7 +30,7 @@ export class ACIA implements IO {
   transmit?: (data: number) => void
 
   /**
-   * Whether the far end of the line honours RTS, as a terminal set to RTS/CTS
+   * Whether the far end of the line honors RTS, as a terminal set to RTS/CTS
    * flow control does. On by default: that is how a terminal should be set up
    * for the board. Off stands for a far end that ignores RTS and sends
    * regardless, into a receiver that may be off.
@@ -106,7 +106,7 @@ export class ACIA implements IO {
    * nothing else.
    *
    * The far end sends the next byte once the receive register is empty (see
-   * `tick`), and, when it honours RTS, only while RTS is low. A byte it sends
+   * `tick`), and, when it honors RTS, only while RTS is low. A byte it sends
    * while the chip's receiver is disabled is lost on the line, as it would be
    * at the board: nothing here keeps it for later.
    */
@@ -535,7 +535,7 @@ export class ACIA implements IO {
     }
 
     // The far end sends its next byte once the receive register is empty — and
-    // if it honours RTS, only while RTS is low: a terminal doing RTS/CTS flow
+    // if it honors RTS, only while RTS is low: a terminal doing RTS/CTS flow
     // control stops sending, so the byte waits on its side of the cable.
     if (!this.rxRegFull && this.rxQueue.length > 0 && this.readyToReceive) {
       const byte = this.rxQueue.shift()!

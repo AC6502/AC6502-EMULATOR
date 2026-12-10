@@ -20,7 +20,7 @@
  * `ACIA.dataTerminalReady`).
  *
  * Every jumper has been fitted at ground on every board built, which is also
- * what the emulator did before it modelled any of this (AC6502-COB `09988ca`,
+ * what the emulator did before it modeled any of this (AC6502-COB `09988ca`,
  * AC6502-ACE `b181f70`). Ground is asserted, so a card with its jumpers there
  * behaves exactly as one with the lines tied off.
  *

@@ -4,7 +4,7 @@ Version 3.0 adds a second emulated video card. Everything up to 2.7.0 emulated a
 TMS9918A, and 3.0 still does, unchanged and by default (`--vdp tms9918a`). Beside
 it is the **AC6502-PICOVDP** specified in [VDP-SPEC.md](VDP-SPEC.md)
 (`--vdp picovdp`, `vdp=picovdp`, or Settings → VIDEO CARD): a superset of the
-TMS9918A's Text and Graphics I with two tile layers, 1/2/4/8 bpp, 256 colours,
+TMS9918A's Text and Graphics I with two tile layers, 1/2/4/8 bpp, 256 colors,
 hardware scrolling, 64 sprites, four CPU ports and a built-in font. Nothing else
 about the machine changed: the CPU, the other seven slots, the bundled BIOS, the
 command line and the debug protocol all behave as they did, apart from what
@@ -71,7 +71,7 @@ The short version:
 ### Unchanged
 
 The classic port pair at `$9C00`/`$9C01`, the two-write command protocol, the
-read-ahead byte, registers `$00`–`$07`, the name, colour and pattern table
+read-ahead byte, registers `$00`–`$07`, the name, color and pattern table
 layouts, the `COLOR` register, 1bpp patterns, the `$D0` sprite-list terminator,
 the early-clock bit, sprite size and magnification, collision, and the status
 register's shape. The legacy submode (§9) is in effect until a program writes
@@ -90,7 +90,7 @@ which `--vdp tms9918a` still is.
 | Register decode | 3 bits: register 8 wrote register 0 | 7 bits: `$08`–`$7F` are real registers (§5) | Anything that wrote a register above 7 expecting it to alias — the F18A unlock sequence, for one — now writes a VDP register instead. Detect the card with §16's probe |
 | VRAM | 16 KB, wrapping at `$3FFF` | 64 KB, no wrap (§7) | A pointer run past `$3FFF` continues into `$4000` rather than landing back on `$0000` |
 | Palette entries at `$FC00`–`$FDFF` | VRAM like any other | The palette (§11) | Nothing, in practice: a legacy program reaches it only by streaming more than 48 KB past `$3FFF` in one run, or by writing `VBANK` |
-| Colours | 24-bit RGB | 12-bit RGB: row 0 is the same sixteen colours to 4 bits a channel | Nothing. Medium green `#21C942` becomes `#22CC44`; no channel moves by more than 8 |
+| Colors | 24-bit RGB | 12-bit RGB: row 0 is the same sixteen colors to 4 bits a channel | Nothing. Medium green `#21C942` becomes `#22CC44`; no channel moves by more than 8 |
 | Sprites per line | 4, the fifth dropped and flagged | 16 by default, the seventeenth flagged; up to 32 through `SPRLIMIT` (§5, §10) | A program that relied on the fifth-sprite flag, or on sprites vanishing past the fourth, sees neither |
 | Vertical-blank flag, `STAT0` b7 | Set only with `MODE1`'s interrupt enable on | Set at the end of every picture, enabled or not, as on the TMS9918A (§6) | Nothing — a program polling it with interrupts off now works, as it would on the chip |
 | Fifth-sprite and collision flags | Cleared at the start of every frame | Kept until status is read, as on the TMS9918A (§6) | Nothing — a program that reads status once a frame sees what it saw |
@@ -163,7 +163,7 @@ Everything that worked still works, and on the default card works as it did. New
 - **`6502 dbg video`** shows the card's mode, status registers (peeked, so looking
   does not acknowledge an interrupt), both ports' pointers and flip-flops, and the
   VRAM size. `6502 dbg video regs` lists all 128 registers, `--set 0x0D=4` writes
-  one through the card, and `6502 dbg video palette` shows the 256 colours it
+  one through the card, and `6502 dbg video palette` shows the 256 colors it
   draws with. On the TMS9918A the same commands show its mode, display bit and
   one status byte, its eight registers, and refuse the palette, which is fixed.
 - **`6502 dbg screen text`** returns 24 or 30 rows of 32 or 40 columns on the
@@ -207,7 +207,7 @@ should anything that wants the TMS9918A. `lib.ts` exports `TMS9918A`, `TmsMode`,
 `TmsColor`, `createVideoCard` and the `VideoCard` and `VdpModel` types;
 `Machine.video()` returns either card as a `VideoCard`, with `model` and
 `registerCount`. `TMS9918A` is the 2.7.0 class restored under a new name, frozen
-in behaviour.
+in behavior.
 
 For anything built against `Video`, the PICOVDP, where it was built against 2.x's
 `src/core/IO/Video.ts`:
@@ -244,7 +244,7 @@ For software meant for today's hardware, run it on `--vdp tms9918a`. The PICOVDP
 card is still a faithful test target for it as long as the program stays inside
 what both cards share: Text or
 Graphics I, registers `$00`–`$07`, `$9C00`/`$9C01`, and four sprites or fewer to
-a line. Legacy sprites are placed, coloured and terminated as the TMS9918A does
+a line. Legacy sprites are placed, colored and terminated as the TMS9918A does
 them, to the line.
 Outside that, they disagree in both directions — `VMODE`, a second layer and
 scrolling work here and not on the board, while Graphics II, Multicolor and the

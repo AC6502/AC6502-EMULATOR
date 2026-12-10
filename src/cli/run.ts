@@ -150,7 +150,7 @@ Notes
   appears. On picovdp, BIOS 2.0 has no splash and no Monitor: it boots
   straight to BASIC.
 
-  The console honours the machine's RTS by default, as a terminal set up for
+  The console honors the machine's RTS by default, as a terminal set up for
   the board does: while the machine holds the ACIA's RTS high, input waits
   (nothing is dropped) and resumes when RTS drops. RTS is high from reset
   until the firmware programs the ACIA, so input sent early waits for it too.
@@ -704,7 +704,7 @@ function attachStdin(host: HeadlessHost): () => void {
   if (stdin.isTTY) stdin.setRawMode?.(true)
 
   const onData = (chunk: Buffer): void => {
-    // Ctrl-C never reaches the signal handler in raw mode; honour it here.
+    // Ctrl-C never reaches the signal handler in raw mode; honor it here.
     if (stdin.isTTY && chunk.includes(0x03)) {
       host.stop('stopped')
       return

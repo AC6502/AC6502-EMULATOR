@@ -422,7 +422,7 @@ describe('interrupts', () => {
       expect((memory[0x0100 + cpu.sp + 3] << 8) | memory[0x0100 + cpu.sp + 2]).toBe(RESET + 2)
     })
 
-    it('delays a PLP that unmasks, and honours a PLP that masks', () => {
+    it('delays a PLP that unmasks, and honors a PLP that masks', () => {
       // PLP pulls the status byte in its own final cycle, so it behaves exactly
       // as CLI and SEI do: whichever way it moves I, the decision was already
       // made against the mask from before it ran.
@@ -447,7 +447,7 @@ describe('interrupts', () => {
       // not politely fire between instructions.
       //
       // The two above are fixed: what the mask *was* at the sampling moment is
-      // now modelled. When the sampling moment happens is not. The lines are
+      // now modeled. When the sampling moment happens is not. The lines are
       // read here at the instant an instruction is decoded, so a device that
       // asserts IRQ *during* an instruction has missed that instruction's read
       // and is not noticed until the end of the next one. The part reads before

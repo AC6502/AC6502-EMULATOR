@@ -86,7 +86,7 @@ describe('formatStop', () => {
     [{ kind: 'breakpoint', id: 2, address: 0xc010 }, /breakpoint #2 at \$C010/],
     [{ kind: 'watchpoint', id: 3, address: 0x0400, access: 'write' }, /watchpoint #3 \(write\)/],
     [{ kind: 'cycle-budget', cycles: 1000 }, /ran 1000 cycles/],
-    [{ kind: 'trap', detail: 'stack desynchronised' }, /trap: stack desynchronised/],
+    [{ kind: 'trap', detail: 'stack desynchronized' }, /trap: stack desynchronized/],
     [{ kind: 'paused' }, /paused/]
   ])('renders %o', (stop, pattern) => {
     expect(formatStop(stop)).toMatch(pattern)

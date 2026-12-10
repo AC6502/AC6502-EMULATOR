@@ -69,7 +69,7 @@ describe('Disassembler', () => {
       expect(listing.map((i) => i.name)).toEqual(['LDA', 'LDA', 'NOP'])
     })
 
-    // A wrong width here would desynchronise everything after it, which is the
+    // A wrong width here would desynchronize everything after it, which is the
     // failure mode that makes a disassembler useless on data.
     it('gives unimplemented opcodes their real width, staying in sync', () => {
       // $5C is a three-byte NOP on the W65C02S.

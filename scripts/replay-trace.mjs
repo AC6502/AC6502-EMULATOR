@@ -58,7 +58,7 @@ function main() {
 
     let checkpoints
     try {
-      checkpoints = traces.analyseTrace(engine, trace)
+      checkpoints = traces.analyzeTrace(engine, trace)
     } catch (error) {
       process.stdout.write(`  FAILED  ${error.message}\n\n`)
       failures++

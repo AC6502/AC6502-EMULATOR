@@ -14,7 +14,7 @@ import type { Bus } from './support'
  * WHAT THIS CHECKS, AND WHAT IT DOES NOT
  *
  * Registers, PC, stack pointer, every status bit, memory, and the total cycle
- * count, per case. That is 2.5 million assertions about behaviour, and it is
+ * count, per case. That is 2.5 million assertions about behavior, and it is
  * where the subtle things live: the extra cycle a decimal ADC takes, the flags a
  * CMOS decimal SBC leaves behind, whether an indexed read crossing a page pays
  * for the crossing, how wide an undefined opcode is.
@@ -44,7 +44,7 @@ interface HarteCase {
   cycles: [number, number, string][]
 }
 
-/** How many failing cases to describe before summarising the rest. */
+/** How many failing cases to describe before summarizing the rest. */
 const REPORTED = 4
 
 /**

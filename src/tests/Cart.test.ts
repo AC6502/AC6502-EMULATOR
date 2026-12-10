@@ -271,7 +271,7 @@ describe('BankedCart — the §2 mapper, against banked-128K.crt', () => {
     expect(cart.read(0xD000)).toBe(0xFF)
   })
 
-  test('selecting the unfitted U2 reads open bus, modelled as $FF', () => {
+  test('selecting the unfitted U2 reads open bus, modeled as $FF', () => {
     setBank(cart, 0x40)
     expect(cart.read(0xC000)).toBe(0xFF)
     expect(cart.read(0xD000)).toBe(0xFF)

@@ -54,7 +54,7 @@ export enum TmsColor {
   LT_YELLOW = 11,
   DK_GREEN = 12,
   MAGENTA = 13,
-  GREY = 14,
+  GRAY = 14,
   WHITE = 15,
 }
 
@@ -74,7 +74,7 @@ const TMS_PALETTE: ReadonlyArray<readonly [number, number, number, number]> = [
   [0xE5, 0xCE, 0x80, 0xFF], // 11 Light Yellow
   [0x21, 0xB0, 0x3C, 0xFF], // 12 Dark Green
   [0xC9, 0x5B, 0xBA, 0xFF], // 13 Magenta
-  [0xCC, 0xCC, 0xCC, 0xFF], // 14 Grey
+  [0xCC, 0xCC, 0xCC, 0xFF], // 14 Gray
   [0xFF, 0xFF, 0xFF, 0xFF], // 15 White
 ]
 

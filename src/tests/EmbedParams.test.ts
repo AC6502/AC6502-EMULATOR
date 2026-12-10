@@ -13,7 +13,7 @@ import type { MediaSource } from '../renderer/src/embed/params'
  * the embed that can be tested without a browser — which is why the parser has
  * no imports. A docs site pins an emulator version and writes URLs against it,
  * so the two properties worth defending are that a malformed value degrades to
- * its default rather than to a blank frame, and that an unrecognised parameter
+ * its default rather than to a blank frame, and that an unrecognized parameter
  * is ignored outright rather than treated as an error.
  */
 

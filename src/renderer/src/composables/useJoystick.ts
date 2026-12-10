@@ -107,7 +107,7 @@ export function useJoystick(options: JoystickOptions = {}): void {
     syncPadStatus(pads)
 
     // An unfocused embed keeps polling — the indicator still wants to know what
-    // is plugged in — but sends centred sticks, so a direction held while the
+    // is plugged in — but sends centered sticks, so a direction held while the
     // reader clicks away does not stay held.
     if (!enabled()) {
       if (lastB !== 0) { machine.onJoystickB(0); lastB = 0 }

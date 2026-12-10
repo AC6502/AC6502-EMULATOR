@@ -12,7 +12,7 @@
  * requires that, and the emulator's busy window is what makes the requirement
  * real: while the chip is programming, every read of it returns status, so a
  * routine polling from the fixed region would be fetching its own instructions
- * out of a status register. Modelling the window means a cart that got this
+ * out of a status register. Modeling the window means a cart that got this
  * wrong would hang here exactly as it would on the board.
  *
  * **It behaves differently on its second run**, which is how a test can see a

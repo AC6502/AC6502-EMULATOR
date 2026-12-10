@@ -18,10 +18,10 @@
 ;   makes it usable as a golden fixture.
 ;
 ;   The four screens are chosen so that every geometry is crossed with a
-;   different depth and a different way of colouring a cell, and so that between
+;   different depth and a different way of coloring a cell, and so that between
 ;   them they show the things the legacy submode cannot reach: a text screen
-;   where every cell carries its own colour pair, sub-palettes, flipping, the
-;   attribute byte's ninth pattern-index bit, and 256 colours at once.
+;   where every cell carries its own color pair, sub-palettes, flipping, the
+;   attribute byte's ninth pattern-index bit, and 256 colors at once.
 ;
 ;   Sprites are deliberately off. They are §10's, they are pinned by the unit
 ;   tests and drawn by the VDP Layers cartridge, and leaving them out keeps every
@@ -45,7 +45,7 @@ VC_DATA             := $9C00     ; R/W — VRAM data, auto-incrementing (§4)
 VC_REG              := $9C01     ; W   — command port, port A
 VC_STATUS           := $9C01     ; R   — status port, port A
 
-KernalInit          := $A078     ; Probe and initialise the I/O cards
+KernalInit          := $A078     ; Probe and initialize the I/O cards
 
 ; =============================================================================
 ;   VDP registers (§5)
@@ -220,11 +220,11 @@ SetupCommon:
   jmp SetReg
 
 ; =============================================================================
-;   Screen 1 — Text, 1bpp, a colour pair per cell
+;   Screen 1 — Text, 1bpp, a color pair per cell
 ; =============================================================================
 ;   40 x 24 cells of 6 x 8, which is the geometry the BIOS console runs in — but
 ;   where legacy Text mode fetches no attribute at all and takes both its
-;   colours from `COLOR`, this reads one byte per cell. Sixteen backgrounds
+;   colors from `COLOR`, this reads one byte per cell. Sixteen backgrounds
 ;   along the top row, sixteen foregrounds along the second, and a diagonal
 ;   wash over the character set below.
 ;
@@ -245,7 +245,7 @@ Screen1Text:
   lda #CTRL_1BPP_CELL
   ldx #R_L0CTRL
   jsr SetReg
-  lda #$00                          ; the sixteen colours the nibbles name
+  lda #$00                          ; the sixteen colors the nibbles name
   ldx #R_L0PAL
   jsr SetReg
   lda #$F1                          ; backdrop black; the border is all of it
@@ -363,8 +363,8 @@ S1Attr:
 ;   Screen 2 — Compact, 2bpp, sub-palettes and flipping
 ; =============================================================================
 ;   32 x 24 of 8 x 8, the grid a Graphics I program lands in — run here at four
-;   colours a cell. The attribute byte's b3:0 is a sub-palette rather than a
-;   colour pair now, and §8's mapping makes it `(L0PAL & 3) x 64 + subpal x 4 +
+;   colors a cell. The attribute byte's b3:0 is a sub-palette rather than a
+;   color pair now, and §8's mapping makes it `(L0PAL & 3) x 64 + subpal x 4 +
 ;   value`: sixteen groups of four, a quarter of the palette at a time. b4 and
 ;   b5 mirror the cell, which is what the alternating tiles here show.
 
@@ -477,12 +477,12 @@ S2Attr:
   rts
 
 ; =============================================================================
-;   Screen 3 — Graphics, 4bpp, sixteen colours a cell and the ninth pattern bit
+;   Screen 3 — Graphics, 4bpp, sixteen colors a cell and the ninth pattern bit
 ; =============================================================================
 ;   32 x 30 of 8 x 8 — the full height, side borders only, and the mode §9 says
 ;   most new software should reach for. At 4bpp the sixteen sub-palettes already
 ;   cover the whole palette, so `L0PAL` has nothing left to say and every one of
-;   the 256 colours is on screen at once: tile 0 is a sixteen-step ramp and the
+;   the 256 colors is on screen at once: tile 0 is a sixteen-step ramp and the
 ;   attribute byte gives each row a different sub-palette.
 ;
 ;   Every eighth cell sets the attribute's b7, the ninth pattern-index bit, and
@@ -568,7 +568,7 @@ S3Attr:
 @Row:
   stz COL
 @Col:
-  lda ROW                           ; one sub-palette per row: all 256 colours
+  lda ROW                           ; one sub-palette per row: all 256 colors
   and #$0f
   sta TMP
   lda ROW                           ; b4: the wedges zigzag down alternate rows
@@ -720,8 +720,8 @@ Title1End:
 
 ; Sixteen entries of palette row 0, with 0 and 1 left out and the first two
 ; repeated at the end to fill the table. Both of those render black — index 0 is
-; the TMS9918's transparent colour, drawn as itself because `L0CTRL` b5 is set
-; here — and a cell coloured black on black is a cell that shows nothing, which
+; the TMS9918's transparent color, drawn as itself because `L0CTRL` b5 is set
+; here — and a cell colored black on black is a cell that shows nothing, which
 ; is not what this screen is for.
 Inks:
   .byte $2,$3,$4,$5,$6,$7,$8,$9,$a,$b,$c,$d,$e,$f,$2,$3

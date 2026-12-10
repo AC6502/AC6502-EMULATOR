@@ -118,7 +118,7 @@ describe('Breakpoints', () => {
       expect(bp.hits).toBe(1)
     })
 
-    it('honours an ignore count', async () => {
+    it('honors an ignore count', async () => {
       const s = session()
       // JMP back to itself via a loop: LDA #0; INC A; JMP $C002
       program(s, 0xc000, 0xa9, 0x00, 0x1a, 0x4c, 0x02, 0xc0)

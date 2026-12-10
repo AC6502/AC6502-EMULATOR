@@ -331,7 +331,7 @@ async function reportLoadProblem(): Promise<void> {
  *
  * Two waits, both bounded. The first is for the machine to be running at all,
  * which under `autostart=0` means waiting for the reader to press Run. The
- * second is for BASIC to finish initialising — `isBasicReady` is the same signal
+ * second is for BASIC to finish initializing — `isBasicReady` is the same signal
  * the program-pointer fixup uses. A cartridge never satisfies it, so that wait
  * times out and types anyway rather than silently doing nothing.
  */
@@ -414,9 +414,9 @@ onUnmounted(() => {
 
 <style scoped>
 /*
-  Children stretch across the frame; each one centres its own contents.
+  Children stretch across the frame; each one centers its own contents.
 
-  This used to centre them instead, which made every child shrink-to-fit — so the
+  This used to center them instead, which made every child shrink-to-fit — so the
   control bar sized itself to its icons and ran off both edges of a narrow frame
   rather than wrapping. App.vue had the same bug and the same fix; see its
   `.app-main`.
@@ -510,7 +510,7 @@ onUnmounted(() => {
 
 /*
   The same prompt, out of the way. Pinned to a corner over a running machine
-  rather than centred over a dimmed one, and small enough that it obscures a
+  rather than centered over a dimmed one, and small enough that it obscures a
   couple of characters of a 40-column screen at worst.
 
   The offset is measured from the frame, but the screen is inset 8px inside it

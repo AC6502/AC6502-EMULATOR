@@ -485,15 +485,15 @@ describe('Scheduler pacing', () => {
 
     // Realtime, not turbo: a turbo slice runs until the clock passes its
     // deadline, and this clock only moves when a test moves it.
-    const cancelled = jest.spyOn(global, 'clearImmediate')
+    const canceled = jest.spyOn(global, 'clearImmediate')
     try {
       session.run('realtime')
-      expect(cancelled).not.toHaveBeenCalled()
+      expect(canceled).not.toHaveBeenCalled()
 
       session.run('realtime')
-      expect(cancelled).toHaveBeenCalledTimes(1)
+      expect(canceled).toHaveBeenCalledTimes(1)
     } finally {
-      cancelled.mockRestore()
+      canceled.mockRestore()
       session.pause()
     }
   })

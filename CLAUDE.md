@@ -33,7 +33,7 @@ before an instruction's final cycle, so CLI, SEI and PLP — which write I in th
 cycle — decide against the mask from *before* they ran, while RTI does not. One
 divergence is left and is documented in the final test: the sampling *moment* is
 still instruction decode rather than the penultimate cycle, worth up to one
-instruction of extra latency. That test pins current behaviour on purpose; if you
+instruction of extra latency. That test pins current behavior on purpose; if you
 fix it, that test is what should change, and read its comment first — the fix has
 snapshot-format and debugger-stepping consequences.
 
@@ -53,7 +53,7 @@ differs in a comment about how each machine counts cycles.
 The suites above disagree with each other in places, and secondary opcode tables
 found online are frequently wrong about the CMOS part — that is how a 5-cycle
 `BBR`/`BBS` and an NMOS decimal `SBC` both survived in here for a long time. When
-fixing or documenting CPU behaviour, cite what the claim rests on in the code
+fixing or documenting CPU behavior, cite what the claim rests on in the code
 comment: the data sheet's table and note numbers, or the suite whose cases pin it.
 "A published table says 5" is not a source; a suite where all 10,000 cases say 6,
 with a bus trace that explains why, is.
@@ -89,8 +89,8 @@ file.
 
 `src/core/IO/Video.ts` cites the spec by section (`// §8`). The rules the card was
 built under still hold: where the implementation and the spec disagree, one of
-them is wrong, and it is decided in the spec first; do not encode a behaviour that
-is not written down. When fixing the card, check whether the fix is a behaviour
+them is wrong, and it is decided in the spec first; do not encode a behavior that
+is not written down. When fixing the card, check whether the fix is a behavior
 the spec states. If it is not, the spec change is part of the fix.
 
 Goldens are not edited to pass. A golden that moves is either an intended change
@@ -113,7 +113,7 @@ and trace tooling relies on.
 - **`src/core/IO/Video.ts` is the PICOVDP.** Everything above about the spec
   applies to it, and only to it. Its class name and path are what AC6502-PICOVDP's
   tooling loads, so they stay.
-- **`src/core/IO/TMS9918A.ts` is the 2.7.0 card, frozen in behaviour: it is
+- **`src/core/IO/TMS9918A.ts` is the 2.7.0 card, frozen in behavior: it is
   fixed, never extended.** A new feature goes to the PICOVDP. Its goldens,
   `src/tests/goldens/tms9918a/`, were byte-identical to the pre-rewrite goldens of
   `bdd1a1e` when captured, and only a TMS9918A bug fix may move them — never a

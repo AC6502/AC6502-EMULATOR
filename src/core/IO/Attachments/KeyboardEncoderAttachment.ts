@@ -170,7 +170,7 @@ export class KeyboardEncoderAttachment extends AttachmentBase {
   // Microseconds the encoder keeps owning a port after its enable line goes
   // high, before it goes high-impedance and the joystick becomes visible on the
   // raw port. Real firmware polls CB2/CA2 and takes tens of microseconds to let
-  // go; modelling zero latency (the old behaviour) certifies a BIOS settle wait
+  // go; modeling zero latency (the old behavior) certifies a BIOS settle wait
   // that cannot run on hardware. Defaults to the 100 us guaranteed ceiling —
   // not the firmware's ~17 us typical — and is public so a test can sweep it.
   releaseDelayMicros: number = 100

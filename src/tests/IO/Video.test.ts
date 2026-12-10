@@ -1732,7 +1732,7 @@ describe('display timing, status and interrupts', () => {
 /**
  * The palette (§11) — 256 entries of 12-bit RGB, living in VRAM.
  *
- * The TMS9918's sixteen colours were burned into the chip; these are 512 bytes
+ * The TMS9918's sixteen colors were burned into the chip; these are 512 bytes
  * of ordinary video memory at `PALBASE`, which the card keeps a cache of and
  * snoops writes into. That makes the palette a thing a program can *change*, and
  * it makes when a change takes effect a question with an answer: on the next
@@ -1740,7 +1740,7 @@ describe('display timing, status and interrupts', () => {
  *
  * The legacy renderers still emit four-bit indices, so everything below that
  * draws a picture draws it out of row 0 — which is why row 0 is the TMS9918's
- * colours quantized, and why `COLOR = $1F` is still black on white.
+ * colors quantized, and why `COLOR = $1F` is still black on white.
  */
 describe('the palette (§11)', () => {
   const PALETTE_BASE = 0xfc00
@@ -1788,7 +1788,7 @@ describe('the palette (§11)', () => {
 
   describe('the default palette', () => {
     /**
-     * The sixteen colours the emulator rendered before this phase, 24-bit RGB,
+     * The sixteen colors the emulator rendered before this phase, 24-bit RGB,
      * as published by the AC6502 documentation for the TMS9918.
      *
      * They are here rather than in `Video.ts` because this is the only claim
@@ -1842,7 +1842,7 @@ describe('the palette (§11)', () => {
       expect(vdp.getVramByte(PALETTE_BASE + PALETTE_BYTES)).toBe(0x00)
     })
 
-    it('is row 0 the TMS9918 colours, quantized to 4 bits a channel', () => {
+    it('is row 0 the TMS9918 colors, quantized to 4 bits a channel', () => {
       const vdp = new Video()
       for (let index = 0; index < 16; index++) {
         expect(channels(vdp.paletteEntry(index))).toEqual(
@@ -2009,13 +2009,13 @@ describe('the palette (§11)', () => {
 
     it('survives the cold start that zeroes the rest of VRAM', () => {
       const vdp = new Video()
-      const grey = vdp.paletteEntry(14)
+      const gray = vdp.paletteEntry(14)
       vdp.writeVRAM(0x0100, 0xab)
 
       vdp.reset(true)
       expect(vdp.readVRAM(0x0100)).toBe(0x00)
-      expect(vdp.paletteEntry(14)).toBe(grey)
-      expect(storedEntry(vdp, 14)).toBe(grey)
+      expect(vdp.paletteEntry(14)).toBe(gray)
+      expect(storedEntry(vdp, 14)).toBe(gray)
     })
 
     it('writes it at PALBASE, which the register reset has just put back', () => {
@@ -2031,7 +2031,7 @@ describe('the palette (§11)', () => {
   it('comes back from a snapshot as the palette that was saved', () => {
     // The cache is derived state and is not in the snapshot — VRAM is, and the
     // palette is in VRAM. A restore that forgot to re-read it would draw the
-    // previous machine's colours over the restored machine's picture.
+    // previous machine's colors over the restored machine's picture.
     const saved = new Video()
     showBackdrop(saved, 3)
     writeEntry(saved, 3, 0xf0f)
@@ -2327,7 +2327,7 @@ describe('the built-in font (§7)', () => {
       expect(vdp.paletteEntry(15)).toBe(stored)
     })
 
-    it('is cancelled by a reset', () => {
+    it('is canceled by a reset', () => {
       const vdp = new Video()
       setReg(vdp, REG_L0PAT, 0x02)
       fill(vdp, 0x1000, 0xff)
@@ -2439,7 +2439,7 @@ describe('the tile engine (§8)', () => {
    *
    * The same four bytes of a slot say different things on either side of §9's
    * line, and the tests below are about *whether* a sprite was drawn rather
-   * than in what colour. Here the attribute byte is a sub-palette and `SPRCTRL`
+   * than in what color. Here the attribute byte is a sub-palette and `SPRCTRL`
    * resets to 4bpp, so a pattern byte of `$FF` is two pixels of value 15 in
    * sub-palette 15 — `(15 × 16 + 15) & $FF`, entry 255 (§10). In the legacy
    * submode the same bytes would be 1bpp and entry 15. Both readings are pinned
@@ -2492,7 +2492,7 @@ describe('the tile engine (§8)', () => {
       const vdp = card(COMPACT, control(BPP1, PER_CELL))
       poke(vdp, NAME_TABLE, [7, 7]) // both cells draw pattern 7
       poke(vdp, PATTERN_TABLE + 7 * 8, [PATTERN])
-      poke(vdp, ATTR_TABLE, [COLORS, 0x4c]) // and are coloured differently
+      poke(vdp, ATTR_TABLE, [COLORS, 0x4c]) // and are colored differently
 
       const indices = frame(vdp)
       expect(pixels(indices, ORIGIN.compact.x, ORIGIN.compact.y, 8)).toEqual(EXPECTED)
@@ -2583,7 +2583,7 @@ describe('the tile engine (§8)', () => {
 
     it('draws a 4bpp layer with no attribute table from palette row L0PAL', () => {
       // §8: with no attribute byte to carry a sub-palette, `LxPAL` is the row. It
-      // is the only way such a layer can choose its colours at all.
+      // is the only way such a layer can choose its colors at all.
       const vdp = card(COMPACT, control(BPP4, NO_ATTRIBUTES))
       writeRegister(vdp, 0x16, 0x0f) // L0PAL = 15
       poke(vdp, NAME_TABLE, [0])
@@ -2875,7 +2875,7 @@ describe('the tile engine (§8)', () => {
     /** Pattern 9 is in group 1, so a per-group fetch is not a fetch of byte 0. */
     const PROBE_PATTERN = 9
 
-    /** `COLOR`, which is also the colour byte when the source is "none" at 1bpp. */
+    /** `COLOR`, which is also the color byte when the source is "none" at 1bpp. */
     const COLORS = 0x39 // foreground 3, background 9
 
     /** The sub-palette every source but "none" carries at 2, 4 and 8bpp. */
@@ -2909,7 +2909,7 @@ describe('the tile engine (§8)', () => {
     ] as const
 
     /**
-     * The one address §8 says each source reads the probe's colour byte from.
+     * The one address §8 says each source reads the probe's color byte from.
      *
      * "None" reads none: at 1bpp `COLOR` is the byte, and at the other depths
      * the layer takes sub-palette 0 with no flip and no ninth pattern bit,
@@ -2931,7 +2931,7 @@ describe('the tile engine (§8)', () => {
     /**
      * §8's palette mapping for the probe, with `L0PAL` at 0.
      *
-     * At 1bpp a pattern bit picks one of the colour byte's two nibbles, and the
+     * At 1bpp a pattern bit picks one of the color byte's two nibbles, and the
      * answer is the same for all four sources because the byte "none" reads out
      * of `COLOR` is set to the same byte the other three read out of the
      * attribute table — the source says *where* the byte is, never what it
@@ -2954,7 +2954,7 @@ describe('the tile engine (§8)', () => {
       describe(`${geometry.name}: ${geometry.cols} columns of ${geometry.cellWidth} pixels`, () => {
         for (const { name: depthName, depth, row } of DEPTHS) {
           for (const { name: sourceName, source } of SOURCES) {
-            it(`draws ${depthName} coloured by ${sourceName}`, () => {
+            it(`draws ${depthName} colored by ${sourceName}`, () => {
               const vdp = card(geometry.vmode, control(depth, source))
               writeRegister(vdp, 0x07, COLORS) // COLOR, the byte "none" reads at 1bpp
 
@@ -2970,7 +2970,7 @@ describe('the tile engine (§8)', () => {
 
               // Written at the address this source reads and nowhere else. The
               // rest of the attribute table is zero, so a fetch from the wrong
-              // place colours the cell out of a byte of zeros and fails.
+              // place colors the cell out of a byte of zeros and fails.
               const address = attributeAddress(source, geometry.cols)
               if (address !== null) poke(vdp, address, [depth === BPP1 ? COLORS : SUB_PALETTE])
 
@@ -3083,9 +3083,9 @@ describe('the tile engine (§8)', () => {
       expect(pixel(frame(vdp), ORIGIN.compact.x, ORIGIN.compact.y)).toBe(BACKDROP)
     })
 
-    it('leaves a colour-0 nibble transparent whatever L0CTRL b5 says, as a TMS9918 does', () => {
+    it('leaves a color-0 nibble transparent whatever L0CTRL b5 says, as a TMS9918 does', () => {
       // `L0CTRL` resets with index 0 opaque, for the new modes. A TMS9918 cell
-      // coloured 0 shows the backdrop, not black, and a Graphics I program
+      // colored 0 shows the backdrop, not black, and a Graphics I program
       // that relies on it has to get what it had (§9).
       const vdp = legacy(GRAPHICS_I.mode0, GRAPHICS_I.mode1)
       expect(vdp.getRegister(0x15) & 0x20).toBe(0x20) // opaque, from reset
@@ -3137,7 +3137,7 @@ describe('the tile engine (§8)', () => {
       cornerSprite(vdp)
 
       // The layer's pattern 0 is blank, so the corner is background: 9 if the
-      // sprite was not drawn, and the sprite's own colour if it was.
+      // sprite was not drawn, and the sprite's own color if it was.
       expect(pixel(frame(vdp), ORIGIN.text.x, ORIGIN.text.y)).toBe(9)
     })
 
@@ -3279,7 +3279,7 @@ describe('sprites (§10)', () => {
    * which makes "was this drawn" a question about one palette index rather than
    * about what a tile happened to be doing underneath. `SPRCTRL` defaults to
    * 1bpp here rather than to its reset 4bpp, because a 1bpp pattern is one byte
-   * per row and most of what these tests assert is about position, not colour.
+   * per row and most of what these tests assert is about position, not color.
    */
   const card = (control = sprctrl(), vmode = GRAPHICS): Video => {
     const vdp = new Video()
@@ -3905,7 +3905,7 @@ describe('sprites (§10)', () => {
       sprite(vdp, 1, { attributes: 0x02 })
       renderOneFrame(vdp)
 
-      expect(shown(vdp.frameIndices(), 0, 0)).toBe(3) // sprite 0's colour
+      expect(shown(vdp.frameIndices(), 0, 0)).toBe(3) // sprite 0's color
       expect(vdp.getStatus() & 0x20).toBe(0x20)
     })
 
@@ -4211,7 +4211,7 @@ describe('sprites (§10)', () => {
       expect(legacyShown(indices, 40, 1)).toBe(BACKDROP)
     })
 
-    it('draws colour 0 not at all, and collides with it anyway', () => {
+    it('draws color 0 not at all, and collides with it anyway', () => {
       const vdp = legacyCard()
       poke(vdp, SPRITE_PATTERNS, [0x80])
       sprite(vdp, 0, { attributes: 0x00 }) // transparent, and in front
@@ -4309,7 +4309,7 @@ describe('two layers, priority and scrolling (§12, §13)', () => {
   /**
    * Fill one cell of a layer with a solid 1bpp tile of `ink`.
    *
-   * Pattern `$FF` in every row and a colour byte whose foreground nibble is the
+   * Pattern `$FF` in every row and a color byte whose foreground nibble is the
    * ink, so the cell is eight opaque pixels wide and nothing else in the layer
    * is — the surrounding cells draw pattern 0, whose background nibble is 0 and
    * therefore transparent.
@@ -4396,7 +4396,7 @@ describe('two layers, priority and scrolling (§12, §13)', () => {
      * Layer 0 and layer 1 both draw a solid 4bpp cell over the pixel and one
      * sprite covers it, so which index comes out names which level won. The
      * layers are 4bpp because b6 is an attribute-byte bit and there is no
-     * attribute byte at 1bpp — the colour byte's b6 is half the foreground
+     * attribute byte at 1bpp — the color byte's b6 is half the foreground
      * nibble there (§8).
      */
     const contested = ({ l0 = 0x00, l1 = 0x00, sprite = 0x0f } = {}): Video => {
@@ -4567,7 +4567,7 @@ describe('two layers, priority and scrolling (§12, §13)', () => {
   describe('scrolling (§13)', () => {
     /**
      * A layer whose first row of cells counts 0, 1, 2, … across the map, each
-     * cell a solid 1bpp tile of its own colour.
+     * cell a solid 1bpp tile of its own color.
      *
      * Reading a pixel then says which map column is at that screen column, and
      * a pixel inside a cell says how far into it the scroll has gone.
@@ -4695,7 +4695,7 @@ describe('two layers, priority and scrolling (§12, §13)', () => {
       ruler(vdp, L0, 32)
       writeRegister(vdp, 0x13, 8)
 
-      // Cell 1's colour byte, not cell 0's, has come to screen column 0 — the
+      // Cell 1's color byte, not cell 0's, has come to screen column 0 — the
       // attribute is indexed by the map cell the name byte came from.
       expect(shown(frame(vdp), 0)).toBe(inkOf(1))
     })

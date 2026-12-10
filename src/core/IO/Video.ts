@@ -122,7 +122,7 @@ export interface VideoObserver {
  * Sixteen rows of sixteen, so that a 4bpp sub-palette selector picks a row:
  * row 0 the sixteen TMS9918 colors the ACE has always shown, row 1 a grayscale
  * ramp, rows 2-13 twelve hues at 30° intervals, row 14 brown and row 15
- * blue-grey. Each hue row is a shading ramp — dark at index 0, the pure hue at
+ * blue-gray. Each hue row is a shading ramp — dark at index 0, the pure hue at
  * index 7, tinted toward white at index 15 — so picking a row is picking a
  * color scheme.
  *
@@ -157,7 +157,7 @@ const DEFAULT_PALETTE: ReadonlyArray<number> = [
   0x202, 0x404, 0x606, 0x808, 0x909, 0xb0b, 0xd0d, 0xf0f, 0xf2f, 0xf3f, 0xf5f, 0xf7f, 0xf8f, 0xfaf, 0xfcf, 0xfdf, // C  magenta
   0x201, 0x402, 0x603, 0x804, 0x905, 0xb06, 0xd07, 0xf08, 0xf29, 0xf3a, 0xf5a, 0xf7b, 0xf8c, 0xfad, 0xfcd, 0xfde, // D  rose
   0x110, 0x321, 0x431, 0x642, 0x742, 0x852, 0xa63, 0xb73, 0xb84, 0xc96, 0xca7, 0xdb8, 0xdba, 0xecb, 0xedc, 0xfee, // E  brown / sepia
-  0x112, 0x223, 0x334, 0x446, 0x468, 0x579, 0x68a, 0x79c, 0x8ac, 0x9ad, 0xabd, 0xbcd, 0xbce, 0xcde, 0xdee, 0xeef, // F  blue-grey
+  0x112, 0x223, 0x334, 0x446, 0x468, 0x579, 0x68a, 0x79c, 0x8ac, 0x9ad, 0xabd, 0xbcd, 0xbce, 0xcde, 0xdee, 0xeef, // F  blue-gray
 ]
 
 /**
@@ -597,7 +597,7 @@ const VMODE_MASK = 0x0f
  * 8x8 cells and nothing more, and a program is free to run it at 4bpp with
  * per-cell attributes even though it is where a Graphics I program lands (§9).
  *
- * `originX`/`originY` centre the picture in the 320x240 frame, which is what
+ * `originX`/`originY` center the picture in the 320x240 frame, which is what
  * §3's position column says for all four: Text at x 40, the 8-pixel-cell
  * 192-line modes at x 32 y 24, Graphics at x 32 with no vertical border, Full
  * edge to edge. Everything outside is backdrop.
@@ -906,7 +906,7 @@ export class Video implements IO {
    * is what collides, and it holds the *lowest* slot covering the pixel so that
    * the detailed map can name both members of a pair. `painted` records that a
    * visible pixel has been written, which is what makes the lower slot win the
-   * pixel; a legacy sprite coloured 0 covers without painting, exactly as a
+   * pixel; a legacy sprite colored 0 covers without painting, exactly as a
    * TMS9918's transparent sprite collides without occluding.
    *
    * Cleared by the first sprite on each line rather than per line, so a line
@@ -1922,7 +1922,7 @@ export class Video implements IO {
 
     // §9: the legacy submode pins depth and attribute source and ignores
     // `L0CTRL`'s fields for both. Its enable bit still applies; its opacity bit
-    // does not, because a TMS9918's colour 0 is transparent — a cell drawn in it
+    // does not, because a TMS9918's color 0 is transparent — a cell drawn in it
     // shows the backdrop, not black — and `L0CTRL` resets with index 0 opaque
     // for the sake of the new modes, not the old ones.
     const depth = legacy ? DEPTH_1BPP : control & LXCTRL_DEPTH
@@ -1996,7 +1996,7 @@ export class Video implements IO {
 
       let pattern = this.vram[(nameRow + col) & VRAM_MASK]!
 
-      // §8's four attribute sources. `NONE` at 1bpp is coloured by `COLOR`,
+      // §8's four attribute sources. `NONE` at 1bpp is colored by `COLOR`,
       // which is what makes today's text mode need no attribute table at all;
       // at the other depths it means no flip, no priority and no ninth pattern
       // bit. Its sub-palette is 0 at 2bpp, where `LxPAL` already picks the
@@ -2062,7 +2062,7 @@ export class Video implements IO {
         // ignores the sub-palette — one group of 256 covers the whole palette —
         // and the ninth pattern bit, there being no room for 512 tiles of 64
         // bytes in 64 KB. b6 it does not ignore: priority is a property of the
-        // cell, not of its colours.
+        // cell, not of its colors.
         if (depth !== DEPTH_8BPP && (attribute & ATTR_PATTERN_BIT8) !== 0) pattern |= 0x100
         const patternRow = (attribute & ATTR_FLIP_Y) !== 0 ? CELL_HEIGHT - 1 - row : row
         const rowAddress = patternBase + pattern * tileBytes + patternRow * rowBytes
@@ -2159,7 +2159,7 @@ export class Video implements IO {
 
     // §10's palette mapping is §8's with `SPRPAL` in `LxPAL`'s place: the index
     // of a pixel is `((SPRPAL × 16 + subpal) × 2^bpp + value) & $FF`. A legacy
-    // sprite's colour is a palette index of its own and takes no `SPRPAL` (§9).
+    // sprite's color is a palette index of its own and takes no `SPRPAL` (§9).
     const paletteHigh = legacy ? 0 : (this.reg(REG_SPRPAL) & 0x0f) << 4
 
     const bits = DEPTH_BITS[depth]!
@@ -2248,12 +2248,12 @@ export class Video implements IO {
       // first palette entry in it.
       //
       // In the legacy submode the group number *is* the palette index: §9 makes
-      // b3:0 a direct index into palette row 0 — the TMS9918's sixteen colours —
+      // b3:0 a direct index into palette row 0 — the TMS9918's sixteen colors —
       // rather than a sub-palette, and `paletteHigh` is 0 there.
       const group = paletteHigh | (attributes & SPRITE_SUBPALETTE)
       const groupBase = (group << bits) & 0xff
 
-      // Colour 0 on a TMS9918 is invisible but not absent: it collides, and it
+      // Color 0 on a TMS9918 is invisible but not absent: it collides, and it
       // does not occlude the sprite behind it. That is the whole point of the
       // idiom, so the pixels are walked and only the write is skipped.
       const invisible = legacy && (attributes & SPRITE_SUBPALETTE) === 0
@@ -2294,7 +2294,7 @@ export class Video implements IO {
         }
 
         // Priority among sprites is the table index (§10), so the pixel belongs
-        // to whichever sprite painted it first. A legacy colour-0 sprite is
+        // to whichever sprite painted it first. A legacy color-0 sprite is
         // invisible but not absent: it does not claim the pixel, so the sprite
         // behind it still shows through — that is the whole point of the idiom.
         if (painted[x] !== 0 || invisible) continue

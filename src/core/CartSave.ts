@@ -95,7 +95,7 @@ const view = (bytes: Uint8Array): DataView =>
 export const crc32hex = (bytes: Uint8Array): string =>
   crc32(bytes).toString(16).padStart(8, '0')
 
-/** Serialise an overlay. `sectors` need not be ordered; records always are. */
+/** Serialize an overlay. `sectors` need not be ordered; records always are. */
 export function encodeSave(
   image: Uint8Array,
   sectors: Iterable<[number, Uint8Array]>

@@ -4,7 +4,7 @@
 // video tests by hand it runs these ones against its core, through an N-API
 // adapter that presents `Video`'s public surface (AC6502-PICOVDP/PLAN.md section 4).
 // This config swaps the module and nothing else: same test file, same helpers,
-// same assertions. A test that passes here and against `Video.ts` is a behaviour
+// same assertions. A test that passes here and against `Video.ts` is a behavior
 // the two implementations share.
 //
 //   PICOVDP_ADDON=/path/to/6502-PICOVDP/host/node/Video.cjs npm run test:picovdp

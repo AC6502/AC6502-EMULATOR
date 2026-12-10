@@ -146,9 +146,9 @@ function describeDifference(fixture, actual, expected) {
     return firstStructuralDifference(actual.structural, expected.structural)
   }
   return (
-    labelled('VRAM', fixtures.diffBytes(actual.vram, expected.vram)) ??
-    labelled('index frame', fixtures.diffFrame(actual.indices, expected.indices)) ??
-    labelled(
+    labeled('VRAM', fixtures.diffBytes(actual.vram, expected.vram)) ??
+    labeled('index frame', fixtures.diffFrame(actual.indices, expected.indices)) ??
+    labeled(
       'pixel frame',
       fixtures.diffFrame(actual.rgba, expected.rgba, {
         channels: 4,
@@ -171,7 +171,7 @@ function truncate(text) {
   return text.length > 72 ? `${text.slice(0, 69)}...` : text
 }
 
-function labelled(what, difference) {
+function labeled(what, difference) {
   return difference === null ? null : `${what}: ${difference}`
 }
 

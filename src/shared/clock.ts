@@ -39,10 +39,10 @@ export function isClockFrequency(value: unknown): value is number {
  * it this way.
  */
 export function readClockText(text: string): number | null {
-  const normalised = text.trim().toLowerCase().replace(/[\s_]/g, '')
-  if (normalised === '1' || normalised === '1mhz') return CLOCK_1MHZ
-  if (normalised === '2' || normalised === '2mhz') return CLOCK_2MHZ
-  const value = Number(normalised)
+  const normalized = text.trim().toLowerCase().replace(/[\s_]/g, '')
+  if (normalized === '1' || normalized === '1mhz') return CLOCK_1MHZ
+  if (normalized === '2' || normalized === '2mhz') return CLOCK_2MHZ
+  const value = Number(normalized)
   return isClockFrequency(value) ? value : null
 }
 

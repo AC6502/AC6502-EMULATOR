@@ -9,7 +9,7 @@
  *
  * `.prg` and `.bas` are not different formats. A `.prg` is a program image whose
  * BASIC part is a one-line stub (`10 SYS 2060`) and which carries machine code
- * after the end marker. Nothing here inspects the file extension — behaviour is
+ * after the end marker. Nothing here inspects the file extension — behavior is
  * chosen by the caller's verb, as on the real machine, where LOAD means "program
  * image to $0800" and BLOAD means "raw bytes to an explicit address".
  *
@@ -62,7 +62,7 @@ function writeWord(bus: MemoryBus, address: number, value: number): void {
 }
 
 /**
- * True once BASIC has *finished* initialising its workspace. BasColdInit writes
+ * True once BASIC has *finished* initializing its workspace. BasColdInit writes
  * the end-of-program pointers unconditionally, so a fixup applied before it
  * completes is overwritten.
  *
@@ -71,7 +71,7 @@ function writeWord(bus: MemoryBus, address: number, value: number): void {
  * workspace looks ready but the pointers have not been written yet. BAS_WARM is
  * the last thing it writes, so it is the only signal that closes that window.
  * TXTTAB and MEMSIZ are still checked to avoid mistaking a stray $A5 in
- * uninitialised memory for a booted BASIC.
+ * uninitialized memory for a booted BASIC.
  */
 export function isBasicReady(bus: MemoryBus): boolean {
   return (
@@ -88,7 +88,7 @@ export function isBasicReady(bus: MemoryBus): boolean {
  * Split out from loadProgramImage so a caller that wrote an image before BASIC
  * was up — an emulator's load button used while the machine is reset, or a CLI
  * that preloads a program and then boots — can retry as the machine runs and
- * apply the fixup the moment BASIC finishes initialising. Cheap enough to call
+ * apply the fixup the moment BASIC finishes initializing. Cheap enough to call
  * on every frame; it reads three bytes until BASIC is up.
  */
 export function applyProgramPointers(bus: MemoryBus, byteLength: number): boolean {

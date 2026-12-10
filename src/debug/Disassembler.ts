@@ -39,7 +39,7 @@ export const formatWord = (value: number): string => `$${hex(value & 0xffff, 4)}
  *
  * Always returns something. An unimplemented opcode disassembles as its
  * mnemonic `???` with the width the W65C02S gives it, so stepping through data
- * stays in sync with what the CPU will actually do rather than desynchronising
+ * stays in sync with what the CPU will actually do rather than desynchronizing
  * at the first odd byte.
  */
 export function disassembleOne(

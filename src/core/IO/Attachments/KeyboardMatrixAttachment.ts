@@ -122,7 +122,7 @@ export function pullThrough(rows: readonly number[], lowA: number, lowB: number)
  *
  * Nothing is driven high through a key: a line the VIA drives high is left to
  * the low side, as the low side wins on the board. The keyboard encoder's own
- * scanning is not modelled here; it hands the 6502 ASCII instead (see
+ * scanning is not modeled here; it hands the 6502 ASCII instead (see
  * KeyboardEncoderAttachment).
  */
 export class KeyboardMatrixAttachment extends AttachmentBase {

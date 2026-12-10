@@ -617,7 +617,7 @@ describe('TMS9918A', () => {
       vdp.setVramByte(0x3B00 + 4, 0xFF)  // Y → 0
       vdp.setVramByte(0x3B00 + 5, 0x00)  // X = 0
       vdp.setVramByte(0x3B00 + 6, 0x00)  // Name = 0
-      vdp.setVramByte(0x3B00 + 7, 0x0E)  // Color = 14 (grey)
+      vdp.setVramByte(0x3B00 + 7, 0x0E)  // Color = 14 (gray)
 
       // Sentinel
       vdp.setVramByte(0x3B00 + 8, 0xD0)

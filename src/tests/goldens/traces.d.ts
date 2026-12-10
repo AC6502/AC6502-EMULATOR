@@ -33,7 +33,7 @@ export interface ReplayedCheckpoint {
   settle: number
   /** Reads and writes between its first row's latch and its last's. */
   window: number
-  /** Set by `analyseTrace`. */
+  /** Set by `analyzeTrace`. */
   class?: 'static' | 'dynamic'
 }
 
@@ -83,6 +83,6 @@ export declare function replayTrace(
   trace: Trace,
   options?: ReplayOptions
 ): ReplayResult
-export declare function analyseTrace(engine: TraceEngine, trace: Trace): ReplayedCheckpoint[]
+export declare function analyzeTrace(engine: TraceEngine, trace: Trace): ReplayedCheckpoint[]
 export declare function annotateTrace(trace: Trace, checkpoints: ReplayedCheckpoint[]): Trace
 export declare function annotationsOf(trace: Trace): Map<string, Annotation>

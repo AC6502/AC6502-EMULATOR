@@ -24,7 +24,7 @@ import { RTC } from '../../core/IO/RTC'
 import { Video } from '../../core/IO/Video'
 import { FIXTURES, diffBytes, diffFrame, readGolden } from './fixtures'
 import type { Capture, Fixture } from './fixtures'
-import { analyseTrace, annotationsOf, decodeTrace, eventsOf, recordFixture, tracePath } from './traces'
+import { analyzeTrace, annotationsOf, decodeTrace, eventsOf, recordFixture, tracePath } from './traces'
 import type { Trace } from './traces'
 
 const engine = { Machine, RTC, Video }
@@ -70,7 +70,7 @@ describe.each(FIXTURES.map((fixture): [string, Fixture] => [fixture.name, fixtur
     })
 
     it('replays with no CPU to every golden, with the class it says', () => {
-      const checkpoints = analyseTrace(engine, committed)
+      const checkpoints = analyzeTrace(engine, committed)
       const annotations = annotationsOf(committed)
 
       expect(checkpoints.map((checkpoint) => checkpoint.name)).toEqual(

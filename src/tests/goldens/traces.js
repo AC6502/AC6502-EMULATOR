@@ -258,7 +258,7 @@ function divergence(trace, index, expected, actual) {
  * `options.freezeAt = { settle, frame }` stops following the trace at that
  * frame's first-row latch, with `settle` operations applied, and ticks on with
  * no more until the frame is presented. Its index frame is returned as
- * `frozen`. See `analyseTrace`.
+ * `frozen`. See `analyzeTrace`.
  */
 function replayTrace(engine, trace, options = {}) {
   const { Video } = engine
@@ -395,7 +395,7 @@ function replayTrace(engine, trace, options = {}) {
  * changes nothing that border shows — so the class is decided by running it,
  * not by counting them.
  */
-function analyseTrace(engine, trace) {
+function analyzeTrace(engine, trace) {
   const { checkpoints } = replayTrace(engine, trace)
   for (const checkpoint of checkpoints) {
     const { frozen } = replayTrace(engine, trace, {
@@ -406,7 +406,7 @@ function analyseTrace(engine, trace) {
   return checkpoints
 }
 
-/** The trace with each `C` line carrying what `analyseTrace` found. */
+/** The trace with each `C` line carrying what `analyzeTrace` found. */
 function annotateTrace(trace, checkpoints) {
   const byName = new Map(checkpoints.map((checkpoint) => [checkpoint.name, checkpoint]))
   return {
@@ -447,7 +447,7 @@ module.exports = {
   decodeTrace,
   eventsOf,
   replayTrace,
-  analyseTrace,
+  analyzeTrace,
   annotateTrace,
   annotationsOf
 }

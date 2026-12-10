@@ -78,11 +78,11 @@ describe('isBasicReady', () => {
     expect(isBasicReady(new FakeBus())).toBe(false)
   })
 
-  it('is true once BASIC has initialised its workspace', () => {
+  it('is true once BASIC has initialized its workspace', () => {
     expect(isBasicReady(bootedBus())).toBe(true)
   })
 
-  it('is false when only TXTTAB looks initialised', () => {
+  it('is false when only TXTTAB looks initialized', () => {
     const bus = new FakeBus()
     bus.setWord(BAS_TXTTAB, 0x0800)
     expect(isBasicReady(bus)).toBe(false)

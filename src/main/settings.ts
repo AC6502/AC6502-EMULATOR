@@ -92,7 +92,7 @@ export class SettingsService {
    *
    * Version 2 to 3: the port's own flow control went, and the serial card
    * came. `flowControl` carries over as it is — it was always the far end
-   * honouring RTS, which is what it still says. `serialConfig.rtscts` is
+   * honoring RTS, which is what it still says. `serialConfig.rtscts` is
    * dropped: the port opens without the OS's RTS/CTS whatever it says, and a
    * field that is written back but never read would read as a choice still in
    * force. The card takes `DEFAULT_SERIAL_CARD` (see `load`), the ACE with both

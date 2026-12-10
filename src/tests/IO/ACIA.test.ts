@@ -581,7 +581,7 @@ describe('ACIA (6551 ACIA)', () => {
   // RTSB is driven by the command register's TIC bits (3-2): 00 is RTSB high,
   // the machine telling the far end to stop, and echo mode drives it low. It is
   // independent of DTR. The BIOS writes $01 (DTR on, TIC 00) when its input
-  // buffer is nearly full and $09 (TIC 10) once it drains. Honouring it is a
+  // buffer is nearly full and $09 (TIC 10) once it drains. Honoring it is a
   // host setting, `flowControl`: what the far end of the cable does.
   describe('RTS', () => {
     it('follows TIC: only 00 is high, whatever DTR says', () => {
@@ -609,7 +609,7 @@ describe('ACIA (6551 ACIA)', () => {
     const RTS_HIGH = 0x01 // DTR on, TIC 00: receiver enabled, RTSB high
     const RTS_LOW = 0x09 // DTR on, TIC 10: receiver enabled, RTSB low
 
-    it('is on by default: the far end honours RTS', () => {
+    it('is on by default: the far end honors RTS', () => {
       expect(serialCard.flowControl).toBe(true)
     })
 

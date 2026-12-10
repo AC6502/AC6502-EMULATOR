@@ -119,7 +119,7 @@ export interface Snapshot {
   /**
    * The last byte on the data bus (`Machine.bus`), which an empty slot reads back.
    *
-   * Optional, and no version bump: a snapshot saved before the bus was modelled has
+   * Optional, and no version bump: a snapshot saved before the bus was modeled has
    * none and restores as `0`, and nothing a program does can tell the difference,
    * because a restored machine's first bus access (an opcode fetch, or an interrupt's
    * stack push) replaces it. It is stored so that capture, restore and capture again

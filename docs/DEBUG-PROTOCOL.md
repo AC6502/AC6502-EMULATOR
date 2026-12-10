@@ -97,7 +97,7 @@ notifications — they run, and nothing is returned, not even on failure.
 
 The desktop app opens a listening socket, so this is not optional.
 
-| Guard | Behaviour |
+| Guard | Behavior |
 |---|---|
 | Bind address | `127.0.0.1` unless `--debug-host` says otherwise |
 | Token | Generated per session, published in the lock file. Required on any non-loopback bind; optional from loopback, where anything that could read the token could equally attach a debugger to the process |
@@ -173,7 +173,7 @@ restores it.
 serial-console machine whatever `--vdp` said. A script that needs one card should
 check it here rather than infer it from the picture.
 
-`flowControl` is whether serial input honours RTS/CTS flow control
+`flowControl` is whether serial input honors RTS/CTS flow control
 ([below](#serial)). It is `true` unless `6502 run --peer-rts ignore` (or the
 older `--no-flow-control`), `session.config` or the app's Settings turned it off. `session.config` can set it on a headless host; the app
 refuses (`NOT_SUPPORTED`), because its Settings panel owns the setting.
@@ -231,7 +231,7 @@ returning immediately, so run-to-cursor inside a loop does something useful. It
 removes its temporary breakpoint however it exits.
 
 `step over` and `step out` track call depth across `JSR` and `RTS`/`RTI`. Hand-rolled
-stack manipulation can desynchronise that, so they are bounded and report a
+stack manipulation can desynchronize that, so they are bounded and report a
 `trap` rather than hanging.
 
 ### bp
@@ -365,7 +365,7 @@ at the same point in the program whatever speed the host runs at.
 **Flow control is on by default.** Pacing alone does not stop a long paste
 overrunning the BIOS's 256-byte input buffer: crunching a line of BASIC can take
 longer than a hundred characters of line time. With `flowControl` on, input also
-honours RTS, as a terminal set to RTS/CTS flow control does. While the machine
+honors RTS, as a terminal set to RTS/CTS flow control does. While the machine
 holds the ACIA's RTS high — command register bits 3-2 clear and echo mode off,
 which is the reset state and what the BIOS writes as `$01` when its input buffer
 is nearly full — nothing more is sent: `serial.write` still queues, and the queue

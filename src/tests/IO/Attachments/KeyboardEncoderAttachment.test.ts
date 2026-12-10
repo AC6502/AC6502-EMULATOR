@@ -760,7 +760,7 @@ describe('KeyboardEncoderAttachment', () => {
     })
   })
 
-  // The single most important behaviour for the joystick-read contract: the
+  // The single most important behavior for the joystick-read contract: the
   // encoder must NOT release the port the instant the enable line goes high.
   // Real firmware polls CB2/CA2 and takes tens of microseconds; an emulator with
   // zero latency certifies a BIOS settle wait that cannot run on hardware.

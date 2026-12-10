@@ -78,7 +78,7 @@ function onCancel() {
 }
 
 /*
-  Centred, but never taller than the screen it is centred on.
+  Centered, but never taller than the screen it is centered on.
 
   Without the cap this was a fixed header, a 200px box and a footer measured
   against nothing, so on a phone the Send button sat below the bottom of the
@@ -104,7 +104,7 @@ function onCancel() {
 
 /*
   A phone in landscape with the keyboard up has perhaps 150px of viewport left.
-  Centring in that puts the box under the keyboard; pinning it to the top keeps
+  Centering in that puts the box under the keyboard; pinning it to the top keeps
   the textarea and the buttons where the browser can scroll them into view.
 */
 @media (max-height: 560px) {

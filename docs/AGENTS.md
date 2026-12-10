@@ -320,7 +320,7 @@ Add `--json` to any `dbg` command for the raw result.
 
 ## Traps
 
-Every one of these is real machine or firmware behaviour rather than an emulator
+Every one of these is real machine or firmware behavior rather than an emulator
 quirk, and every one has cost someone an hour.
 
 **Wait for a prompt before typing.** Input sent to a machine that has not

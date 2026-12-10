@@ -190,7 +190,7 @@ const TMS_MODE_NAMES: Record<string, string> = {
   MULTICOLOR: 'Multicolor'
 }
 
-/** §9's names, as the spec capitalises them. */
+/** §9's names, as the spec capitalizes them. */
 const GEOMETRY_NAMES: Record<string, string> = {
   text: 'Text',
   compact: 'Compact',
@@ -281,7 +281,7 @@ function formatTmsVideoInfo(info: TmsVideoInfo): string {
   ].join('\n')
 }
 
-/** The register file, sixteen to a row, each row labelled by its first register. */
+/** The register file, sixteen to a row, each row labeled by its first register. */
 export function formatVideoRegisters(registers: number[]): string {
   const lines: string[] = []
   for (let first = 0; first < registers.length; first += 16) {

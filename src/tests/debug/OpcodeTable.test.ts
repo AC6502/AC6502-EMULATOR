@@ -9,7 +9,7 @@ import { CPU } from '../../core/CPU'
  * them — but `Function.prototype.bind` prefixes the target's name, so a *test*
  * can recover "IMM" from "bound IMM". That is what makes checking the modes
  * possible, and the modes are the part that matters: they determine instruction
- * length, and a wrong length desynchronises every instruction after it.
+ * length, and a wrong length desynchronizes every instruction after it.
  */
 describe('OpcodeTable', () => {
   const cpu = new CPU(

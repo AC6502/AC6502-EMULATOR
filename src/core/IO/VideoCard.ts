@@ -22,7 +22,7 @@ export const VDP_MODELS: readonly VdpModel[] = ['tms9918a', 'picovdp']
 /**
  * The output frame of both cards: 320 x 240, one RGBA quad per pixel in
  * `buffer` and one palette index per pixel in `frameIndices()`. The TMS9918A
- * centres its 256 x 192 in it; the PICOVDP's §3 virtual frame is this size.
+ * centers its 256 x 192 in it; the PICOVDP's §3 virtual frame is this size.
  */
 export const DISPLAY_WIDTH = 320
 export const DISPLAY_HEIGHT = 240

@@ -29,7 +29,7 @@ export function defaultLockPath(): string {
 
 export function writeLock(path: string, lock: SessionLock): void {
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
-  // 0600: the file holds the token that authorises driving the machine and
+  // 0600: the file holds the token that authorizes driving the machine and
   // reading its CF image. Other users on the box have no business with it.
   writeFileSync(path, `${JSON.stringify(lock, null, 2)}\n`, { mode: 0o600 })
 }

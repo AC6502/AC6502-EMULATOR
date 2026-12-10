@@ -61,7 +61,7 @@ DISP_ON             = $40
 SPR_OFF             = $26
 
 VMODE_TEXT          = $01        ; 40 x 24 cells of 6 x 8 (§9)
-CTRL_1BPP_CELL      = $30        ; `L0CTRL`: 1bpp, a colour byte per cell, enabled, index 0 opaque
+CTRL_1BPP_CELL      = $30        ; `L0CTRL`: 1bpp, a color byte per cell, enabled, index 0 opaque
 
 ; `FONT` (§5, §7): b7 clear is layer 0's pattern table, b6:0 the font ID.
 FONT_CP437_L0       = $00
@@ -85,7 +85,7 @@ L0PAT_MOVED         = $02        ; FONT_MOVED / $800
 COLS                = 40
 ROWS                = 24
 
-; The character grid: 16 x 16, each character followed by a space, centred.
+; The character grid: 16 x 16, each character followed by a space, centered.
 GRID_LEFT           = 4
 GRID_TOP            = 4
 
@@ -243,7 +243,7 @@ SetupCommon:
   lda #CTRL_1BPP_CELL
   ldx #R_L0CTRL
   jsr SetReg
-  lda #$00                          ; palette row 0: the nibbles are its colours
+  lda #$00                          ; palette row 0: the nibbles are its colors
   ldx #R_L0PAL
   jsr SetReg
   lda #$F1                          ; backdrop black
@@ -325,7 +325,7 @@ NameAt:
   rts
 
 ; The attribute table: white on dark blue for the title row, and one of eight
-; inks on black for each grid row, so that every cell's colour byte is read.
+; inks on black for each grid row, so that every cell's color byte is read.
 DrawAttributes:
   lda #<ATTR
   ldx #>ATTR
@@ -358,7 +358,7 @@ DrawAttributes:
 ; =============================================================================
 
 ; Foreground nibble on black (1): white, light yellow, light green, cyan,
-; light red, magenta, light blue, grey.
+; light red, magenta, light blue, gray.
 Inks:
   .byte $F1, $B1, $31, $71, $91, $D1, $51, $E1
 

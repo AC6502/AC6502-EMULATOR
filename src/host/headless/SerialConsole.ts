@@ -60,11 +60,11 @@ export class SerialConsole {
    * holding itself is the machine's queue (`ACIA.readyToReceive`) together
    * with `pump`, so this is the machine's `flowControl`.
    */
-  get honoursRts(): boolean {
+  get honorsRts(): boolean {
     return this.machine.flowControl
   }
 
-  set honoursRts(on: boolean) {
+  set honorsRts(on: boolean) {
     this.machine.flowControl = on
   }
 

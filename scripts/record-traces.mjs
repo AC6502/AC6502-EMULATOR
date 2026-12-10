@@ -77,23 +77,23 @@ function main() {
       }
     }
 
-    let analysed
+    let analyzed
     try {
-      analysed = traces.analyseTrace(engine, trace)
+      analyzed = traces.analyzeTrace(engine, trace)
     } catch (error) {
       fail(`${fixture.name}: the trace does not replay: ${error.message}`)
     }
-    for (const checkpoint of analysed) {
+    for (const checkpoint of analyzed) {
       const difference = differenceFromGolden(fixture.name, checkpoint.name, checkpoint.capture)
       if (difference) fail(`${fixture.name}/${checkpoint.name} replays wrong: ${difference}`)
     }
-    const annotated = traces.annotateTrace(trace, analysed)
+    const annotated = traces.annotateTrace(trace, analyzed)
 
     const path = traces.tracePath(fixture.name)
     const existing = existsSync(path) ? traces.decodeTrace(readFileSync(path)) : null
     const same = existing && sameLines(existing.lines, annotated.lines)
 
-    for (const checkpoint of analysed) {
+    for (const checkpoint of analyzed) {
       process.stdout.write(
         `  ${checkpoint.class.padEnd(7)} ${fixture.name}/${checkpoint.name} — frame ${checkpoint.frame}, ` +
           `settle ${checkpoint.settle}, ${checkpoint.window} in the window\n`

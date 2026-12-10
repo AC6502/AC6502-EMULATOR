@@ -6,11 +6,11 @@
  * captured before any of the rewrite happened. The BIOS's Text-mode console and
  * Wizards Lab's Graphics I board are the two acceptance targets of the whole
  * branch, so between them these goldens cover the legacy submode the rewrite
- * has to keep working: 1bpp patterns coloured per cell and per pattern group,
+ * has to keep working: 1bpp patterns colored per cell and per pattern group,
  * palette row 0, the vertical-blank flag, sprites and their `$D0` terminator.
  *
  * **The index frame is the one that matters.** It is the 320 × 240 buffer as
- * palette indices, before the lookup that turns them into colours, so it is
+ * palette indices, before the lookup that turns them into colors, so it is
  * immune to the palette changing underneath it — which Phase 3 does — while
  * still failing on any pixel the renderer puts in the wrong place. It is
  * compared exactly and always will be. The RGBA frame is kept beside it, within
@@ -90,7 +90,7 @@ describe.each([...FIXTURES, ...TMS9918A_FIXTURES].map((fixture): [string, Fixtur
           expect(diffFrame(actual.indices, expected.indices)).toBeNull()
         })
 
-        it('draws the same frame in colour', () => {
+        it('draws the same frame in color', () => {
           expect(
             diffFrame(actual.rgba, expected.rgba, {
               channels: 4,

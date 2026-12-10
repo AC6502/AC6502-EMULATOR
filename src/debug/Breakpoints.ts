@@ -176,7 +176,7 @@ export class Breakpoints {
   }
 
   /**
-   * Find the breakpoint that should fire at `address`, honouring conditions and
+   * Find the breakpoint that should fire at `address`, honoring conditions and
    * ignore counts. Returns undefined when the map hit but nothing qualified —
    * a condition that came out false, or a hit still being counted down.
    */

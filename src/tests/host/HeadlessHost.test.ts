@@ -305,7 +305,7 @@ describe('HeadlessHost', () => {
        *
        * **Proved on the bench the same day**, on a real KIM: pastes of 50, 100,
        * 150 and 300 lines (to 14 KB) arrived byte-perfect with the host
-       * honouring RTS, the board answering afterwards; with flow control off it
+       * honoring RTS, the board answering afterwards; with flow control off it
        * stayed lossy and stayed up; and `POKE 36866,1` followed by `PRINT`
        * printed. These cases are the same shape, one repository down, and the
        * chip model they run on is unchanged.

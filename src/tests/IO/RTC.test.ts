@@ -213,7 +213,7 @@ describe('RTC', () => {
 
 			const result = rtc.tick(1)
 
-			expect(result & 0x80).toBe(0x80) // IRQ signalled via return value
+			expect(result & 0x80).toBe(0x80) // IRQ signaled via return value
 			const controlA = rtc.read(0x0e)
 			expect(controlA & 0x08).toBe(0x08)
 			expect(controlA & 0x01).toBe(0x01)
@@ -228,7 +228,7 @@ describe('RTC', () => {
 
 			const result = rtc.tick(1)
 
-			expect(result & 0x80).toBe(0x80) // IRQ signalled via return value
+			expect(result & 0x80).toBe(0x80) // IRQ signaled via return value
 			const controlA = rtc.read(0x0e)
 			expect(controlA & 0x02).toBe(0x02)
 			expect(controlA & 0x01).toBe(0x01)
@@ -241,7 +241,7 @@ describe('RTC', () => {
 
 			const result = rtc.tick(1)
 
-			expect(result & 0x40).toBe(0x40) // NMI signalled via return value bit 6
+			expect(result & 0x40).toBe(0x40) // NMI signaled via return value bit 6
 			expect(rtc.read(0x0f) & 0x02).toBe(0)
 		})
 	})

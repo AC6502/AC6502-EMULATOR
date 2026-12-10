@@ -8,7 +8,7 @@ import type { SerialLines } from '../../core/SerialPeer'
 /**
  * Presents a headless machine to the debug protocol.
  *
- * Thin on purpose. Everything with behaviour lives either in the host (which
+ * Thin on purpose. Everything with behavior lives either in the host (which
  * knows how to run a machine) or in the method table (which knows the
  * protocol); this only says which of the host's capabilities exist, which is
  * exactly what changes between hosts.

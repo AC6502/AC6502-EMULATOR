@@ -96,7 +96,7 @@ describe('run --screenshot', () => {
 })
 
 describe('run --flow-control / --no-flow-control', () => {
-  it('is in the help, deprecated in favour of --peer-rts, which says it is on by default', async () => {
+  it('is in the help, deprecated in favor of --peer-rts, which says it is on by default', async () => {
     const chunks: string[] = []
     const out = jest.spyOn(process.stdout, 'write').mockImplementation((chunk: unknown) => {
       chunks.push(String(chunk))

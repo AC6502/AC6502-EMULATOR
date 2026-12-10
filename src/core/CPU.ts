@@ -203,7 +203,7 @@ export class CPU {
    * The interrupt is serviced *here* rather than by the post-decode check in
    * tick(), so the address pushed is the instruction after WAI and not the one
    * after that. When I is set irq() does nothing, which is precisely the
-   * documented behaviour: the processor wakes and carries straight on without
+   * documented behavior: the processor wakes and carries straight on without
    * servicing anything.
    */
   private releaseHalt(): boolean {
@@ -944,7 +944,7 @@ export class CPU {
     // DEC $nnnn,X is a flat 7, crossing or not — the one place the shifts and
     // the counters part company. Table 4-1 prices addressing modes, so reading
     // it alone gives 4 + 2 for read-modify-write and note 1 on top, which is
-    // what ASL, ROL, LSR and ROR do get. The CMOS optimisation only reached the
+    // what ASL, ROL, LSR and ROR do get. The CMOS optimization only reached the
     // shifters: the data sheet's own opcode matrix, and every published table
     // after it, keeps INC and DEC at the NMOS 7. Hence 7 in the table here and
     // 0 returned, so ABX's page-crossing result cannot make it 8.
@@ -1108,7 +1108,7 @@ export class CPU {
     this.incSP()
     this.st = this.read(0x0100 + this.sp)
     // Neither bit survives the pull: bit 5 always reads back as 1, and bit 4
-    // has nowhere to be stored. Same normalisation as RTI.
+    // has nowhere to be stored. Same normalization as RTI.
     this.setFlag(CPU.B, false)
     this.setFlag(CPU.U, true)
     return 0

@@ -26,7 +26,7 @@ import { DEFAULT_SERIAL_CARD } from '@shared/serialCard'
 import { DEFAULT_FREQUENCY } from '@shared/clock'
 
 // CF card size: real machine = 256 disks × 1 MB = 256 MB.
-// Initialised at full size so LBA addressing matches the real machine.
+// Initialized at full size so LBA addressing matches the real machine.
 // Persistence (usePersistence) overwrites this with saved/default data on startup.
 const CF_CARD_SIZE = 256 * 1024 * 1024
 

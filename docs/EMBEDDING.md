@@ -81,13 +81,13 @@ does not read the one chosen in the full app's Settings.
 
 **`autotype`** understands `\r`, `\n`, `\t` and `\\` written literally, so
 `autotype=RUN\r` does what it looks like. It waits for BASIC to finish
-initialising before typing (the same signal the program loader uses), and gives
+initializing before typing (the same signal the program loader uses), and gives
 up waiting after ten seconds — so it still fires behind a cartridge, which never
 brings BASIC up at all.
 
 **Nothing here is fatal.** A malformed value falls back to its default and logs a
 warning to the console (and to a dismissible banner in the frame); an
-unrecognised parameter is ignored outright. That is deliberate: if you pin an
+unrecognized parameter is ignored outright. That is deliberate: if you pin an
 emulator version and later start passing a parameter that version has never
 heard of, you get a working emulator, not a blank frame.
 

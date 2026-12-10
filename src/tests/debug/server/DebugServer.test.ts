@@ -167,7 +167,7 @@ describe('HTTP one-shot calls', () => {
   })
 })
 
-describe('authorisation', () => {
+describe('authorization', () => {
   it('accepts a loopback caller with no token', async () => {
     const { post } = await serve()
     expect((await post(call('session.info'))).status).toBe(200)

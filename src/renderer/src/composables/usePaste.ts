@@ -54,7 +54,7 @@ const KEY_UP_MS = 20
 export function usePaste() {
   const store = useEmulatorStore()
 
-  let cancelled = false
+  let canceled = false
 
   /**
    * Type `text` into the running machine as a sequence of emulated key presses.
@@ -63,20 +63,20 @@ export function usePaste() {
   async function injectText(text: string): Promise<void> {
     const machine = store.machine
     if (!machine || !store.isRunning) return
-    cancelled = false
+    canceled = false
 
     for (const ch of text) {
-      if (cancelled) break
+      if (canceled) break
       const key = charToKey(ch)
       if (!key) continue
 
       // Wait for room: the keyboard encoder holds 16 keys and hands over one
       // per 20 ms of emulated time, so a paste into a machine running slower
       // than real time would otherwise outrun it and lose keys
-      while (!cancelled && machine.keyboardEncoderAttachment && !machine.keyboardEncoderAttachment.canTakeKey()) {
+      while (!canceled && machine.keyboardEncoderAttachment && !machine.keyboardEncoderAttachment.canTakeKey()) {
         await sleep(KEY_UP_MS)
       }
-      if (cancelled) break
+      if (canceled) break
 
       if (key.shift) machine.onKeyDown(HID_SHIFT)
       machine.onKeyDown(key.hid)
@@ -89,7 +89,7 @@ export function usePaste() {
   }
 
   function cancel() {
-    cancelled = true
+    canceled = true
   }
 
   return { injectText, cancel }

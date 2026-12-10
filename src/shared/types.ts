@@ -225,12 +225,12 @@ export interface AppSettings {
    */
   frequency: number
   /**
-   * Whether the console honours the machine's RTS (`--peer-rts`, and the
+   * Whether the console honors the machine's RTS (`--peer-rts`, and the
    * older `--[no-]flow-control`): input waits while RTS is high. On by
    * default, as a terminal set up for the board is.
    *
    * Also holds bytes a real port has already delivered, which a device that
-   * honours RTS itself sent before it saw RTS rise.
+   * honors RTS itself sent before it saw RTS rise.
    */
   flowControl: boolean
   /**

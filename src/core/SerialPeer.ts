@@ -11,7 +11,7 @@ import type { SerialPin } from './IO/SerialCard'
  * There are two kinds.
  *
  * - **A console or a pipe** (`SerialConsole` headless; the machine's own queue
- *   in `ACIA.tick` everywhere). It honours RTS or ignores it, which is the
+ *   in `ACIA.tick` everywhere). It honors RTS or ignores it, which is the
  *   machine's `flowControl`, and its lines are asserted unless something says
  *   otherwise — a terminal with its port open asserts them.
  * - **A real host serial port**, in the app. The machine's RTS drives the

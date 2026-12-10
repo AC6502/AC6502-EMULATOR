@@ -119,7 +119,7 @@ const api: AppApi = {
     // that request/reply correlation lives here rather than being reinvented
     // by every caller of onCall(). The callback returns plain data rather than
     // throwing — see AppApi.debug.onCall — so nothing here needs to guess at
-    // how an exception would serialise across the isolated-world boundary.
+    // how an exception would serialize across the isolated-world boundary.
     onCall: (
       callback: (
         method: string,
