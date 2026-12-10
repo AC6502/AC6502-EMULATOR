@@ -15,8 +15,8 @@ npm run test:conformance
 That is Tom Harte's `wdc65c02` ProcessorTests (2.54 million cases), Klaus Dormann's
 functional and 65C02 extended opcodes tests, Bruce Clark's decimal mode test, and
 AllSuiteA. None of them were written for this emulator, which is the point. It takes
-about ten seconds once `test-suites/` has been fetched. See the README's *CPU
-conformance suites* section for setup.
+about ten seconds once `test-suites/` has been fetched. See
+[CPU conformance suites](#cpu-conformance-suites) below for setup.
 
 `npm test` does **not** include them. Passing `npm test` is not evidence that a CPU
 change is correct.
@@ -127,3 +127,287 @@ and trace tooling relies on.
 
 Emulator VDP work lands on `main`. `v3-vdp` was merged for 3.0.0 and receives
 nothing more.
+
+---
+
+## Development
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) v22+
+- [ImageMagick](https://imagemagick.org/) + `iconutil` (macOS) — only needed to regenerate app icons
+
+### Install
+
+```sh
+git clone https://github.com/AC6502/AC6502-EMULATOR.git
+cd AC6502-EMULATOR
+npm install
+```
+
+### Run (Electron dev)
+
+```sh
+npm run dev
+```
+
+Hot-reloads the renderer; the Electron window opens automatically.
+
+### Run (Web dev)
+
+```sh
+npm run build:web
+npm run preview:web
+```
+
+### Type-check
+
+```sh
+npm run typecheck
+```
+
+### Tests
+
+```sh
+npm test
+npm run test:coverage
+bash examples/run-all.sh     # the worked examples, against a real BIOS
+```
+
+The Jest suite covers the emulator core (CPU, RAM, ROM, Cart, all I/O cards and
+attachments), the debug layer (session, breakpoints, disassembler, snapshots,
+symbols, the protocol method table and the WebSocket implementation), the headless
+host and the CLI. Several suites boot the real bundled BIOS rather than a stub, so
+a firmware-facing regression fails them.
+
+`examples/` holds runnable scripts rather than documentation fragments, and CI runs
+them — a documented command that stops working stops the build.
+
+### CPU conformance suites
+
+The CPU core is also checked against four test suites written by other people, for
+real W65C02S silicon rather than for this emulator. They are the answer to a class
+of bug that hand-written tests are bad at catching: the flag that is right in the
+nine cases someone thought to write down and wrong in the tenth.
+
+```sh
+npm run test:conformance     # fetches what it needs, then runs everything
+npm run fetch:conformance    # just the download
+```
+
+| Suite | What it is |
+| --- | --- |
+| [Tom Harte's ProcessorTests](https://github.com/SingleStepTests/ProcessorTests) (`wdc65c02` v1) | 10,000 generated cases for each of the 254 single-steppable opcodes — initial state, final state, cycle count. 2.54 million cases. |
+| [Klaus Dormann's functional test](https://github.com/Klaus2m5/6502_65C02_functional_tests) | 30 million instructions of 6502 code that checks its own results. Every documented opcode and addressing mode. |
+| Klaus Dormann's 65C02 extended opcodes test | The same, for everything the CMOS part added — including the undefined opcodes. |
+| [Bruce Clark's decimal test](http://www.6502.org/tutorials/decimal_mode.html) | Every pair of bytes added and subtracted in decimal mode, with both carries, against independently predicted results. 131,072 cases each way. |
+| AllSuiteA (HMC-6502) | Fourteen basic instruction-set tests. Narrow, but a fourth independent author. |
+
+Suites are downloaded to `test-suites/`, which is not in the repository — Harte's
+is about a gigabyte. `cc65` is needed for the decimal test, which ships as source
+because which CPU it predicts results for is an assembly-time switch:
+
+```sh
+brew install cc65      # macOS; apt-get install cc65 on Debian/Ubuntu
+```
+
+They run as a separate Jest project (`jest.conformance.cjs`) and a separate CI job,
+so `npm test` stays fast. **Anything that touches `src/core/CPU.ts` should be run
+past `npm run test:conformance` before it is committed, and the same change made in
+the [KIMULATOR](https://github.com/AC6502/AC6502-KIMULATOR) project** — the two
+copies of the file are kept byte-identical. The whole thing takes about ten seconds
+once the data is on disk.
+
+Interrupts are the exception: no suite here covers them. Harte's format cannot
+express one, and Klaus's `6502_interrupt_test` — besides needing an assembler that
+does not run on macOS — is deliberately tolerant about *when* an interrupt arrives,
+so it cannot settle the timing questions anyway. `src/tests/Interrupts.test.ts`
+covers that ground by hand instead: 23 tests over the pushed frame, the stack, the
+masking rules, level-triggered re-entry, nesting and the sampling rule. Its last
+test records the one remaining known divergence — up to one instruction of extra
+interrupt latency when a device raises the line mid-instruction — and explains what
+fixing it would cost.
+
+One divergence is deliberate and recorded in `src/tests/conformance/harte.test.ts`:
+Harte's suite times undefined opcode `$5C` at 4 cycles, and the W65C02S data sheet
+prices it at 8. The data sheet wins — it singles that opcode out where every other
+three-byte undefined opcode in the same table is 4 — and the exception asserts both
+numbers, so it fails if either side ever moves.
+
+### Golden frames
+
+What the CPU suites do for the processor, `src/tests/goldens/` does for the video
+card: it holds captures of what real programs — the bundled BIOS on its video
+console, the Wizards Lab cartridge, and the four cartridges in `samples/`, one
+cycling through the four display modes, one scrolling two layers past sprites,
+one drawing the built-in font and one that is about the *cartridge* rather than
+the card, reading three banks through one window and programming a byte into its
+own flash — actually put on screen, and `npm test` fails if the emulator
+stops reproducing them. "No faults" is a claim about a picture, and pictures fail
+quietly.
+
+```sh
+npm test -- src/tests/goldens        # check them
+npm run capture:goldens -- --check   # report what would move, change nothing
+npm run capture:goldens              # re-capture, deliberately
+```
+
+Each checkpoint stores the frame twice: as palette indices, compared exactly, and
+as a PNG, compared within a tolerance and there to be looked at when the index
+frame differs and the pixel number does not explain itself. A golden that moves is
+either an intended change — re-captured in a commit of its own that says why — or a
+bug. See `src/tests/goldens/README.md`.
+
+### The firmware's oracle
+
+The goldens are also what the AC6502-PICOVDP firmware — the real card that
+[docs/VDP-SPEC.md](docs/VDP-SPEC.md) specifies — is held to, and that project has
+no 6502. Each fixture therefore keeps a **trace** beside
+its goldens — every port access the program made to the card, timed to the tick,
+in the firmware project's `docs/TRACE.md` format — recorded through
+`Video.observer`, an optional hook that costs nothing while unset. Replayed into
+a card with no CPU, a trace reproduces every golden byte for byte, and `npm test`
+checks that it still does.
+
+```sh
+npm run record:traces -- --check   # are the traces current?
+npm run record:traces              # re-record them, after a golden moves
+npm run replay:traces              # replay them with no CPU, against the goldens
+PICOVDP_ADDON=…/6502-PICOVDP/host/node/Video.cjs npm run test:picovdp
+```
+
+The last runs `src/tests/IO/Video.test.ts`, unchanged, against the firmware's C
+core through its Node adapter instead of against `Video.ts`.
+
+### Throughput
+
+The emulator has to keep up with the machine it emulates, in a browser tab on
+whatever device opened it, so throughput is measured rather than assumed:
+
+```sh
+npm run bench                  # every workload; exits 1 if one is below its floor
+npm run bench -- wizardslab    # just one
+npm run bench -- --json        # for a script
+```
+
+Each workload is the whole machine — CPU, every slot, the SID included — run for
+a fixed stretch of emulated time in a process of its own, and reported as a
+multiple of real time at each of the two clocks, 1 MHz and 2 MHz. The programs are the golden fixtures
+above plus a serial-console BIOS; the last is a synthetic worst case that holds
+[§18](docs/VDP-SPEC.md#18-implementation-notes)'s heaviest line — two scrolled
+4bpp layers in Full mode, 64 magnified sprites competing for 32 places, detailed
+collision on — on every line of the picture, which no real program can do.
+
+On an M-series Mac, Node 26:
+
+| Workload | 1 MHz | 2 MHz | Floor at 1 MHz |
+|---|--:|--:|--:|
+| `serial` — BIOS prompt, no video card | 10.6× | 4.8× | 4× |
+| `bios` — BIOS prompt, video console | 8.1× | 4.2× | 4× |
+| `wizardslab` — Graphics I, legacy sprites | 7.9× | 4.5× | 4× |
+| `vdp-modes` — all four geometries | 7.6× | 4.2× | 4× |
+| `vdp-layers` — Full mode, two layers, sprites | 6.7× | 3.8× | 4× |
+| `worst` — §18's worst line, 240 times | 4.3× | 2.9× | 2× |
+
+The floors are headroom for slower hosts, not a claim about any one of them. They
+apply at 1 MHz, the standard clock; 2 MHz is measured and reported but not
+gated. It costs more than twice 1 MHz on the sound-heavy side,
+because the SID runs on PHI2 and is clocked twice as often. It
+is not part of `npm test` or CI: a timing gate on a shared runner fails for
+reasons that have nothing to do with the code. Run it before a change to
+`src/core/IO/Video.ts` or the CPU is considered done, as the conformance suites
+are.
+
+---
+
+## Build & Distribution
+
+### Electron (all platforms)
+
+```sh
+npm run build        # compile TypeScript + bundle renderer
+```
+
+### macOS DMG
+
+```sh
+npm run dist:mac     # requires Apple Developer ID cert in Keychain
+```
+
+Produces `dist/ac6502-emulator-<version>-mac-arm64.dmg` (notarized).
+
+### Windows NSIS
+
+```sh
+npm run dist:win     # requires Wine installed on macOS
+```
+
+Produces `dist/ac6502-emulator-<version>-win-x64.exe`.
+
+### Linux AppImage + deb
+
+```sh
+npm run dist:linux   # requires Docker running
+```
+
+Produces `dist/ac6502-emulator-<version>-linux-x86_64.AppImage` and
+`dist/ac6502-emulator_<version>_amd64.deb`.
+
+### Web (GitHub Pages)
+
+```sh
+npm run build:web    # output → dist/web/
+```
+
+Two entry points land in `dist/web/`: `index.html` (the full emulator) and
+`embed.html` (the [embeddable](docs/EMBEDDING.md) one). Both are deployed together.
+
+GitHub Actions deploys automatically on every push to `main`  
+(workflow: `.github/workflows/deploy.yml`).
+
+### Regenerate App Icons
+
+```sh
+npm run icons        # reads build/6502.png, writes build/icon.icns|ico|png
+```
+
+Requires ImageMagick (`magick`) and `iconutil` (macOS).
+
+---
+
+## Project Structure
+
+```
+src/
+  core/          Emulator engine (CPU, RAM, ROM, all I/O cards) — no browser/Node deps
+  debug/         Platform-agnostic debug layer:
+                   Session + Scheduler — own execution and pacing
+                   Breakpoints, Disassembler, Snapshot, Symbols, Expression
+                   server/ — JSON-RPC method table, WebSocket, HTTP, lock file
+  host/headless/ Windowless host; wires the console to a byte stream
+  cli/           `6502` command line — run, dbg, attach
+  main/          Electron main process (serial, storage, settings, debug bridge, CLI shim)
+  preload/       contextBridge — exposes window.api to the renderer
+  renderer/      Vue 3 UI (shared by Electron and web builds; the web build has
+                 two entry points — index.html and embed.html)
+  shared/        Types, IPC channel constants, AppApi interface
+docs/            APP.md (controls and settings), MACHINE.md (what is emulated),
+                 COMMAND-LINE.md (6502 run, dbg and attach), KNOWN-ISSUES.md,
+                 AGENTS.md (agent recipes), DEBUG-PROTOCOL.md (protocol reference),
+                 EMBEDDING.md (iframe parameters and postMessage API),
+                 VDP-SPEC.md (the PICOVDP card), MIGRATING.md (to the PICOVDP),
+                 handoff/ (what the BIOS, documentation and VCS repositories want)
+samples/         Cartridges used as golden fixtures — three for the video card, one for the Flash Cart
+examples/        Runnable worked examples, exercised by CI
+assets/
+  roms/          Bundled BIOS binary (included in Electron extraResources)
+bin/             `6502` CLI entry point
+build/           electron-builder resources (icons, gen-icon.mjs)
+scripts/         dist-win.sh, dist-linux.sh, capture-goldens.mjs, bench.mjs,
+                 record-traces.mjs, replay-trace.mjs
+jest.picovdp.cjs Video.test.ts against AC6502-PICOVDP's C core (npm run test:picovdp)
+```
+
+Nothing in `core/` or `debug/` imports a browser or Node built-in, which is what
+lets the same engine and the same debug protocol run in a bare Node process, in an
+Electron renderer, and in a browser tab.
