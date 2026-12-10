@@ -211,7 +211,7 @@ printf '\x1b' | ./bin/6502 run --headless --timeout 5s
 quietly fitting a card: whether a video card is present decides which console the
 BIOS picks. With `--rtc` and `--max-cycles` the PNG is the same bytes every run.
 
-A full boot to the `OK` prompt on the default card's BIOS 1.6 takes roughly
+A full boot to the `OK` prompt on the default card's BIOS 1.x takes roughly
 **50 ms** and 450,000 cycles, against five seconds on the real machine — the emulator runs at about 11 MHz when it is
 not pacing itself against the wall clock. (That is with a leading CR to answer the
 splash. Letting the countdown expire costs 5,354,440 cycles, which is where
@@ -253,10 +253,10 @@ reachable from every page the user has open. See
 
 ## Notes
 
-- **The splash consumes keystrokes.** BIOS 1.6's splash, on the TMS9918A (the
+- **The splash consumes keystrokes.** BIOS 1.x's splash, on the TMS9918A (the
   default), takes ENTER for BASIC or ESC for the Monitor and acts immediately;
   anything else sent before that choice is made is swallowed. Lead with a CR, or
-  use `--input-after <regex>` to hold input until a prompt appears. BIOS 2.0, on
+  use `--input-after <regex>` to hold input until a prompt appears. BIOS 2.x, on
   `--vdp picovdp`, has no splash and goes straight to BASIC.
 - **Input is paced at the serial line rate**, measured in emulated cycles rather
   than wall time, so input lands at the same point in the program whether the

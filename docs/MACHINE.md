@@ -12,8 +12,8 @@ and is still the default. Beside it is the **AC6502-PICOVDP** of
 BIOS among them — unmodified, drops Graphics II and Multicolor, and adds layers,
 256 colors, hardware scrolling and a built-in font. Pick one with `--vdp tms9918a`
 or `--vdp picovdp`, `vdp=` in a web or embed URL, or Settings → VIDEO CARD. Each
-card boots its own bundled BIOS: the TMS9918A boots BIOS 1.6, and since 3.1 the
-PICOVDP boots **BIOS 2.0**, which is for the PICOVDP alone.
+card boots its own bundled BIOS: the TMS9918A boots BIOS 1.8, and the PICOVDP boots
+**BIOS 2.2.0**, which is for the PICOVDP alone (both bundled since 3.7.0).
 Snapshots from 2.x load on the TMS9918A. Release 2.7.0 stays frozen at
 [`/v2/`](https://emulator.ac6502.org/v2/).
 **[MIGRATING.md](MIGRATING.md)** covers moving a program to the PICOVDP.
@@ -24,16 +24,16 @@ When the emulator starts it behaves exactly like the real machine being powered 
 with the **TMS9918A** video card unless another is chosen. The card's bundled
 **BIOS ROM** loads and probes all I/O slots; what happens next depends on the card.
 
-**TMS9918A — BIOS 1.6:** splash, ENTER/ESC, Monitor.
+**TMS9918A — BIOS 1.8:** splash, ENTER/ESC, Monitor.
 
-1. A splash screen is displayed on the video card: `-- 6502 BIOS v1.6 --`
+1. A splash screen is displayed on the video card: `-- 6502 BIOS v1.8 --`
 2. After a 5-second countdown the system auto-boots to the built-in **BASIC** interpreter.
 3. Pressing **ESC** at the splash screen drops into the machine-code **Monitor** instead.
 
-**AC6502-PICOVDP — BIOS 2.0:** straight to BASIC, no Monitor.
+**AC6502-PICOVDP — BIOS 2.2:** straight to BASIC, no Monitor.
 
 1. The screen clears and the `AC6502` logo is drawn across the top.
-2. `AC6502 BIOS v2.0`, `BASIC v2.0 30718 BYTES FREE` and the cards found are printed,
+2. `AC6502 BIOS v2.2`, `BASIC v2.0 30718 BYTES FREE` and the cards found are printed,
    then `OK`, about half an emulated second after power-on. There is no
    splash, no countdown and no Monitor.
 
@@ -43,7 +43,7 @@ with the **TMS9918A** video card unless another is chosen. The card's bundled
 |---|---|
 | **CPU** | W65C02S, cycle-accurate, IRQ / NMI, full opcode set including the `WAI` / `STP` halt states. 1 MHz, the AC6502 standard; 2 MHz in Settings or with `--freq 2`, untested on most machines |
 | **RAM** | 32 KB system RAM + 2 × optional expansion banks |
-| **ROM** | 32 KB (BIOS bundled, one per video card: 1.6 for the TMS9918A, 2.0 for the PICOVDP; replaceable via Load ROM) |
+| **ROM** | 32 KB (BIOS bundled, one per video card: 1.8 for the TMS9918A, 2.2.0 for the PICOVDP; replaceable via Load ROM) |
 | **Video** | Either of two cards (`--vdp`). **TMS9918A** (the default) — the card of emulator 2.x: Text, Graphics I, Graphics II and Multicolor, 32 sprites, 16 KB VRAM. **AC6502-PICOVDP** — a superset of the TMS9918A's Text and Graphics I: two tile layers at 1/2/4/8 bpp, four display modes up to 320×240, 64 sprites (up to 32 per line), 256 colors from 4096, hardware scrolling, scanline interrupts, 64 KB VRAM, and a built-in CP437 font loaded at reset (spec draft 0.5). See [VDP-SPEC.md](VDP-SPEC.md) |
 | **Audio** | MOS 6581 SID — 3 voices, rendered at the output device's sample rate |
 | **Serial** | Rockwell R6551 ACIA — configurable baud/parity/data/stop |

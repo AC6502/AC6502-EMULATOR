@@ -31,22 +31,11 @@ real state throughout.
 **No execution trace.** The debug protocol has no `trace` family — nothing has
 needed one yet. `bp`, `reg`, `mem` and `disasm` cover stepping and inspection.
 
-**The PICOVDP card is ahead of the hardware.** The emulator's AC6502-PICOVDP is a
-specification ([VDP-SPEC.md](VDP-SPEC.md)) for replacement PICO9918 PRO
-firmware, which is being written in the `AC6502-PICOVDP` project against the same
-document; a real ACE today runs a Pico9918 as a TMS9918A. Text and Graphics I programs behave the same on both, give or take
-[the differences MIGRATING.md lists](MIGRATING.md#programs). A program that
-writes `VMODE`, uses layer 1 or scrolls works here and not on the board, and one
-that puts more than four sprites on a line shows all of them here where the board
-drops the rest. Graphics II, Multicolor and the F18A's registers go the other way.
-
-**The AC6502 documentation still describes the TMS9918A.** That is the default
-card, so its video and graphics chapters, color tables and the Graphics II and
-Multicolor samples still run as written. They will move to the PICOVDP once the
-firmware is confirmed working and the family moves to it. [handoff/6502-DOCS.md](handoff/6502-DOCS.md) lists what needs to
-change there. [handoff/6502-BIOS.md](handoff/6502-BIOS.md) is the
-matching list for the Kernal, which AC6502-BIOS 2.x has since built; what is live
-in it now is how a changed BIOS comes back here.
+**The PICOVDP has no Graphics II, Multicolor or F18A registers.** The emulator's AC6502-PICOVDP follows
+[VDP-SPEC.md](VDP-SPEC.md), as the card's own firmware, [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP)
+1.0.0 on a PICO9918 PRO, does, and both are checked against the same goldens. Text and Graphics I programs run on
+it and on the TMS9918A alike, give or take [the differences MIGRATING.md lists](MIGRATING.md#programs); Graphics II,
+Multicolor and the F18A's registers belong to the TMS9918A card.
 
 **The `-1M` flash cart has not met silicon.** Two chips are modeled and
 AC6502-CRT lays the second out after the fixed bank; both pass their own tests and

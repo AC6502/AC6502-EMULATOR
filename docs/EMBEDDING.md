@@ -442,7 +442,7 @@ built from the `v2.7.0` tag on every deploy, so the frozen BIOS 1.x
 documentation can go on embedding `/v2/embed.html` and `/v2/embed.js`. It gets
 no fixes.
 
-New embeds should use `/6502-EMULATOR/`, which follows the current release.
+New embeds should use the root, `https://emulator.ac6502.org/`, which follows the current release.
 
 ---
 
