@@ -34,7 +34,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PICOVDP = resolve(process.env.PICOVDP_REPO ?? join(ROOT, '..', '..', 'C', 'AC6502-PICOVDP'))
-const REPOSITORY = 'acwright/6502-PICOVDP'
+const REPOSITORY = 'AC6502/AC6502-PICOVDP'
 const SOURCE_PATH = 'fonts/cp437-6x8.bin'
 const FONT_BYTES = 2048
 const OUTPUT = join(ROOT, 'src', 'core', 'IO', 'VideoFont.ts')

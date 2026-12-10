@@ -46,7 +46,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: acwright/6502-PICOVDP
+          repository: AC6502/AC6502-PICOVDP
           ref: ${{ steps.font.outputs.commit }}
           path: picovdp
 

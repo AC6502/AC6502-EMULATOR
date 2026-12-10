@@ -1,6 +1,6 @@
 # AC6502 Emulator
 
-Desktop and web emulator for the [AC6502](https://github.com/acwright/6502-ACE) family of computer systems.
+Desktop and web emulator for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
 
 Runs on **macOS, Windows, and Linux** as a native Electron application, and in any modern browser via **[GitHub Pages](https://acwright.github.io/6502-EMULATOR/)**.
 
@@ -884,12 +884,12 @@ Electron renderer, and in a browser tab.
 
 ## Related
 
-- [AC6502 Hardware](https://github.com/acwright/6502-ACE) — the real machine, and the index of the whole family
-- [6502 BIOS](https://github.com/acwright/6502-BIOS) — firmware source; the bundled ROM is built from it
-- [6502-PRG](https://github.com/acwright/6502-PRG) / [6502-CRT](https://github.com/acwright/6502-CRT) — templates for programs and cartridges; both have a `make run` that launches this app
-- [6502-ASM](https://github.com/acwright/6502-ASM) / [6502-BAS](https://github.com/acwright/6502-BAS) — example programs and BASIC listings to run
-- [cffs](https://github.com/acwright/cffs) — builds the CompactFlash images the CF card accepts
-- [bastok](https://github.com/acwright/bastok) — tokenizes BASIC listings into the `.prg` images the program loader accepts
+- [AC6502 Hardware](https://github.com/AC6502/AC6502-ACE) — the real machine, and the index of the whole family
+- [6502 BIOS](https://github.com/AC6502/AC6502-BIOS) — firmware source; the bundled ROM is built from it
+- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-CRT](https://github.com/AC6502/AC6502-CRT) — templates for programs and cartridges; both have a `make run` that launches this app
+- [6502-ASM](https://github.com/AC6502/AC6502-ASM) / [6502-BAS](https://github.com/AC6502/AC6502-BAS) — example programs and BASIC listings to run
+- [cffs](https://github.com/AC6502/AC6502-CFFS) — builds the CompactFlash images the CF card accepts
+- [bastok](https://github.com/AC6502/AC6502-BASTOK) — tokenizes BASIC listings into the `.prg` images the program loader accepts
 - [docs/AGENTS.md](docs/AGENTS.md) — driving the emulator from an agent or a test script
 - [docs/DEBUG-PROTOCOL.md](docs/DEBUG-PROTOCOL.md) — the debug protocol reference
 - [examples/](examples/) — worked examples that CI runs
