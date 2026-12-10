@@ -25,7 +25,7 @@ The 1.x BIOS, what a **TMS9918A** machine boots. Also what the headless serial
 console boots, since the BIOS's own console auto-detection finds no video card
 and routes everything to the ACIA.
 
-- **Source** — `/Users/acwright/Developer/Assembly/6502-BIOS`, `BIOS.bin` at tag
+- **Source** — `/Users/acwright/Developer/Assembly/AC6502-BIOS`, `BIOS.bin` at tag
   **`v1.8`** (`932021a429bf2c9cdc3a9cbd6a974bef9268e183`, 2026-11-23), branch
   `v1.x`
 - **Version string** — `6502 BIOS v1.8`
