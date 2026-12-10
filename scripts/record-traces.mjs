@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Record the golden fixtures' VDP port traffic as traces, for 6502-PICOVDP.
+ * Record the golden fixtures' VDP port traffic as traces, for AC6502-PICOVDP.
  *
  *   npm run record:traces              record every fixture
  *   npm run record:traces -- bios      record one
@@ -9,7 +9,7 @@
  *
  * Each fixture is booted by `fixtures.js`'s recipe with a recorder on its video
  * card, and the trace is written beside its goldens as `<fixture>.vdpt.gz`, in
- * `6502-PICOVDP/docs/TRACE.md`'s format. What a trace is and how it is replayed
+ * `AC6502-PICOVDP/docs/TRACE.md`'s format. What a trace is and how it is replayed
  * are in `src/tests/goldens/traces.js`; this file finds a build, refuses
  * anything that is not the oracle, and writes the files.
  *
@@ -127,7 +127,7 @@ function main() {
     process.exit(changed === 0 ? 0 : 1)
   }
   if (changed > 0) {
-    process.stdout.write(`${changed} trace(s) written — commit them on their own, and re-sync 6502-PICOVDP.\n`)
+    process.stdout.write(`${changed} trace(s) written — commit them on their own, and re-sync AC6502-PICOVDP.\n`)
   }
 }
 

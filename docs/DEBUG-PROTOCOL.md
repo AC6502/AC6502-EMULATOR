@@ -578,7 +578,7 @@ can only be found while it is being applied, so that failure ends instead in
 This build writes `version` 4, and reads versions 1 to 4. A version 3 or 4
 snapshot names its video card in a top-level `vdp` — `"tms9918a"`, `"picovdp"`,
 or `null` when io8 is empty — and the older versions imply it: version 1, every
-snapshot a 2.x emulator saved, holds a TMS9918A, and version 2 a 6502-PICOVDP.
+snapshot a 2.x emulator saved, holds a TMS9918A, and version 2 an AC6502-PICOVDP.
 Version 4 keeps the keyboard's waiting keys and the key on its port; an older
 snapshot's single unread key comes back as the key on the port, or as a waiting
 key if the keyboard was disabled. An emulator older than this build refuses a

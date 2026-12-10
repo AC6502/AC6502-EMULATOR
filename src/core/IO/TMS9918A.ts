@@ -12,7 +12,7 @@ import { DISPLAY_WIDTH, DISPLAY_HEIGHT } from './VideoCard'
  * `registerCount` added, `frameIndices()` added (from `v3-vdp` 5a8a614), and the
  * display size taken from `VideoCard.ts`. Nothing else: it is the 2.x card byte
  * for byte, held to the TMS9918A goldens, and it is fixed, never extended. The
- * 6502-PICOVDP is `Video.ts`.
+ * AC6502-PICOVDP is `Video.ts`.
  *
  * Port mapping (address bit 0):
  *   Even address (bit 0 = 0): VRAM data read/write

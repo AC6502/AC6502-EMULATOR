@@ -254,7 +254,7 @@ const FIXTURES = [
  *
  * Named with a `tms9918a/` prefix, which is also their directory under
  * `GOLDENS_DIR`, and kept out of `FIXTURES`: that list is the PICOVDP's, and it
- * is what `record-traces.mjs`, `replay-trace.mjs` and 6502-PICOVDP's oracle sync
+ * is what `record-traces.mjs`, `replay-trace.mjs` and AC6502-PICOVDP's oracle sync
  * read. The TMS9918A has no trace.
  *
  * The steps are written out here rather than taken from `FIXTURES`. They were
@@ -413,7 +413,7 @@ function captureState(machine) {
   // were first captured; on the PICOVDP, every register that says what mode the
   // picture is in — `VMODE`, `L0CTRL`, `L0PAL`, `SPRCTRL` — lives above $07, and
   // a structural golden that stopped at 8 would be blind in exactly the place
-  // the modes are. The fallback is for 6502-PICOVDP's C core, whose adapter
+  // the modes are. The fallback is for AC6502-PICOVDP's C core, whose adapter
   // has no `registerCount`.
   const registerCount = video.registerCount ?? 128
   const registers = []

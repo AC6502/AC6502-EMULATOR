@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 
 /**
- * Generate `src/core/IO/VideoFont.ts` from 6502-PICOVDP's font source.
+ * Generate `src/core/IO/VideoFont.ts` from AC6502-PICOVDP's font source.
  *
  *   npm run sync:font                  write VideoFont.ts
  *   npm run sync:font -- --check       write nothing; fail if VideoFont.ts differs
  *
- *   PICOVDP_REPO   the 6502-PICOVDP checkout, if not ../../C/AC6502-PICOVDP from
- *                  this repository (the layout 6502-PICOVDP's PICOVDP_EMULATOR
+ *   PICOVDP_REPO   the AC6502-PICOVDP checkout, if not ../../C/AC6502-PICOVDP from
+ *                  this repository (the layout AC6502-PICOVDP's PICOVDP_EMULATOR
  *                  assumes the other way round)
  *
  * The built-in font (VDP-SPEC §7) belongs to the card, and the card's source of
- * truth is 6502-PICOVDP: `fonts/cp437-6x8.bin`, whose SHA-256 the spec makes
+ * truth is AC6502-PICOVDP: `fonts/cp437-6x8.bin`, whose SHA-256 the spec makes
  * normative. The emulator carries a generated copy so that it builds and tests
  * with no sibling checkout, and this script is the only thing that writes it.
  *

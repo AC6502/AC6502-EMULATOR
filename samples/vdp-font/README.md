@@ -1,7 +1,7 @@
 VDP Font
 ========
 
-An AC6502 cartridge that draws all 256 characters of the 6502-PICOVDP's built-in
+An AC6502 cartridge that draws all 256 characters of the AC6502-PICOVDP's built-in
 font in Text mode, three times over. It is the fixture VDP-SPEC draft 0.5 called
 for: every other golden boots BIOS 1.x, whose `InitCharacters` uploads the same
 2,048 bytes to `$0800` before the first checkpoint, so none of them can tell the

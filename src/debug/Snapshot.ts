@@ -53,7 +53,7 @@ export class SnapshotRefused extends StateError {
  * The versions this build reads, and the video card each one holds:
  *
  * - **1**, every snapshot emulator 2.x saved: the TMS9918A.
- * - **2**, 3.0 before the TMS9918A came back: the 6502-PICOVDP.
+ * - **2**, 3.0 before the TMS9918A came back: the AC6502-PICOVDP.
  * - **3**, 3.0 to 3.6: whichever card the top-level `vdp` names.
  * - **4**, this build: as 3, with the keyboard encoder's queue and held code in
  *   place of its one byte. The encoder reads a 1-3 snapshot's byte as a key on

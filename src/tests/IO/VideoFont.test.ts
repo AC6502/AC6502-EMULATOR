@@ -1,13 +1,13 @@
 /**
  * The built-in font (VDP-SPEC §7), as generated into `VideoFont.ts`.
  *
- * `scripts/sync-font.mjs --check` proves the generated file is 6502-PICOVDP's
+ * `scripts/sync-font.mjs --check` proves the generated file is AC6502-PICOVDP's
  * `fonts/cp437-6x8.bin`, and needs that checkout. This proves what needs no
  * sibling: the spec's size, and that the font is the character set BIOS 1.x
  * uploads from ROM. `assets/roms/BIOS.bin` is the 1.x ROM for good, so the
  * check is permanent.
  *
- * Not in `Video.test.ts`, which also runs against 6502-PICOVDP's C core.
+ * Not in `Video.test.ts`, which also runs against AC6502-PICOVDP's C core.
  */
 
 import { createHash } from 'crypto'

@@ -1,7 +1,7 @@
 .setcpu "65C02"
 
 ; =============================================================================
-;   VDP Modes — the four 6502-PICOVDP geometries, one per screen
+;   VDP Modes — the four AC6502-PICOVDP geometries, one per screen
 ; =============================================================================
 ;   An AC6502 cartridge that puts each of `VMODE`'s four display modes on the
 ;   screen in turn, each at a different bit depth and attribute source, so that
@@ -709,7 +709,7 @@ S4Name:
 
 ; Two 40-column title lines, written straight into the name table as CP437.
 Title0:
-  .byte "   6502-PICOVDP   VMODE $1: TEXT MODE   "
+  .byte "  AC6502-PICOVDP  VMODE $1: TEXT MODE   "
 Title0End:
 Title1:
   .byte "  40 x 24 of 6 x 8, a colour per cell   "

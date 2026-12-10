@@ -896,7 +896,7 @@ describe('frameIndices', () => {
 })
 
 /**
- * The bus the 6502-PICOVDP presents (§4, §5, §7) — the structural half of the
+ * The bus the AC6502-PICOVDP presents (§4, §5, §7) — the structural half of the
  * card, with the TMS9918's renderers still running on top of it.
  *
  * Register and VRAM widths and the port count are the things a program can

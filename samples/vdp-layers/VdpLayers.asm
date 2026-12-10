@@ -3,7 +3,7 @@
 ; =============================================================================
 ;   VDP Layers — two layers, six priority levels and hardware scrolling
 ; =============================================================================
-;   An AC6502 cartridge for the 6502-PICOVDP's second layer (`docs/VDP-SPEC.md`
+;   An AC6502 cartridge for the AC6502-PICOVDP's second layer (`docs/VDP-SPEC.md`
 ;   §12 and §13), driven from 6502 code through the real port pair rather than
 ;   by a test poking registers.
 ;

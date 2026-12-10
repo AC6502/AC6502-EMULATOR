@@ -2,7 +2,7 @@
  * `Video.textGrid`, which `screen.text` returns, as the picture shows it:
  * layer 0's scroll applied (§13).
  *
- * Not in `Video.test.ts`, because that file is also run against 6502-PICOVDP's
+ * Not in `Video.test.ts`, because that file is also run against AC6502-PICOVDP's
  * C core (`jest.picovdp.cjs`), and what a debugger reads back is this
  * emulator's business, not the card's.
  */

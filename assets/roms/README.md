@@ -1,6 +1,6 @@
 # Bundled ROMs
 
-Two images, both build artifacts of 6502-BIOS. **They are never edited here.**
+Two images, both build artifacts of AC6502-BIOS. **They are never edited here.**
 When either changes upstream, re-copy it, update the table below, and re-run the
 tests.
 

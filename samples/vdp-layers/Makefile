@@ -1,4 +1,4 @@
-# VDP Layers — a 6502-PICOVDP sample cartridge.
+# VDP Layers — an AC6502-PICOVDP sample cartridge.
 #
 # Needs cc65 (`brew install cc65`). The built `VdpLayers.crt` is committed, so
 # the golden suite boots it without a toolchain; rebuilding it moves every

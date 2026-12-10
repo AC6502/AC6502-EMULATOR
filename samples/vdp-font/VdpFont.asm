@@ -1,7 +1,7 @@
 .setcpu "65C02"
 
 ; =============================================================================
-;   VDP Font — the 6502-PICOVDP's built-in font, three ways
+;   VDP Font — the AC6502-PICOVDP's built-in font, three ways
 ; =============================================================================
 ;   An AC6502 cartridge that draws all 256 characters in Text mode three times,
 ;   each time from a font the card put there itself (`docs/VDP-SPEC.md` §7):

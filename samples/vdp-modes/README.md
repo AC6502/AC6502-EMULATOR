@@ -1,7 +1,7 @@
 VDP Modes
 =========
 
-An AC6502 cartridge that puts each of the 6502-PICOVDP's four display modes on
+An AC6502 cartridge that puts each of the AC6502-PICOVDP's four display modes on
 the screen in turn, one second each, round and round. It is the sample program
 the VDP work called for: proof that `VMODE`'s geometries and the tile engine's
 bit depths work from 6502 code through the real port pair, and not only from a

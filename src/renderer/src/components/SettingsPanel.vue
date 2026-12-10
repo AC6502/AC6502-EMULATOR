@@ -529,8 +529,8 @@ const vdpOptions: { model: VdpModel; label: string }[] = [
   {
     model: 'picovdp',
     label: BUNDLED_ROM.picovdp === BUNDLED_ROM.tms9918a
-      ? '6502-PICOVDP (BIOS 1.6 in legacy mode)'
-      : '6502-PICOVDP (BIOS 2.x)'
+      ? 'AC6502-PICOVDP (BIOS 1.6 in legacy mode)'
+      : 'AC6502-PICOVDP (BIOS 2.x)'
   }
 ]
 

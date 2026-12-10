@@ -216,7 +216,7 @@ Examples
   6502 run --headless --console video --rtc 2026-01-01 --max-cycles 1e7 \\
     --cart build/game.crt --screenshot game.png
 
-  # The same on the 6502-PICOVDP card instead of the TMS9918A.
+  # The same on the AC6502-PICOVDP card instead of the TMS9918A.
   6502 run --headless --console video --vdp picovdp --cart build/game.crt --screenshot game.png
 
   # Straight into BASIC, run a line, stop at the next prompt (BIOS 1.6).

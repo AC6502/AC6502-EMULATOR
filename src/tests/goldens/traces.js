@@ -3,13 +3,13 @@
 /**
  * The golden fixtures' VDP port traffic, exported for the firmware project.
  *
- * `6502-PICOVDP` builds this card in C, and its oracle is these goldens. It
+ * `AC6502-PICOVDP` builds this card in C, and its oracle is these goldens. It
  * has no 6502 to boot the fixtures with, so it takes them as a **trace**: every
  * read and write the program made to the card's four ports, with the tick it
  * made it at, the line starts between them, `/INT`, and the checkpoints. Replayed
  * into a card with no CPU attached, a trace has to reproduce every checkpoint's
  * golden byte for byte — which is what makes it a faithful copy of the fixture as
- * far as the card can tell. The format is `6502-PICOVDP/docs/TRACE.md`,
+ * far as the card can tell. The format is `AC6502-PICOVDP/docs/TRACE.md`,
  * version 1; this file is the reference reader and writer.
  *
  * Plain CommonJS for the same reason as `fixtures.js`, and on the same terms:

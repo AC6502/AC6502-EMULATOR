@@ -20,7 +20,7 @@ The same build also ships an `embed.html` page for putting a machine in an
 > [The emulator chapter](https://docs.ac6502.org/using/emulator) is the tutorial half of this README.
 
 > **3.0 adds a second video card.** The **TMS9918A** of 2.x is still here, unchanged,
-> and is still the default. Beside it is the **6502-PICOVDP** of
+> and is still the default. Beside it is the **AC6502-PICOVDP** of
 > [docs/VDP-SPEC.md](docs/VDP-SPEC.md), which runs Text and Graphics I programs — the
 > BIOS among them — unmodified, drops Graphics II and Multicolor, and adds layers,
 > 256 colours, hardware scrolling and a built-in font. Pick one with `--vdp tms9918a`
@@ -45,7 +45,7 @@ with the **TMS9918A** video card unless another is chosen. The card's bundled
 2. After a 5-second countdown the system auto-boots to the built-in **BASIC** interpreter.
 3. Pressing **ESC** at the splash screen drops into the machine-code **Monitor** instead.
 
-**6502-PICOVDP — BIOS 2.0:** straight to BASIC, no Monitor.
+**AC6502-PICOVDP — BIOS 2.0:** straight to BASIC, no Monitor.
 
 1. The screen clears and the `AC6502` logo is drawn across the top.
 2. `AC6502 BIOS v2.0`, `BASIC v2.0 30718 BYTES FREE` and the cards found are printed,
@@ -61,7 +61,7 @@ with the **TMS9918A** video card unless another is chosen. The card's bundled
 | **CPU** | W65C02S, cycle-accurate, IRQ / NMI, full opcode set including the `WAI` / `STP` halt states. 1 MHz, the AC6502 standard; 2 MHz in Settings or with `--freq 2`, untested on most machines |
 | **RAM** | 32 KB system RAM + 2 × optional expansion banks |
 | **ROM** | 32 KB (BIOS bundled, one per video card: 1.6 for the TMS9918A, 2.0 for the PICOVDP; replaceable via Load ROM) |
-| **Video** | Either of two cards (`--vdp`). **TMS9918A** (the default) — the card of emulator 2.x: Text, Graphics I, Graphics II and Multicolor, 32 sprites, 16 KB VRAM. **6502-PICOVDP** — a superset of the TMS9918A's Text and Graphics I: two tile layers at 1/2/4/8 bpp, four display modes up to 320×240, 64 sprites (up to 32 per line), 256 colours from 4096, hardware scrolling, scanline interrupts, 64 KB VRAM, and a built-in CP437 font loaded at reset (spec draft 0.5). See [docs/VDP-SPEC.md](docs/VDP-SPEC.md) |
+| **Video** | Either of two cards (`--vdp`). **TMS9918A** (the default) — the card of emulator 2.x: Text, Graphics I, Graphics II and Multicolor, 32 sprites, 16 KB VRAM. **AC6502-PICOVDP** — a superset of the TMS9918A's Text and Graphics I: two tile layers at 1/2/4/8 bpp, four display modes up to 320×240, 64 sprites (up to 32 per line), 256 colours from 4096, hardware scrolling, scanline interrupts, 64 KB VRAM, and a built-in CP437 font loaded at reset (spec draft 0.5). See [docs/VDP-SPEC.md](docs/VDP-SPEC.md) |
 | **Audio** | MOS 6581 SID — 3 voices, rendered at the output device's sample rate |
 | **Serial** | Rockwell R6551 ACIA — configurable baud/parity/data/stop |
 | **Storage** | CompactFlash 8-bit IDE — 256 × 1 MB banks (256 MB total, `DISK n`) |
@@ -165,7 +165,7 @@ override that.
 - Not a power cycle: PHI2 changes under the running program, and every card takes its timing from it. The SID runs on PHI2, as on every newest board, so at 2 MHz it plays an octave higher.
 - The choice is saved (the desktop app's settings, or the browser's local storage for the web build). A settings file from 3.6 or earlier starts at 1 MHz.
 
-**Video card** (TMS9918A / 6502-PICOVDP)  
+**Video card** (TMS9918A / AC6502-PICOVDP)  
 - Changing the card is a power cycle with the other card in the slot: RAM is cleared and the machine boots again. CF and NVRAM are kept.
 - The ROM follows the card while it is the bundled BIOS. A ROM you loaded stays; a BIOS 2.x ROM on the TMS9918A shows a warning, since 2.x needs the PICOVDP.
 - The choice is saved (the desktop app's settings, or the browser's local storage for the web build). A `vdp=` in the page URL applies to that load only.
@@ -730,7 +730,7 @@ bug. See `src/tests/goldens/README.md`.
 
 ### The firmware's oracle
 
-The goldens are also what the 6502-PICOVDP firmware — the real card that
+The goldens are also what the AC6502-PICOVDP firmware — the real card that
 [docs/VDP-SPEC.md](docs/VDP-SPEC.md) specifies — is held to, and that project has
 no 6502. Each fixture therefore keeps a **trace** beside
 its goldens — every port access the program made to the card, timed to the tick,
@@ -873,7 +873,7 @@ bin/             `6502` CLI entry point
 build/           electron-builder resources (icons, gen-icon.mjs)
 scripts/         dist-win.sh, dist-linux.sh, capture-goldens.mjs, bench.mjs,
                  record-traces.mjs, replay-trace.mjs
-jest.picovdp.cjs Video.test.ts against 6502-PICOVDP's C core (npm run test:picovdp)
+jest.picovdp.cjs Video.test.ts against AC6502-PICOVDP's C core (npm run test:picovdp)
 ```
 
 Nothing in `core/` or `debug/` imports a browser or Node built-in, which is what
@@ -908,7 +908,7 @@ IO4   Storage Card (Compact Flash 8-bit IDE Mode)
 IO5   Serial Card (6551 ACIA)
 IO6   VIA Card (6522 GPIO)
 IO7   Sound Card (6581 SID)
-IO8   Video Card (TMS9918A or 6502-PICOVDP, --vdp)
+IO8   Video Card (TMS9918A or AC6502-PICOVDP, --vdp)
 ```
 
 **VIA (GPIO) Attachments** — the VIA card supports pluggable inputs: Keyboard Matrix, Keyboard Encoder, and dual Joystick (A/B).
@@ -946,9 +946,9 @@ real state throughout.
 **No execution trace.** The debug protocol has no `trace` family — nothing has
 needed one yet. `bp`, `reg`, `mem` and `disasm` cover stepping and inspection.
 
-**The PICOVDP card is ahead of the hardware.** The emulator's 6502-PICOVDP is a
+**The PICOVDP card is ahead of the hardware.** The emulator's AC6502-PICOVDP is a
 specification ([docs/VDP-SPEC.md](docs/VDP-SPEC.md)) for replacement PICO9918 PRO
-firmware, which is being written in the `6502-PICOVDP` project against the same
+firmware, which is being written in the `AC6502-PICOVDP` project against the same
 document; a real ACE today runs a Pico9918 as a TMS9918A. Text and Graphics I programs behave the same on both, give or take
 [the differences MIGRATING.md lists](docs/MIGRATING.md#programs). A program that
 writes `VMODE`, uses layer 1 or scrolls works here and not on the board, and one

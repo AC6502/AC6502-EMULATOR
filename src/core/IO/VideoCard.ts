@@ -4,7 +4,7 @@ import type { IO } from '../IO'
  * The two video cards io8 can hold, and what the rest of the emulator may ask
  * of either.
  *
- * `Video.ts` is the 6502-PICOVDP (VDP-SPEC). `TMS9918A.ts` is the card of
+ * `Video.ts` is the AC6502-PICOVDP (VDP-SPEC). `TMS9918A.ts` is the card of
  * emulator 2.7.0, restored. They are chosen by one name everywhere — `--vdp`,
  * `vdp=`, `AppSettings.vdp`, a snapshot's `vdp` and `session.info.vdp` — and
  * this is where that name is defined.

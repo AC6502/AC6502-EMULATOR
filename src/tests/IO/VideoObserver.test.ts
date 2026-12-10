@@ -2,7 +2,7 @@
  * `Video.observer` and `Video.tickCount`: what the firmware project's traces are
  * recorded through (see `src/tests/goldens/traces.js`).
  *
- * Not in `Video.test.ts`, because that file is also run against 6502-PICOVDP's
+ * Not in `Video.test.ts`, because that file is also run against AC6502-PICOVDP's
  * C core (`jest.picovdp.cjs`), and recording is this emulator's business, not
  * the card's.
  */

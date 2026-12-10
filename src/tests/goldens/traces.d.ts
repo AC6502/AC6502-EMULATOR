@@ -1,6 +1,6 @@
 /**
  * Types for `traces.js`, which is plain JavaScript so that the trace scripts and
- * the test can share it. See that file, and `6502-PICOVDP/docs/TRACE.md`.
+ * the test can share it. See that file, and `AC6502-PICOVDP/docs/TRACE.md`.
  */
 import type { Video, VideoObserver } from '../../core/IO/Video'
 import type { Capture, Engine, Fixture } from './fixtures'

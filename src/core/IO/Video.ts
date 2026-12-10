@@ -6,7 +6,7 @@ import type { DeviceState } from '../DeviceState'
 import { DISPLAY_WIDTH, DISPLAY_HEIGHT } from './VideoCard'
 
 /**
- * 6502-PICOVDP Video Display Processor.
+ * AC6502-PICOVDP Video Display Processor.
  *
  * Specified in `docs/VDP-SPEC.md` (draft 0.5), which the `§` references
  * throughout this file point at. It is a superset of the TMS9918A with a legacy submode: four ports,

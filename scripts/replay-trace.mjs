@@ -8,7 +8,7 @@
  *   npm run replay:traces -- path/to/x.vdpt.gz     any trace file
  *   npm run replay:traces -- --out <dir>           also write what each checkpoint shows
  *
- * The reference executor of `6502-PICOVDP/PLAN.md` section 4: a fresh `Video`,
+ * The reference executor of `AC6502-PICOVDP/PLAN.md` section 4: a fresh `Video`,
  * ticked to each recorded event, with every read asserted and every line start
  * and `/INT` change compared (`src/tests/goldens/traces.js`). At each checkpoint
  * the index frame, VRAM and structural JSON are compared with the fixture's

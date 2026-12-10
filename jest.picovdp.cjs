@@ -1,8 +1,8 @@
-// `Video.test.ts`, unchanged, against 6502-PICOVDP's C core instead of `Video.ts`.
+// `Video.test.ts`, unchanged, against AC6502-PICOVDP's C core instead of `Video.ts`.
 //
 // The firmware project builds this card in portable C, and rather than port the
 // video tests by hand it runs these ones against its core, through an N-API
-// adapter that presents `Video`'s public surface (6502-PICOVDP/PLAN.md section 4).
+// adapter that presents `Video`'s public surface (AC6502-PICOVDP/PLAN.md section 4).
 // This config swaps the module and nothing else: same test file, same helpers,
 // same assertions. A test that passes here and against `Video.ts` is a behaviour
 // the two implementations share.
@@ -10,7 +10,7 @@
 //   PICOVDP_ADDON=/path/to/6502-PICOVDP/host/node/Video.cjs npm run test:picovdp
 //
 // PICOVDP_ADDON names the adapter module, which finds its own compiled core; see
-// 6502-PICOVDP's README. There is no default, because running `Video.ts` under
+// AC6502-PICOVDP's README. There is no default, because running `Video.ts` under
 // this name by accident would be a green run that proves nothing.
 //
 // No test is skipped. A test that could only be passed by reaching into the
@@ -22,7 +22,7 @@ const base = require('./jest.config.cjs')
 
 const adapter = process.env.PICOVDP_ADDON
 if (!adapter) {
-  throw new Error('jest.picovdp.cjs: set PICOVDP_ADDON to the 6502-PICOVDP adapter module (host/node/Video.cjs)')
+  throw new Error('jest.picovdp.cjs: set PICOVDP_ADDON to the AC6502-PICOVDP adapter module (host/node/Video.cjs)')
 }
 if (!existsSync(adapter)) {
   throw new Error(`jest.picovdp.cjs: PICOVDP_ADDON is ${adapter}, and there is nothing there`)

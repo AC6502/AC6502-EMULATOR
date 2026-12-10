@@ -20,7 +20,7 @@ shell.
 
 The video card is either of two, picked with `--vdp`: the **TMS9918A**
 (`--vdp tms9918a`, the default), which is what a real ACE runs today, or the
-**6502-PICOVDP** of [VDP-SPEC.md](VDP-SPEC.md) (`--vdp picovdp`), which runs
+**AC6502-PICOVDP** of [VDP-SPEC.md](VDP-SPEC.md) (`--vdp picovdp`), which runs
 TMS9918A Text and Graphics I code unmodified but is ahead of the real hardware.
 Each boots its own bundled BIOS: 1.6 on the TMS9918A, and since 3.1 2.0 on the
 PICOVDP, which boots straight to BASIC with no splash or Monitor. The examples
@@ -435,7 +435,7 @@ TMS9918A, `dbg video` shows its mode, display enable and single status byte,
 fixed.
 
 **The PICOVDP is ahead of the board.** A real ACE runs a Pico9918 as a TMS9918A,
-which is what `--vdp tms9918a` emulates; the 6502-PICOVDP is a specification
+which is what `--vdp tms9918a` emulates; the AC6502-PICOVDP is a specification
 whose firmware is not yet proven on the board. For code
 that must run on today's hardware, stay in Text or Graphics I, never write a
 register above `$07`, and keep four sprites or fewer to a line — beyond four, this

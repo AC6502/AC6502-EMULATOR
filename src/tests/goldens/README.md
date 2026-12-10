@@ -106,7 +106,7 @@ were `FIXTURES`' own when captured, and stayed put when the PICOVDP's `bios`
 fixture moved to BIOS 2.0 in emulator 3.1.0. Its
 registers are 8, its VRAM 16 KB, and its pixel frames exact (tolerance 0),
 because that card renders `TMS_PALETTE` with nothing quantized. It has no trace:
-6502-PICOVDP replays only the PICOVDP's, and `record-traces.mjs`,
+AC6502-PICOVDP replays only the PICOVDP's, and `record-traces.mjs`,
 `replay-trace.mjs` and that project's oracle sync read `FIXTURES` alone.
 
 These are the "2.x goldens". When first captured on BIOS 1.6 they were byte
@@ -132,7 +132,7 @@ The traces
 ----------
 
 These goldens are also the oracle of the firmware being written for the card in
-`6502-PICOVDP`, which has no 6502 to boot a fixture with. What it takes instead
+`AC6502-PICOVDP`, which has no 6502 to boot a fixture with. What it takes instead
 is each fixture's **trace**: every read and write the program made to the
 card's four ports, with the tick it happened on, the line starts between them,
 `/INT`, and the checkpoints. The format is that project's `docs/TRACE.md`,
@@ -178,7 +178,7 @@ not, the change that moved it is where the fix belongs.
 A change that moves a golden usually moves the fixture's trace as well, and a
 change to what a program does to the card moves the trace even where no golden
 moves. Either way `Traces.test.ts` goes red: run `npm run record:traces`, commit
-the traces on their own, and tell `6502-PICOVDP` to re-sync its pinned copy.
+the traces on their own, and tell `AC6502-PICOVDP` to re-sync its pinned copy.
 `record-traces.mjs` refuses to write a trace whose run does not reproduce the
 goldens, so re-capture first.
 

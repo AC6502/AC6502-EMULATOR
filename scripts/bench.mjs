@@ -194,7 +194,7 @@ function worstCase(engine) {
 
   const video = machine.video()
   if (!video || typeof video.getDisplayLine !== 'function') {
-    throw new Error('worst: this engine has no 6502-PICOVDP')
+    throw new Error('worst: this engine has no AC6502-PICOVDP')
   }
   const register = (index, value) => video.setRegister(index, value)
   const vram = (address, value) => video.writeVRAM(address, value)
@@ -342,7 +342,7 @@ function loadEngine(dir) {
   }
 }
 
-/** True when the engine's video card is a 6502-PICOVDP rather than a TMS9918. */
+/** True when the engine's video card is an AC6502-PICOVDP rather than a TMS9918. */
 function engineHasVdp(engine) {
   const video = new engine.Machine().video()
   return Boolean(video && typeof video.getDisplayLine === 'function' && video.vramSize === 0x10000)
@@ -441,7 +441,7 @@ function main() {
 
   if (!json) {
     process.stdout.write(
-      `engine ${report.engine} (${hasVdp ? '6502-PICOVDP' : 'TMS9918'}), node ${process.version}, ` +
+      `engine ${report.engine} (${hasVdp ? 'AC6502-PICOVDP' : 'TMS9918'}), node ${process.version}, ` +
         `${report.platform}, ${seconds} emulated s × ${REPEATS}, median\n\n`
     )
     process.stdout.write(
@@ -452,8 +452,8 @@ function main() {
   let failed = 0
   for (const workload of selected) {
     if (workload.vdp && !hasVdp) {
-      report.workloads.push({ name: workload.name, skipped: 'needs a 6502-PICOVDP' })
-      if (!json) process.stdout.write(`${workload.name.padEnd(12)}${'skipped — needs a 6502-PICOVDP'.padStart(44)}\n`)
+      report.workloads.push({ name: workload.name, skipped: 'needs an AC6502-PICOVDP' })
+      if (!json) process.stdout.write(`${workload.name.padEnd(12)}${'skipped — needs an AC6502-PICOVDP'.padStart(44)}\n`)
       continue
     }
 

@@ -2,7 +2,7 @@
 
 Version 3.0 adds a second emulated video card. Everything up to 2.7.0 emulated a
 TMS9918A, and 3.0 still does, unchanged and by default (`--vdp tms9918a`). Beside
-it is the **6502-PICOVDP** specified in [VDP-SPEC.md](VDP-SPEC.md)
+it is the **AC6502-PICOVDP** specified in [VDP-SPEC.md](VDP-SPEC.md)
 (`--vdp picovdp`, `vdp=picovdp`, or Settings → VIDEO CARD): a superset of the
 TMS9918A's Text and Graphics I with two tile layers, 1/2/4/8 bpp, 256 colours,
 hardware scrolling, 64 sprites, four CPU ports and a built-in font. Nothing else
@@ -230,11 +230,11 @@ The PICOVDP's class is still `Video`, in `src/core/IO/Video.ts`.
 ## The emulator and the board
 
 The TMS9918A card runs what a real ACE runs today: a Pico9918 behaving as a
-TMS9918A. The PICOVDP card is one the ACE does not have yet: the 6502-PICOVDP is
+TMS9918A. The PICOVDP card is one the ACE does not have yet: the AC6502-PICOVDP is
 replacement firmware for the PICO9918 PRO v2.0, specified in
 [VDP-SPEC.md](VDP-SPEC.md).
 
-The firmware is being written, in the `6502-PICOVDP` project and against the same
+The firmware is being written, in the `AC6502-PICOVDP` project and against the same
 specification. Once it is confirmed working on the hardware, the BIOS and the
 AC6502 documentation are rewritten and the family moves to it as its default VDP.
 Until then this emulator is the only working implementation of the card, and the

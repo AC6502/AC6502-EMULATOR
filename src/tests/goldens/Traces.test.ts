@@ -1,7 +1,7 @@
 /**
  * The traces the firmware project replays instead of booting the fixtures.
  *
- * `6502-PICOVDP` has no 6502. What it has of each golden fixture is a trace —
+ * `AC6502-PICOVDP` has no 6502. What it has of each golden fixture is a trace —
  * every port access the program made to the card, timed to the tick, recorded
  * through `Video.observer` — and a trace is only a substitute for the program if
  * a card fed nothing else reproduces the goldens. Three claims, one per test:
