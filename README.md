@@ -2,11 +2,11 @@
 
 Desktop and web emulator for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
 
-Runs on **macOS, Windows, and Linux** as a native Electron application, and in any modern browser via **[GitHub Pages](https://acwright.github.io/6502-EMULATOR/)**.
+Runs on **macOS, Windows, and Linux** as a native Electron application, and in any modern browser at **[emulator.ac6502.org](https://emulator.ac6502.org/)**.
 
 ## Try It in the Browser
 
-[https://acwright.github.io/6502-EMULATOR/](https://acwright.github.io/6502-EMULATOR/)
+[https://emulator.ac6502.org/](https://emulator.ac6502.org/)
 
 Sound starts on your first interaction with the page — browsers do not let audio
 play before that — so the emulator comes up silent and the toolbar's mute button
@@ -28,7 +28,7 @@ The same build also ships an `embed.html` page for putting a machine in an
 > card boots its own bundled BIOS: the TMS9918A boots BIOS 1.6, and since 3.1 the
 > PICOVDP boots **BIOS 2.0**, which is for the PICOVDP alone.
 > Snapshots from 2.x load on the TMS9918A. Release 2.7.0 stays frozen at
-> [`/v2/`](https://acwright.github.io/6502-EMULATOR/v2/).
+> [`/v2/`](https://emulator.ac6502.org/v2/).
 > **[docs/MIGRATING.md](docs/MIGRATING.md)** covers moving a program to the PICOVDP.
 
 ---
@@ -248,7 +248,7 @@ nothing written to disk unless asked for:
 
 ```html
 <iframe
-  src="https://acwright.github.io/6502-EMULATOR/embed.html?prg=game.prg&autostart=1"
+  src="https://emulator.ac6502.org/embed.html?prg=game.prg&autostart=1"
   width="640" height="520"
   allow="autoplay; gamepad; fullscreen"
   style="border: 0"
@@ -270,7 +270,7 @@ The parameters most embeds need:
 parameter, the inline base64 forms, CORS and CSP, sizing, and the `postMessage`
 control API for driving a frame from the surrounding page.
 
-Release 2.7.0 (BIOS v1.6) stays at `https://acwright.github.io/6502-EMULATOR/v2/`
+Release 2.7.0 (BIOS v1.6) stays at `https://emulator.ac6502.org/v2/`
 for good, for pages that must never change. See
 [Pinned legacy build](docs/EMBEDDING.md#pinned-legacy-build).
 

@@ -1,7 +1,7 @@
 /**
  * Optional loader: turns a marked-up element into a correctly-sized <iframe>.
  *
- *   <script src="https://acwright.github.io/6502-EMULATOR/embed.js"></script>
+ *   <script src="https://emulator.ac6502.org/embed.js"></script>
  *   <div data-6502-prg="hello.prg" data-6502-autostart="1"></div>
  *
  * Convenience only. A raw <iframe> pointing at embed.html does exactly the same

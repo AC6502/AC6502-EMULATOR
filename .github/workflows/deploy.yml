@@ -16,11 +16,12 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The legacy docs (6502-DOCS `v1`) embed this build at /6502-EMULATOR/v2/. The URL
-  # is a contract: never change LEGACY_REF, LEGACY_SHA or LEGACY_BASE.
+  # The legacy docs (6502-DOCS `v1`) embed this build at emulator.ac6502.org/v2/. The URL
+  # is a contract: never change LEGACY_REF, LEGACY_SHA or LEGACY_BASE. (It was
+  # acwright.github.io/6502-EMULATOR/v2/ until the move; that address redirects here.)
   LEGACY_REF: v2.7.0
   LEGACY_SHA: 2de3f7a1587439f577242c5ff6c7b1604ac67751
-  LEGACY_BASE: /6502-EMULATOR/v2/
+  LEGACY_BASE: /v2/
 
 jobs:
   build:
@@ -76,14 +77,15 @@ jobs:
           test ! -e dist/web/v2
           cp -R legacy/dist/web dist/web/v2
 
-      # embed.js is skipped: its only /6502-EMULATOR/ is in its header comment.
+      # embed.js is skipped: its only /6502-EMULATOR/ is in its header comment. Any other
+      # /6502-EMULATOR/ is a path the tag hard-codes, which the new address can't serve.
       # Not written as `! grep`, which bash's -e ignores unless it is the last command.
       - name: Check the frozen build
         run: |
-          grep -q '/6502-EMULATOR/v2/assets/' dist/web/v2/index.html
-          grep -q '/6502-EMULATOR/v2/assets/' dist/web/v2/embed.html
+          grep -q '"/v2/assets/' dist/web/v2/index.html
+          grep -q '"/v2/assets/' dist/web/v2/embed.html
           grep -a -q '6502 BIOS v1\.6' dist/web/v2/roms/BIOS.bin
-          leaks=$(grep -rl --include='*.html' --include='*.js' '/6502-EMULATOR/[^v]' dist/web/v2 \
+          leaks=$(grep -rl --include='*.html' --include='*.js' '/6502-EMULATOR/' dist/web/v2 \
                   | grep -v '^dist/web/v2/embed\.js$' || true)
           if [ -n "$leaks" ]; then
             echo "::error::paths outside $LEGACY_BASE in: $leaks"; exit 1

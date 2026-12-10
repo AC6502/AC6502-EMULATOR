@@ -13,8 +13,8 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills'
  * Deploy:  .github/workflows/deploy.yml via GitHub Actions
  */
 export default defineConfig({
-  // GitHub Pages serves the repo at /6502-EMULATOR/.
-  base: '/6502-EMULATOR/',
+  // Served at the root of emulator.ac6502.org.
+  base: '/',
 
   // Treat src/renderer as the project root so Vite finds index.html there.
   root: resolve('src/renderer'),

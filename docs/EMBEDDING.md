@@ -7,7 +7,7 @@ unless you ask for it.
 
 ```html
 <iframe
-  src="https://acwright.github.io/6502-EMULATOR/embed.html?prg=https://your-site.example/game.prg&autostart=1"
+  src="https://emulator.ac6502.org/embed.html?prg=https://your-site.example/game.prg&autostart=1"
   width="640" height="520"
   allow="autoplay; gamepad; fullscreen"
   style="border: 0"
@@ -159,7 +159,7 @@ after you have uploaded, build it in the host page:
 
 ```html
 <script>
-  const machine = new URL('https://acwright.github.io/6502-EMULATOR/embed.html')
+  const machine = new URL('https://emulator.ac6502.org/embed.html')
   machine.searchParams.set('prg', new URL('game.prg', location.href).href)
   document.querySelector('iframe').src = machine
 </script>
@@ -391,7 +391,7 @@ Convenience only — it builds the URL and sizes the frame. A raw `<iframe>` doe
 the same job with no script at all.
 
 ```html
-<script src="https://acwright.github.io/6502-EMULATOR/embed.js"></script>
+<script src="https://emulator.ac6502.org/embed.js"></script>
 
 <div data-6502-prg="https://your-site.example/hello.prg" data-6502-autostart="1" data-6502-autotype="RUN\r"></div>
 ```
@@ -436,7 +436,7 @@ A bare `data-6502` marks a container that takes only defaults. Call
 
 ## Pinned legacy build
 
-`https://acwright.github.io/6502-EMULATOR/v2/` serves release 2.7.0, the last
+`https://emulator.ac6502.org/v2/` serves release 2.7.0, the last
 2.x release, with BIOS v1.6 and the TMS9918A video. It never changes: it is
 built from the `v2.7.0` tag on every deploy, so the frozen BIOS 1.x
 documentation can go on embedding `/v2/embed.html` and `/v2/embed.js`. It gets
