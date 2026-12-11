@@ -256,7 +256,7 @@ npm run replay:traces                  # replay the traces with no CPU, against 
 ```
 
 `test:picovdp` runs `src/tests/IO/Video.test.ts`, unchanged, against AC6502-PICOVDP's C core through its Node
-adapter, which has to be built first: AC6502-PICOVDP's `docs/DEVELOPMENT.md` says how.
+adapter, which has to be built first: AC6502-PICOVDP's `docs/CONTRIBUTING.md` says how.
 
 For a change to a shared file, `node scripts/check-shared.mjs` (see [Conventions](#conventions)).
 

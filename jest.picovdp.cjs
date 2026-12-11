@@ -10,7 +10,7 @@
 //   PICOVDP_ADDON=/path/to/AC6502-PICOVDP/host/node/Video.cjs npm run test:picovdp
 //
 // PICOVDP_ADDON names the adapter module, which finds its own compiled core; see
-// AC6502-PICOVDP's docs/DEVELOPMENT.md. There is no default, because running `Video.ts` under
+// AC6502-PICOVDP's docs/CONTRIBUTING.md. There is no default, because running `Video.ts` under
 // this name by accident would be a green run that proves nothing.
 //
 // No test is skipped. A test that could only be passed by reaching into the
