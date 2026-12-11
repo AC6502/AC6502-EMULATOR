@@ -811,8 +811,9 @@ export class TMS9918A implements IO {
    * in it, and any change to the palette moves every pixel. This is the frame
    * before that, one byte per pixel, in the same row-major order — so a program
    * that draws the same picture produces byte-identical output here whatever the
-   * palette holds. PLAN.md §3 makes it the strict oracle for the VDP rewrite,
-   * with `buffer` kept beside it as the artifact a human can look at.
+   * palette holds. The VDP rewrite (2026-09) took it as the strict oracle: a
+   * legacy-mode program had to draw byte-identical index frames on the new
+   * card, with `buffer` kept beside it as the artifact a human can look at.
    *
    * A full frame, like `buffer`: written from the back buffer only when a frame
    * completes. Border pixels carry the backdrop index. Live, not a copy —

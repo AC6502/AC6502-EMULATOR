@@ -43,7 +43,7 @@ export interface HeadlessOptions {
   cf?: Uint8Array
   /**
    * How long the CF card stays busy after each reset, in ms (`--cf-busy`).
-   * Default 0, ready at once. Real cards took 426 to 545 ms (BIOS plan B4).
+   * Default 0, ready at once. Real cards took 426 to 545 ms (measured on a KIM, 2026-11-11).
    */
   cfBusyMs?: number
   /** Battery-backed bytes for the clock card, as the app's NVRAM file holds them. */
@@ -83,7 +83,7 @@ export interface HeadlessOptions {
    * RTS/CTS flow control on console input. On by default: input is paced at
    * the line rate and also waits while the machine holds the ACIA's RTS high,
    * as it does from reset until the firmware programs the ACIA.
-   * `--no-flow-control` turns it off, for a far end that ignores RTS: input is
+   * `--peer-rts ignore` turns it off, for a far end that ignores RTS: input is
    * then sent regardless, and whatever arrives while the receiver is off is
    * lost.
    */

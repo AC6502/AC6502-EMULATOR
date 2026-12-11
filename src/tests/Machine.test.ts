@@ -571,8 +571,8 @@ describe('Machine', () => {
   describe('Open bus', () => {
     /**
      * A window no card answers reads back the last byte on the data bus, as on
-     * the board, which has no pull-ups. Measured on a real KIM (BIOS plan,
-     * 2026-11-03): with the sound slot empty, `LDA $981B` reads $98, the
+     * the board, which has no pull-ups. Measured on a real KIM on
+     * 2026-11-03: with the sound slot empty, `LDA $981B` reads $98, the
      * operand's high byte, the byte fetched just before. Reading $00 instead
      * is what hid a probe that found a SID in every empty slot.
      */

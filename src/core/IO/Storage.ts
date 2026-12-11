@@ -120,7 +120,7 @@ export class Storage implements IO {
    *
    * A real card's /RESET is the CPU's, so it starts up when the machine does,
    * power-on or the RESET button alike, and ATA allows it 31 seconds. Measured
-   * on a KIM (BIOS plan B4, 2026-11-11): three cards took 426 to 545 ms, and
+   * on a KIM on 2026-11-11: three cards took 426 to 545 ms, and
    * answered $80 (BSY alone) meanwhile. This is what lets a test show the
    * BIOS's boot probe finding a slow card, or giving up on one that never
    * comes ready. Configuration, like the card's size: not in a snapshot.

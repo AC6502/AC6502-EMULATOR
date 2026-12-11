@@ -149,7 +149,7 @@ export interface Snapshot {
    * snapshot ever written carries it, and the goldens are captured against it.
    *
    * A **banked flash cart** is `BankedCart`'s identity plus what it has written
-   * to itself (`PLAN.md` §6). The reasoning above still holds at 32 KB and
+   * to itself, since 2026-09-21. The reasoning above still holds at 32 KB and
    * stops holding at a megabyte: a 1.4 MB snapshot, against a documented
    * typical of around 140 KB, would make the feature unusable for the thing it
    * is for. So the same image has to be loaded to restore one, checked by
@@ -164,7 +164,7 @@ export interface Snapshot {
   slots: DeviceState[]
 }
 
-/** A banked flash cart, carried by identity and difference (`PLAN.md` §6). */
+/** A banked flash cart, carried by identity and difference. */
 export interface BankedCartState {
   /** The image's length: which of the four flash sizes it is. */
   size: number

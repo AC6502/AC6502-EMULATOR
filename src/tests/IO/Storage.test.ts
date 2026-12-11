@@ -696,7 +696,7 @@ describe('Storage (Compact Flash in IDE Mode)', () => {
 
   /**
    * A real card's /RESET is the CPU's, so it starts up when the machine does.
-   * Three cards measured on a KIM (BIOS plan B4, 2026-11-11) took 426-545 ms
+   * Three cards measured on a KIM on 2026-11-11 took 426-545 ms
    * and answered $80 throughout. `startupMs` lets a test show the BIOS's boot
    * probe finding a slow card, or giving up on one that never comes ready.
    */

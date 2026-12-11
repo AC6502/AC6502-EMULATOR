@@ -736,10 +736,11 @@ describe('textGrid', () => {
 })
 
 /**
- * The oracle the VDP rewrite is measured against (PLAN.md §3).
+ * The oracle the VDP rewrite (2026-09) was measured against: a legacy-mode
+ * program had to draw byte-identical index frames on the new card.
  *
  * These deliberately assert nothing about which RGBA a given index is — that is
- * the palette's business, and Phase 3 replaces it. What they pin is the
+ * the palette's business, and the rewrite replaced it. What they pin is the
  * relationship: the index frame and the RGBA frame describe the same picture,
  * and the index frame says something the RGBA frame cannot.
  */

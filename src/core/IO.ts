@@ -6,7 +6,7 @@ import type { DeviceState } from './DeviceState'
  * The machine then answers with the last byte that crossed the bus (`Machine.bus`),
  * which is what a 65C02 reads from a window nobody answers: the bus has no pull-ups,
  * so it holds the byte before. For `LDA $981B` that is the operand's high byte,
- * `$98`, measured on a real KIM (BIOS plan B1/B3, 2026-11-03).
+ * `$98`, measured on a real KIM on 2026-11-03.
  */
 export const OPEN_BUS = -1
 

@@ -275,7 +275,7 @@ describe('Snapshot', () => {
   })
 
   /**
-   * `PLAN.md` §6. A banked cart is carried by identity and difference, because
+   * A banked cart is carried by identity and difference (2026-09-21), because
    * the honest alternative — the whole image, as a flat cart is carried — is
    * 1.4 MB against a documented typical snapshot of about 140 KB.
    */

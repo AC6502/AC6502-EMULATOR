@@ -821,7 +821,7 @@ describe('Sound (MOS 6581 SID)', () => {
 
 // The SID runs on PHI2 on every newest board (the ACE Rev 1.1, the COB Sound
 // Card, the VCS Output Board), so at 2 MHz its voices rise an octave, as a real
-// SID's do (6502-WORKING P12). The ACE Rev 1.0 as made put it on a fixed 1 MHz
+// SID's do (owner, 2026-11-21). The ACE Rev 1.0 as made put it on a fixed 1 MHz
 // tap instead; that board is not what the emulator models.
 describe('Sound clock follows PHI2', () => {
   const PHI2_1MHZ = 1_000_000
