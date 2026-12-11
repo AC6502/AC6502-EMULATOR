@@ -15,7 +15,7 @@ const LS_KEY_NVRAM = '6502-emulator-nvram'
 /**
  * The one IndexedDB this build opens, and the one store in it.
  *
- * **`DB_VERSION` never moves** (`VDP-PLAN.md` Part 1 §9): a bump runs
+ * **`DB_VERSION` never moves** (since 2026-09-21): a bump runs
  * `onupgradeneeded` against browsers that already hold a CF image, and there is
  * no version of this app that needs a schema change badly enough to risk that.
  * A new persisted thing takes a new *key* in this same store — which is what a
