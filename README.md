@@ -44,6 +44,7 @@ program on a web page. The reference is in this repository:
 - **[docs/DRIVING.md](docs/DRIVING.md):** driving the machine from an agent or a test script, written to be copied
   into your own 6502 project. [examples/](examples/) has the same recipes as scripts, which CI runs.
 - **[docs/DEBUG-PROTOCOL.md](docs/DEBUG-PROTOCOL.md):** the JSON-RPC protocol behind `6502 dbg`.
+- **[docs/FLASH-CART.md](docs/FLASH-CART.md):** what the emulator models of the VCS's Flash Cart, and what it doesn't.
 - **[docs/EMBEDDING.md](docs/EMBEDDING.md):** putting a machine in an `<iframe>` on your own web page.
 - **[docs/MIGRATING.md](docs/MIGRATING.md):** moving a program from the TMS9918A to the PICOVDP, and
   **[docs/VDP-SPEC.md](docs/VDP-SPEC.md)**, the PICOVDP's specification.

@@ -34,8 +34,7 @@ src/
                  index.html and embed.html
   shared/        types, IPC channel names and the AppApi interface
   tests/         the Jest suites, mirroring the tree above
-docs/            the reference, which the README lists; handoff/ is what this emulator asks of AC6502-BIOS,
-                 AC6502-DOCS and AC6502-VCS
+docs/            the reference, which the README lists
 samples/         four cartridges the golden frames are captured from
 examples/        the worked examples, which CI runs
 assets/roms/     the bundled BIOS images

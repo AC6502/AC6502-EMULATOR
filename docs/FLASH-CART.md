@@ -1,18 +1,13 @@
-# What emulator 3.4 guarantees to the Flash Cart
+# The Flash Cart
 
-The AC6502 VCS is getting a banked flash cartridge, and four independent things
-have to agree bit for bit about it: this emulator, the AC6502-PICOCALC port,
-AC6502-DEV's DB Emulator, and the `6502-flash` host tool that drives the Flash
-Helper. **AC6502-VCS `PLAN.md` is the normative copy of all of it** — §1 naming,
-§2 the mapper, §3 the flash command set, §4 the `.sav` container — and nothing
-here re-decides any of it.
-
-This file is the other direction: what a hardware author can rely on when they
-run a cart here before there is silicon, and where this emulator deliberately
-stops short of the chip.
-
-Written from emulator `main` at 3.4.0. It is deleted when the Flash Cart
-rollout closes.
+How this emulator runs the AC6502 VCS's banked flash cartridge: what it models,
+where it deliberately stops short of the chip, and where a cart's saves go.
+**AC6502-VCS
+[`PLAN.md`](https://github.com/AC6502/AC6502-VCS/blob/main/PLAN.md) is the
+specification** (§1 naming, §2 the mapper, §3 the flash command set, §4 the
+`.sav` container), and nothing here changes any of it. The same rules are
+followed by the cartridge itself, the AC6502-PICOCALC port, AC6502-DEV's DB
+Controller, and the `6502-flash` tool that drives the Flash Helper.
 
 ---
 
@@ -81,17 +76,14 @@ did not move.
 - **The Flash Helper is not emulated.** There is no serial transport here and no
   programmer; `6502-flash` lives in AC6502-VCS and talks to a real board.
 - **Open bus reads `$FF`.** Selecting the absent U2 on a one-chip cart reads
-  `$FF` for the whole window. That is the rollout's agreed simplification, not a
-  measurement, and it is recorded in AC6502-DOCS `ACCURACY.md`.
-- **The busy window is counted in CPU cycles, not in wall time.** The plan states
+  `$FF` for the whole window. That is a simplification every emulator of the
+  cart shares, not a measurement, and it is recorded in AC6502-DOCS `ACCURACY.md`.
+- **The busy window is counted in CPU cycles, not in wall time.** `PLAN.md` states
   the windows in microseconds at 1 MHz and the machine hands the cart its raw
   cycle count. At 1 MHz, the standard, a cycle is a microsecond; at 2 MHz the
   window is half as long in wall time. The window exists
   to make a routine that would hang real hardware hang here too, and it does
   that at either clock.
-- **`-1M` has not met silicon**, here or anywhere. Two chips are modeled and
-  AC6502-CRT lays U2 out after `FIXED`; both pass their own tests and neither has
-  been burned. Carry the code; do not claim it.
 
 ## The busy window is the part that earns its keep
 

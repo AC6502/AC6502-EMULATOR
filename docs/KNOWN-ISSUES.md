@@ -37,7 +37,5 @@ needed one yet. `bp`, `reg`, `mem` and `disasm` cover stepping and inspection.
 it and on the TMS9918A alike, give or take [the differences MIGRATING.md lists](MIGRATING.md#programs); Graphics II,
 Multicolor and the F18A's registers belong to the TMS9918A card.
 
-**The `-1M` flash cart has not met silicon.** Two chips are modeled and
-AC6502-CRT lays the second out after the fixed bank; both pass their own tests and
-neither has been burnt. [handoff/6502-VCS.md](handoff/6502-VCS.md) is what this
-emulator guarantees to the hardware and where it stops short of it.
+**The flash cart is modeled, the Flash Helper isn't.** [FLASH-CART.md](FLASH-CART.md) says what the emulator
+models of the cart and where it stops short of the chip.

@@ -140,8 +140,8 @@ Two commands read the register a banked cart is otherwise invisible without —
 
 `samples/flash-cart/` is a worked cartridge: three banks drawn through one
 window, and a byte it programs into its own flash and reads back.
-[handoff/6502-VCS.md](handoff/6502-VCS.md) is what this emulator guarantees
-against the Flash Cart's rules.
+[FLASH-CART.md](FLASH-CART.md) says what this emulator models of the Flash Cart,
+and where it stops short of the chip.
 
 A windowed run does not return until the window closes, which is what makes it
 usable as a build step — assemble, look at it, close it, back to the shell.
