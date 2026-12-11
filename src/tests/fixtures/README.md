@@ -26,7 +26,7 @@ fixture.
 
 | | |
 |---|---|
-| Source | `Developer/Assembly/WIZARDSLAB`, `v1.0.0-3-g7b8f08c` |
+| Source | the WIZARDSLAB repository, `v1.0.0-3-g7b8f08c` |
 | Built with | `make DEBUG=1 -C AC6502` (cc65 `cl65` V2.19 — Git 547d92358) |
 | SHA-256 | `4259b0aa96ecb0b7fd2057d04acbd2d943687cfe09095f963f69f36bba4b9388` |
 | Size | 32768 bytes |
