@@ -18,7 +18,7 @@ concurrency:
 env:
   # The legacy docs (AC6502-DOCS `v1`) embed this build at emulator.ac6502.org/v2/. The URL
   # is a contract: never change LEGACY_REF, LEGACY_SHA or LEGACY_BASE. (It was
-  # emulator.ac6502.org/v2/ until the move; that address redirects here.)
+  # acwright.github.io/6502-EMULATOR/v2/ until the move; that address redirects here.)
   LEGACY_REF: v2.7.0
   LEGACY_SHA: 2de3f7a1587439f577242c5ff6c7b1604ac67751
   LEGACY_BASE: /v2/
