@@ -49,7 +49,7 @@ dbg break list
 # to a machine that has not booted yet is delivered before the BIOS has probed
 # its hardware and set up a console, and the byte then sits unread in the ACIA's
 # receive register — where it blocks every byte behind it. Wait for a prompt
-# before typing; see docs/AGENTS.md.
+# before typing; see docs/DRIVING.md.
 show "6502 dbg wait --serial 'OK' --run turbo"
 dbg wait --serial 'OK' --run turbo --timeout 30s >/dev/null
 

@@ -139,7 +139,7 @@ it otherwise needs `--rom` or `force`, and
 `src/tests/fixtures/BIOS-1.6-emulator-2.7.0.bin` is that image. One from 2.6.x
 (BIOS 1.5) also needs `force`, as it did in 2.7.0. A test loop that
 boots and saves a `ready.state` at the start of each run, as
-[AGENTS.md](AGENTS.md#restore-instead-of-rebooting) recommends, needs no change at
+[DRIVING.md](DRIVING.md#restore-instead-of-rebooting) recommends, needs no change at
 all. Emulator 2.7.0 refuses a version 3 snapshot.
 
 A snapshot of a machine with a video card is about 140 KB, where it was 74 KB; a

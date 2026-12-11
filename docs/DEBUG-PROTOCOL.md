@@ -5,7 +5,7 @@ service on a loopback port. `6502 dbg` and `6502 attach` are clients of it, and
 so is anything else that can make an HTTP request.
 
 This document is the reference. For the *shape* of a useful session, see
-[AGENTS.md](AGENTS.md); for scripts that really run, see
+[DRIVING.md](DRIVING.md); for scripts that really run, see
 [../examples/](../examples/).
 
 - [Turning it on](#turning-it-on)
@@ -555,7 +555,7 @@ machine.
 
 ### state
 
-Whole-machine snapshots. See [AGENTS.md](AGENTS.md#restore-instead-of-rebooting)
+Whole-machine snapshots. See [DRIVING.md](DRIVING.md#restore-instead-of-rebooting)
 for why this is the biggest lever available to a test loop.
 
 | Method | Params | Returns |

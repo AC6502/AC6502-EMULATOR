@@ -32,7 +32,7 @@ can never drift from the app version — it is the same file either way.
 
 Further reading:
 
-- **[AGENTS.md](AGENTS.md)** — how to drive the machine from an agent or
+- **[DRIVING.md](DRIVING.md)** — how to drive the machine from an agent or
   a test script, written to be copied into your own 6502 project
 - **[DEBUG-PROTOCOL.md](DEBUG-PROTOCOL.md)** — the JSON-RPC reference
 - **[examples/](../examples/)** — runnable scripts, exercised by CI
@@ -314,7 +314,7 @@ reachable from every page the user has open. See
   swallow it, and with flow control off it can be lost. The leading CR above is
   fine because it is meant for the splash; with `--pause` or a debug server,
   wait for a prompt first. More traps in
-  [AGENTS.md](AGENTS.md#traps).
+  [DRIVING.md](DRIVING.md#traps).
 
 Exit codes: `0` ran to completion, `1` usage or load error, `2` timed out,
 `130` interrupted.

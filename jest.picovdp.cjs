@@ -2,15 +2,15 @@
 //
 // The firmware project builds this card in portable C, and rather than port the
 // video tests by hand it runs these ones against its core, through an N-API
-// adapter that presents `Video`'s public surface (AC6502-PICOVDP/PLAN.md section 4).
+// adapter that presents `Video`'s public surface (AC6502-PICOVDP's DESIGN.md).
 // This config swaps the module and nothing else: same test file, same helpers,
 // same assertions. A test that passes here and against `Video.ts` is a behavior
 // the two implementations share.
 //
-//   PICOVDP_ADDON=/path/to/6502-PICOVDP/host/node/Video.cjs npm run test:picovdp
+//   PICOVDP_ADDON=/path/to/AC6502-PICOVDP/host/node/Video.cjs npm run test:picovdp
 //
 // PICOVDP_ADDON names the adapter module, which finds its own compiled core; see
-// AC6502-PICOVDP's README. There is no default, because running `Video.ts` under
+// AC6502-PICOVDP's docs/DEVELOPMENT.md. There is no default, because running `Video.ts` under
 // this name by accident would be a green run that proves nothing.
 //
 // No test is skipped. A test that could only be passed by reaching into the

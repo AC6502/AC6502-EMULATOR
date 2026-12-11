@@ -41,7 +41,7 @@ program on a web page. The reference is in this repository:
 - **[docs/APP.md](docs/APP.md):** every control and setting in the app.
 - **[docs/COMMAND-LINE.md](docs/COMMAND-LINE.md):** `6502 run`, `6502 dbg` and `6502 attach`, with a window or
   without, flash carts and their saves, and debugging a running machine.
-- **[docs/AGENTS.md](docs/AGENTS.md):** driving the machine from an agent or a test script, written to be copied
+- **[docs/DRIVING.md](docs/DRIVING.md):** driving the machine from an agent or a test script, written to be copied
   into your own 6502 project. [examples/](examples/) has the same recipes as scripts, which CI runs.
 - **[docs/DEBUG-PROTOCOL.md](docs/DEBUG-PROTOCOL.md):** the JSON-RPC protocol behind `6502 dbg`.
 - **[docs/EMBEDDING.md](docs/EMBEDDING.md):** putting a machine in an `<iframe>` on your own web page.
@@ -61,8 +61,9 @@ npm run dev     # the desktop app, reloading as you edit
 npm test
 ```
 
-[CLAUDE.md](CLAUDE.md) is for anyone changing the emulator: the test suites, the CPU conformance suites, the golden
-frames, building the installers and the web version, the layout of the source, and the rules the code is held to.
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** for anyone changing the emulator: the CPU core, the device
+  models, the video card and the golden frames, the files kept identical with the KIMULATOR, the checks and the
+  conformance suites, and building the installers.
 
 ## Related
 

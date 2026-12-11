@@ -45,7 +45,7 @@ SIXTY502=6502 bash examples/run-all.sh
 ```
 
 Two notes that will save time, both of them real machine behaviour rather than
-emulator quirks — see [../docs/AGENTS.md](../docs/AGENTS.md) for the rest:
+emulator quirks — see [../docs/DRIVING.md](../docs/DRIVING.md) for the rest:
 
 - **Wait for a prompt before typing.** Input delivered to a machine that has not
   finished booting arrives before the BIOS has set up a console, and the byte
