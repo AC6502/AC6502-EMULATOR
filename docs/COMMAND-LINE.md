@@ -275,7 +275,7 @@ reachable from every page the user has open. See
 - **A long paste into BASIC is safe on both bundled ROMs.** It once was not:
   raising RTS turns the R6551's transmitter off (below), so firmware that raised
   it and then echoed a character waited for good — on the board as here. AC6502-BIOS
-  `v1.6` (`BIOS.bin`) and `v2.0.1` (`BIOS2.bin`) fix it, and `v1.6` and `v2.0.2`
+  `v1.6` (`BIOS.bin`) and `v2.0.1` (`BIOS2.bin`) fix it, and `v1.8` and `v2.2.0`
   are what is bundled: the serial output path lowers RTS around each byte, declines to send
   at all while the input buffer is over its high mark, never laps the input ring,
   and reads the data register only when a byte is really there. With flow control

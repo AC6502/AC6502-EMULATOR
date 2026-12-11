@@ -18,8 +18,8 @@ The short version:
 
 - **Choose the card.** It is named the same way everywhere: `--vdp`, `vdp=`,
   `AppSettings.vdp`, a snapshot's `vdp`, `session.info.vdp`. Each card boots its
-  own bundled BIOS: the TMS9918A boots BIOS 1.6, and since 3.1 the PICOVDP boots
-  BIOS 2.0 (in 3.0 it booted 1.6, in its legacy submode). A ROM you name is used
+  own bundled BIOS: the TMS9918A boots BIOS 1.8, and the PICOVDP boots BIOS 2.2
+  (in 3.0 it booted 1.6, in its legacy submode). A ROM you name is used
   as given and never changes the card.
   The default becomes the PICOVDP in a later release of its own, so name the
   card a program needs.

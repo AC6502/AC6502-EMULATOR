@@ -379,8 +379,8 @@ echoed the next character, so `SerialChrout` spun on a TDRE that never set and
 the machine stopped answering. That is what the board does, and it was the
 firmware's bug.
 
-**Neither bundled ROM does any more.** AC6502-BIOS `v1.6` (`BIOS.bin`) and
-`v2.0.2` (`BIOS2.bin`) lower RTS around each byte sent, decline to send while
+**Neither bundled ROM does any more.** AC6502-BIOS `v1.8` (`BIOS.bin`) and
+`v2.2.0` (`BIOS2.bin`) lower RTS around each byte sent, decline to send while
 the input buffer is over its high mark rather than reopen the gate, never lap
 the input ring, and read the data register only when a byte is really there.
 With `flowControl` on a long paste arrives whole; with it off nothing hangs and

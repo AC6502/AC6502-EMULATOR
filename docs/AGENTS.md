@@ -22,9 +22,9 @@ The video card is either of two, picked with `--vdp`: the **TMS9918A**
 (`--vdp tms9918a`, the default), which is what a real ACE runs today, or the
 **AC6502-PICOVDP** of [VDP-SPEC.md](VDP-SPEC.md) (`--vdp picovdp`), which runs
 TMS9918A Text and Graphics I code unmodified but is ahead of the real hardware.
-Each boots its own bundled BIOS: 1.6 on the TMS9918A, and since 3.1 2.0 on the
-PICOVDP, which boots straight to BASIC with no splash or Monitor. The examples
-here use the default card, and so BIOS 1.6. Name the card your program is
+Each boots its own bundled BIOS: 1.8 on the TMS9918A, and 2.2 on the PICOVDP,
+which boots straight to BASIC with no splash or Monitor. The examples here use
+the default card, and so BIOS 1.8. Name the card your program is
 written for — the default will change to `picovdp` in a later release — and see
 [Testing things that draw](#testing-things-that-draw) before trusting a PICOVDP
 picture as evidence that something works on the board. `6502 dbg info` names
@@ -67,6 +67,9 @@ One process in, one answer out. No server, no session.
 
 ```sh
 printf '\rPRINT 6*7\r' | 6502 run --headless --exit-on 'OK[\s\S]*OK' --timeout 20s
+#   -- 6502 BIOS v1.8 --
+#   ENTER=BASIC  ESC=MONITOR
+#
 #   6502 BASIC V2.0
 #   30718 BYTES FREE
 #
@@ -79,8 +82,8 @@ printf '\rPRINT 6*7\r' | 6502 run --headless --exit-on 'OK[\s\S]*OK' --timeout 2
 
 Three details in that command earn their place:
 
-- **The leading `\r`** answers BIOS 1.6's splash, which takes ENTER for BASIC or ESC
-  for the Monitor. Without it you wait out a five-second countdown. (BIOS 2.0, on
+- **The leading `\r`** answers BIOS 1.8's splash, which takes ENTER for BASIC or ESC
+  for the Monitor. Without it you wait out a five-second countdown. (BIOS 2.2, on
   `--vdp picovdp`, has no splash.)
 - **`--exit-on`** stops on a pattern instead of a guessed duration. Two `OK`
   prompts means the line has been run.
@@ -90,7 +93,7 @@ Three details in that command earn their place:
 Add `--json` for a machine-readable result on stderr:
 
 ```sh
-{"reason":"exit-on","cycles":445120,"wallMs":53,"output":"-- 6502 BIOS v1.6 --\r\nENTER=BASIC  ESC=MONITOR\r\n\r\n6502 BASIC V2.0\r\n30718 BYTES FREE\r\n\r\nOK\r\nPRINT 6*7\r\n 42\r\n\r\nOK\r\n"}
+{"reason":"exit-on","cycles":480480,"wallMs":64,"output":"-- 6502 BIOS v1.8 --\r\nENTER=BASIC  ESC=MONITOR\r\n\r\n6502 BASIC V2.0\r\n30718 BYTES FREE\r\n\r\nOK\r\nPRINT 6*7\r\n 42\r\n\r\nOK"}
 ```
 
 With `--exit-on`, `output` holds everything the console printed on the way, so a
@@ -346,14 +349,15 @@ real board does with `CTS EN` moved, not a hang. `6502 dbg lines` shows the pins
 and `6502 dbg lines --cts on` releases it headless. The default, the ACE with
 both jumpers at ground, never does this.
 
-**The splash swallows keystrokes.** BIOS 1.6's takes ENTER or ESC and acts at once;
+**The splash swallows keystrokes.** BIOS 1.8's takes ENTER or ESC and acts at once;
 anything else sent before that choice is made is discarded. Lead with the CR, or
 gate on a prompt.
 
 **Both bundled BIOSes are safe to paste into.** With flow control on, a long
 program pasted into BASIC arrives whole; with it off, lines are lost to overrun
-and the machine stays up. That is AC6502-BIOS `v1.6` (`BIOS.bin`, the TMS9918A's)
-and `v2.0.2` (`BIOS2.bin`, the PICOVDP's), which are what is bundled.
+and the machine stays up. That fix is in AC6502-BIOS `v1.6` and `v2.0.1` and every
+tag since; the bundled `v1.8` (`BIOS.bin`, the TMS9918A's) and `v2.2.0`
+(`BIOS2.bin`, the PICOVDP's) carry it.
 
 It used to deadlock, and a machine running an older ROM still will. Raising RTS
 (command register `$01`) turns an R6551's transmitter off as well as raising the
