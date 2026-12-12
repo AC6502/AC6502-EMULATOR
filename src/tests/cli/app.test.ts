@@ -177,6 +177,14 @@ describe('buildBootConfig', () => {
     )
   })
 
+  // Accepted and ignored, they opened the whole machine and said nothing.
+  it.each([{ empty: 'sound' }, { 'cf-busy': '545ms' }, { vdp: 'picovdp', 'no-vdp-font': true }])(
+    'refuses a machine the app cannot fit: %j',
+    (flags) => {
+      expect(() => buildBootConfig(flags, [])).toThrow(/these only apply to a headless run:\n {2}--/)
+    }
+  )
+
   it('parses --serial-flow and ignores it', () => {
     expect(buildBootConfig({ 'serial-flow': 'none' }, []).settings).toBeUndefined()
     expect(buildBootConfig({ 'serial-flow': 'rtscts' }, []).settings).toBeUndefined()
