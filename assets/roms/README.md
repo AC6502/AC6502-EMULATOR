@@ -98,14 +98,14 @@ use rather than in `KernalInit`, and that bring-up is `InitVideo` followed by a
 clear. `InitVideo` writes register 7 with the display off, and a blanked PICOVDP
 shows that register's low nibble over the whole screen for as long as the font
 load takes, so `COLOR 2,5,12` as the console's first use showed the *old* pen's
-background before settling on border 12 — one frame of the wrong colour.
+background before settling on border 12 — one frame of the wrong color.
 
 Register 7 is write-only, so the Kernal keeps a copy: **`VID_BORDER` at `$039C`**
 is the border the console shows, `$0F` from `KernalInit`, and `InitVideo` writes
 `VID_PEN`'s foreground over it. `VideoSetPen` now stores the pen and the border
 *before* the console is brought up.
 
-Two deliberate behaviour changes follow, and a PICOVDP golden frame may move
+Two deliberate behavior changes follow, and a PICOVDP golden frame may move
 with them:
 
 - The screen a first `COLOR` brings up is cleared in **that** `COLOR`'s pen, so

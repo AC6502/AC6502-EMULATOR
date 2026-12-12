@@ -17,12 +17,12 @@ The picture
 -----------
 
 Full mode — `VMODE` `$4`, 40 × 30 of 8 × 8, edge to edge across the whole
-320 × 240 frame. Both layers 4bpp with a colour byte per cell, sharing one
+320 × 240 frame. Both layers 4bpp with a color byte per cell, sharing one
 pattern table.
 
 | | `LxCTRL` | What it draws |
 |---|:--:|---|
-| **Layer 0** | `$32` | 4bpp per cell, **index 0 opaque** — so it covers the backdrop and nothing shows through it. Five bands of sky over twelve rows of brick, with a grey post every fifth column whose attribute byte carries **b6**: §12 level 4, in front of an ordinary sprite. Scrolls one pixel a frame horizontally and one every eighth vertically. |
+| **Layer 0** | `$32` | 4bpp per cell, **index 0 opaque** — so it covers the backdrop and nothing shows through it. Five bands of sky over twelve rows of brick, with a gray post every fifth column whose attribute byte carries **b6**: §12 level 4, in front of an ordinary sprite. Scrolls one pixel a frame horizontally and one every eighth vertically. |
 | **Layer 1** | `$12` | 4bpp per cell, **index 0 transparent** — every empty cell, and the two pixels either side of each trunk, show layer 0 through. Tree trunks over the lower rows at level 3, and across the top a band alternating two cells of banner (**b6** set, level 6) with two of awning (b6 clear, level 3). Scrolls two pixels a frame: twice layer 0, which is parallax. |
 
 Four sprites, magnified to 16 × 16, stand still while the scenery moves past.
@@ -36,7 +36,7 @@ Each pair is the same sprite twice with one bit changed:
 | 3 | 200, 20 | `$0A` | 2 | Behind the awning as well, which is what slot 2 is being compared against. |
 
 Between them the four levels above the backdrop are all resolved against a
-neighbour, in motion: a sprite is occluded and revealed as a post scrolls across
+neighbor, in motion: a sprite is occluded and revealed as a post scrolls across
 it, which no still picture proves.
 
 The ninth scroll bit
@@ -68,7 +68,7 @@ their bases, like every other geometry's.
 | `$3000` | the sprite attribute table |
 
 The palette is whatever reset left at `$FC00` — §11's default — so a sub-palette
-is a palette row and the attribute bytes read as colour names.
+is a palette row and the attribute bytes read as color names.
 
 Timing
 ------

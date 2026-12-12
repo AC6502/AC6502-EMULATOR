@@ -19,7 +19,7 @@ make view       # hexdump
 The screens
 -----------
 
-All three are Text (`VMODE` `$1`, 40 × 24 of 6 × 8) at 1bpp with a colour byte
+All three are Text (`VMODE` `$1`, 40 × 24 of 6 × 8) at 1bpp with a color byte
 per cell (`L0CTRL` `$30`): a title on row 1, white on dark blue, and the 256
 characters in a 16 × 16 grid, one of eight inks on black a row. The name table
 is at `$0000` and the attribute table at `$0400`, both below the font.

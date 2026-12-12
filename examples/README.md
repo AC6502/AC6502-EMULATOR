@@ -16,7 +16,7 @@ the thing described — not merely that the command exited zero.
 | Example | What it shows |
 |---|---|
 | [01-run-a-basic-line.sh](01-run-a-basic-line.sh) | One process in and out: boot, run a line of BASIC, read the answer, branch on the exit code |
-| [02-debug-a-program.sh](02-debug-a-program.sh) | Load a routine, break on it, step through it, then patch it in place and watch the behaviour change |
+| [02-debug-a-program.sh](02-debug-a-program.sh) | Load a routine, break on it, step through it, then patch it in place and watch the behavior change |
 | [03-snapshot-per-test.sh](03-snapshot-per-test.sh) | Boot once, save at the prompt, restore before each test case — and prove the rollback is real |
 | [04-deterministic-run.sh](04-deterministic-run.sh) | `--rtc` plus an exact cycle budget: byte-identical machines across runs and timezones |
 | [05-raw-protocol.sh](05-raw-protocol.sh) | The same machine driven by `curl`, with no CLI — plus the security guards |
@@ -44,7 +44,7 @@ To point the examples at an installed `6502` instead of the repo build:
 SIXTY502=6502 bash examples/run-all.sh
 ```
 
-Two notes that will save time, both of them real machine behaviour rather than
+Two notes that will save time, both of them real machine behavior rather than
 emulator quirks — see [../docs/DRIVING.md](../docs/DRIVING.md) for the rest:
 
 - **Wait for a prompt before typing.** Input delivered to a machine that has not

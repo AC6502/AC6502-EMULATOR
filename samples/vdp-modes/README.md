@@ -19,9 +19,9 @@ The screens
 
 | | `VMODE` | Geometry | `L0CTRL` | What it shows |
 |---|:--:|---|:--:|---|
-| **Text** | `$1` | 40 × 24 of 6 × 8 | `$30` | 1bpp with a colour byte **per cell** — the fourteen visible colours of palette row 0 as backgrounds along the title, as foregrounds under it, and a diagonal wash over the whole character set. Legacy Text mode fetches no attribute at all and paints the screen from `COLOR`; this is the same geometry doing what that one cannot. |
-| **Compact** | `$2` | 32 × 24 of 8 × 8 | `$31` | 2bpp: four colours a cell, sixteen sub-palettes, and flipping on both axes. The grid a Graphics I program lands in, run at four times its colour depth. |
-| **Graphics** | `$3` | 32 × 30 of 8 × 8 | `$32` | 4bpp: sixteen colours a cell. Tile 0 is a sixteen-step ramp and each row takes a different sub-palette, so all 256 palette entries are on screen at once. Every eighth cell sets the attribute's b7 and draws pattern `$100`, past the 256 a name byte can name. |
+| **Text** | `$1` | 40 × 24 of 6 × 8 | `$30` | 1bpp with a color byte **per cell** — the fourteen visible colors of palette row 0 as backgrounds along the title, as foregrounds under it, and a diagonal wash over the whole character set. Legacy Text mode fetches no attribute at all and paints the screen from `COLOR`; this is the same geometry doing what that one cannot. |
+| **Compact** | `$2` | 32 × 24 of 8 × 8 | `$31` | 2bpp: four colors a cell, sixteen sub-palettes, and flipping on both axes. The grid a Graphics I program lands in, run at four times its color depth. |
+| **Graphics** | `$3` | 32 × 30 of 8 × 8 | `$32` | 4bpp: sixteen colors a cell. Tile 0 is a sixteen-step ramp and each row takes a different sub-palette, so all 256 palette entries are on screen at once. Every eighth cell sets the attribute's b7 and draws pattern `$100`, past the 256 a name byte can name. |
 | **Full** | `$4` | 40 × 30 of 8 × 8 | `$3F` | 8bpp with **no attribute fetch**: the pattern byte is the palette index, so there is no attribute table at all. Edge to edge across the whole 320 × 240 frame, no border for the backdrop to show in. |
 
 Sprites are off throughout (`SPRCTRL` b0 clear). They are §10's, the Wizards Lab

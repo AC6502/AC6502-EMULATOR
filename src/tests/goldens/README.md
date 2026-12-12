@@ -30,12 +30,12 @@ One directory per fixture, four files per checkpoint and one trace:
 | `<checkpoint>.json` | registers, mode, status, the name table as text, a VRAM digest — exact |
 | `<checkpoint>.vram.bin` | all 64 KB of VRAM — exact |
 | `<checkpoint>.idx.bin` | the 320 × 240 frame as **palette indices**, one byte per pixel — exact |
-| `<checkpoint>.png` | the same frame as colour, within a tolerance |
+| `<checkpoint>.png` | the same frame as color, within a tolerance |
 | `<fixture>.vdpt.gz` | every port access the program made to the card, timed to the tick — see below |
 
 **The index frame is the oracle.** It is the frame before the palette lookup, so
 it fails on any pixel the renderer puts in the wrong place while being immune to
-the palette itself changing — which Phase 3 did, shifting WIZARDSLAB's colours by
+the palette itself changing — which Phase 3 did, shifting WIZARDSLAB's colors by
 up to 8 a channel as the spec's 12-bit entries replaced the TMS9918's 24-bit
 ones, and not moving a pixel of either index frame. The `.png` is kept beside it,
 within that tolerance, because it is the artifact a person can look at: when an
@@ -57,9 +57,9 @@ The fixtures
 The first two are the oracle proper; they were captured on BIOS 1.x, and since
 emulator 3.1.0 every fixture here boots BIOS 2.0 (`BIOS2.bin`), the PICOVDP's
 ROM. `wizardslab/` did not move for it. `bios/` did: 2.0 has no boot menu, draws
-the AC6502 logo and header, runs Text mode with a colour per cell and scrolls
+the AC6502 logo and header, runs Text mode with a color per cell and scrolls
 with the layer-0 scroll register. Between them, on 1.x, they used everything the
-legacy submode has to keep working: Text and Graphics I, 1bpp patterns coloured per cell
+legacy submode has to keep working: Text and Graphics I, 1bpp patterns colored per cell
 and per pattern group, palette row 0, the vertical-blank flag, sprites, and the
 `$D0` sprite-list terminator. Neither touches anything the rewrite adds, which is
 exactly why they can measure it.
@@ -112,7 +112,7 @@ AC6502-PICOVDP replays only the PICOVDP's, and `record-traces.mjs`,
 These are the "2.x goldens". When first captured on BIOS 1.6 they were byte
 for byte the goldens `bdd1a1e` took on BIOS 1.5 with the pre-rewrite card, all
 28 files, which is the evidence that `TMS9918A.ts` is that card restored. The
-card is frozen in behaviour, so only a TMS9918A bug fix may re-capture them, and
+card is frozen in behavior, so only a TMS9918A bug fix may re-capture them, and
 a change for the PICOVDP or for BIOS 2.x must never move them.
 
 `npm run capture:goldens -- tms9918a/bios` captures one of them by name.
