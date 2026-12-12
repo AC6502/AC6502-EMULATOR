@@ -83,8 +83,7 @@ npm test
 - CPU implementation adapted from [OneLoneCoder's olcNES](https://github.com/OneLoneCoder/olcNES)
 - The video card grew out of a TMS9918 emulation based on [vrEmuTms9918](https://github.com/visrealm/vrEmuTms9918) by Troy Schrapel; its renderer is new
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 

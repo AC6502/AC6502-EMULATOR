@@ -11,7 +11,7 @@ import type { KeyCap } from '../../renderer/src/keyboard/layout'
  * did not come from it: `KeyboardEncoderAttachment` is the emulator's model of
  * the AB Controller and was written years before this layout, from the same
  * hardware. Press a cap's HID code into the encoder and the ASCII that comes out
- * of the port has to be the byte `docs/reference/keyboard-matrix.md` says that
+ * of the port has to be the byte `site/content/reference/keyboard-matrix.md` says that
  * switch sends.
  *
  * That is the whole chain the on-screen keyboard relies on: the component sends

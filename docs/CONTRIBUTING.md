@@ -167,7 +167,7 @@ package ships prebuilt binaries, and electron-builder keeps its own copy.
 The web build needs no step of its own. Every push to `main` builds `dist/web/` (`index.html`, the full emulator,
 and `embed.html`, the [embeddable](EMBEDDING.md) one) and publishes it to
 [emulator.ac6502.org](https://emulator.ac6502.org/) through GitHub Pages (`.github/workflows/deploy.yml`). The same
-workflow builds the frozen 2.7.0 release under `/v2/` for the old documentation; never change the three `LEGACY_`
+workflow builds the frozen 2.7.0 release under `/v2/` for pages that embed it; never change the three `LEGACY_`
 values it pins.
 
 ## Files you don't edit by hand

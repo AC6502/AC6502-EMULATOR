@@ -6,7 +6,7 @@
  *   • `assets/keyboard/keyboard-layout.json` in AC6502-DOCS — the board's KLE
  *     layout. Every position, width, legend and keycap color below is that
  *     file, converted from KLE's cursor-and-offset form to absolute `x`.
- *   • `docs/reference/keyboard-matrix.md` — what the AB Controller sends when a
+ *   • `site/content/reference/keyboard-matrix.md` — what the AB Controller sends when a
  *     switch closes.
  *
  * The byte a cap sends is not guessable from what is printed on it, which is

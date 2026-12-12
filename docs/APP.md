@@ -37,7 +37,7 @@ Because the emulator captures all keystrokes as emulated keyboard input, a norma
 
 The **⌨** button raises the board's own keyboard: the same 67 keys in the same
 places at the same widths as the hardware, taken from
-[the keyboard chapter](https://docs.ac6502.org/using/keyboard) and
+[the keyboard chapter](https://docs.ac6502.org/ace/using/keyboard) and
 [the keyboard matrix](https://docs.ac6502.org/reference/keyboard-matrix).
 
 Presses go in as USB HID codes, so the machine cannot tell it from a real

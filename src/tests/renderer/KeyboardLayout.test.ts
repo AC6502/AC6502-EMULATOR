@@ -12,7 +12,7 @@ import type { KeyCap } from '../../renderer/src/keyboard/layout'
  *
  * Two documents in AC6502-DOCS are the source — `assets/keyboard/keyboard-layout.json`
  * for where the caps are and what is printed on them, and
- * `docs/reference/keyboard-matrix.md` for what each switch sends — and the table
+ * `site/content/reference/keyboard-matrix.md` for what each switch sends — and the table
  * in `keyboard/layout.ts` is a transcription of both. What a transcription gets
  * wrong is a number, so this checks the numbers that have a right answer
  * independent of the table: the caps tile their rows exactly, the letters send
@@ -72,7 +72,7 @@ describe('the 6502 keyboard’s layout', () => {
 
     it('types capitals, because the machine has no lower case', () => {
       // "Letters are always capitals. Shift changes the symbols and the number
-      // row and nothing else." — docs/reference/keyboard-matrix.md.
+      // row and nothing else." — site/content/reference/keyboard-matrix.md.
       const q = capsFor('Q')
       expect(q.code).toBe(0x51)
       expect(byteFor(q, { shift: false, ctrl: false })).toBe(0x51)

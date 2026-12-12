@@ -438,9 +438,8 @@ A bare `data-6502` marks a container that takes only defaults. Call
 
 `https://emulator.ac6502.org/v2/` serves release 2.7.0, the last
 2.x release, with BIOS v1.6 and the TMS9918A video. It never changes: it is
-built from the `v2.7.0` tag on every deploy, so the frozen BIOS 1.x
-documentation can go on embedding `/v2/embed.html` and `/v2/embed.js`. It gets
-no fixes.
+built from the `v2.7.0` tag on every deploy, so a page that embeds
+`/v2/embed.html` and `/v2/embed.js` goes on working. It gets no fixes.
 
 New embeds should use the root, `https://emulator.ac6502.org/`, which follows the current release.
 
