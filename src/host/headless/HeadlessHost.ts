@@ -63,6 +63,12 @@ export interface HeadlessOptions {
   vdp?: VdpModel
 
   /**
+   * False fits a PICOVDP without its built-in font (`--no-vdp-font`; see
+   * `VideoOptions.font`). Default true. The TMS9918A never has one.
+   */
+  vdpFont?: boolean
+
+  /**
    * Slots to leave unpopulated. The machine fits a working card in every slot
    * by default, which means the BIOS's hardware probe always finds everything
    * and its graceful-degradation paths are unreachable — `NO DEVICE`, the
@@ -257,7 +263,12 @@ export class HeadlessHost {
       // to talk serial. Its probe reads back something only a card answers; an
       // Empty slot reads open bus, the probe fails, and console auto-detection
       // picks the ACIA.
-      io8: consoleMode === 'serial' ? new Empty() : createVideoCard(this.vdp)
+      io8:
+        consoleMode === 'serial'
+          ? new Empty()
+          : options.vdpFont === false
+            ? createVideoCard(this.vdp, { font: false })
+            : createVideoCard(this.vdp)
     }
 
     // Emptied last so it wins over the defaults above, and so `--empty video`

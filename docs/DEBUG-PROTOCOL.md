@@ -486,8 +486,8 @@ program asking for Graphics II reports `legacy: "graphics-ii"` beside `geometry:
 flags and the interrupts they stand for, and reading `STAT1` acknowledges every
 latched interrupt, and `video.info` does neither. `STAT5` is the firmware
 version in BCD (`$05`, the spec draft the emulator implements) and `STAT6` the
-capability bits: `$BF`, where b7 is the built-in font of §7; `dbg video` spells
-both out. `ports` holds `a` and `b`, each with `pointer`, `readMode`, `readAhead`,
+capability bits: `$BF`, where b7 is the built-in font of §7, or `$3F` on a card
+fitted without the font (`6502 run --no-vdp-font`); `dbg video` spells both out. `ports` holds `a` and `b`, each with `pointer`, `readMode`, `readAhead`,
 `awaitingCommand` and `payload` — what tells a program that lost track of the
 command flip-flop apart from one whose interrupt handler moved the pointer.
 
@@ -601,6 +601,10 @@ it now stands), and the bundled `BIOS.bin` is the newest of those, so without
 2.6.x (BIOS 1.5) needs `force` as well, as it did in 2.7.0. `force` overrides
 only the ROM check — occasionally right, when replaying a saved state against a
 patched BIOS.
+
+What a card was fitted without is the machine's, not the snapshot's, as the
+serial card's jumpers are: a machine started with `--no-vdp-font` still has no font
+after `state.load`, and one started without the flag still has it.
 
 The ROM is stored by identity (length and CRC-32) rather than content, since the
 host loads it anyway; a cartridge is stored in full, because it can be swapped at

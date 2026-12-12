@@ -45,6 +45,7 @@ export interface LaunchFlags {
   nvram?: string
   console?: string
   vdp?: string
+  'no-vdp-font'?: boolean
   freq?: string
   baud?: string
   'flow-control'?: boolean
@@ -85,6 +86,7 @@ export interface LaunchFlags {
  */
 const HEADLESS_ONLY: { flag: keyof LaunchFlags; why: string }[] = [
   { flag: 'console', why: 'the app always has a video card, so its console is the screen' },
+  { flag: 'no-vdp-font', why: 'the app always fits a whole card; this one is for testing a BIOS from a script' },
   { flag: 'max-cycles', why: 'a window runs until it is closed' },
   { flag: 'timeout', why: 'a window runs until it is closed' },
   { flag: 'exit-on', why: 'a window has no console output to match against' },

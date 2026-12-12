@@ -113,6 +113,7 @@ Branch on `reason` and the exit code, not on the console text.
 6502 run --headless --symbols build/game.lbl   # VICE labels or ca65 .dbg
 6502 run --headless --empty storage         # leave a slot unpopulated
 6502 run --headless --cf-busy 545ms         # a CF card as slow to start as a real one
+6502 run --headless --console video --vdp picovdp --no-vdp-font   # a PICOVDP without its built-in font
 ```
 
 `--empty` is how a test reaches the BIOS's graceful-degradation paths, which are

@@ -357,6 +357,9 @@ const STAT_FIRMWARE_VERSION = 0x05
  */
 const STAT_CAPABILITIES = 0xbf
 
+/** `STAT6` b7, the built-in font (§6): clear on a card made without it (`VideoOptions.font`). */
+const STAT_CAPABILITY_FONT = 0x80
+
 // Register 0 bits
 const TMS_R0_MODE_GRAPHICS_II = 0x02
 
@@ -426,6 +429,21 @@ const FONT_CP437_6X8 = 0x00
  * `L0PAT` = `$01`. Fixed — not `L0PAT` × `$800`, which reset leaves at `$0000`.
  */
 const FONT_RESET_BASE = 0x0800
+
+/** What a card can be made without. The default is the card the spec describes. */
+export interface VideoOptions {
+  /**
+   * Whether the card has the built-in font (§7). Default true.
+   *
+   * `STAT6` b7 stands for all of it (§6): register `$30`, font `$00`, and the
+   * load at reset. So a card without it reads `$3F` there, writes no font to
+   * `$0800` at reset (§15 leaves VRAM undefined there: zero after a power cycle
+   * here, and untouched by a warm reset), and has in `$30` an ordinary reserved
+   * register, which stores what is written and does nothing (§5). Nothing else
+   * differs, `STAT5` included, which gates nothing (§16).
+   */
+  font?: boolean
+}
 
 /** A `FONT` command waiting for vertical blank (§7): the font, and where it goes. */
 interface FontLoad {
@@ -863,6 +881,14 @@ export class Video implements IO {
   private fontLoads: (FontLoad | null)[] = [null, null]
 
   /**
+   * Whether this card has the built-in font (`VideoOptions.font`).
+   *
+   * Which card is fitted rather than its state, like the serial card's jumpers:
+   * neither reset nor serialized.
+   */
+  private readonly hasFont: boolean
+
+  /**
    * The palette (§11) as expanded RGBA, four bytes an entry.
    *
    * The palette itself lives in VRAM, in a 512-byte window at `PALBASE`; this is
@@ -1034,7 +1060,8 @@ export class Video implements IO {
    * palette. A `Video` that had never been reset would render every pixel
    * through 256 entries of black, which is not a state the hardware has.
    */
-  constructor() {
+  constructor(options: VideoOptions = {}) {
+    this.hasFont = options.font ?? true
     this.installDefaultPalette()
     this.installFont(FONT_CP437_6X8, FONT_RESET_BASE)
     // Display line 0 of the reset geometry (§18: the phase at power-on is
@@ -1260,7 +1287,7 @@ export class Video implements IO {
       case 5:
         return STAT_FIRMWARE_VERSION
       case 6:
-        return STAT_CAPABILITIES
+        return this.hasFont ? STAT_CAPABILITIES : STAT_CAPABILITIES & ~STAT_CAPABILITY_FONT
       case 7:
         return this.overflowSprite
       // `STAT8`-`STAT15`, the collision bitmap (§6): bit *s* of `STAT(8 + s/8)`
@@ -1518,10 +1545,11 @@ export class Video implements IO {
    * Through `poke`, because §7 says the copy is a VRAM write in every other
    * respect: where it overlaps the palette window the palette cache takes it.
    * It moves no port's pointer or prefetch byte. `base` is at most `$F800`, so
-   * the 2 KB never wraps. Font `$00` is the only one there is.
+   * the 2 KB never wraps. Font `$00` is the only one there is, and a card
+   * without the built-in font has none to write.
    */
   private installFont(id: number, base: number): void {
-    if (id !== FONT_CP437_6X8) return
+    if (!this.hasFont || id !== FONT_CP437_6X8) return
     for (let offset = 0; offset < FONT_6X8_CP437.length; offset++) {
       this.poke((base + offset) & VRAM_MASK, FONT_6X8_CP437[offset]!)
     }
@@ -1536,8 +1564,12 @@ export class Video implements IO {
    * the load replaces any still pending for that layer. Nothing is copied
    * until vertical blank: until then the destination reads what it held, and
    * a write there is overwritten when the load lands.
+   *
+   * On a card without the built-in font `$30` is a reserved register, and
+   * storing the byte is all a write does (§5).
    */
   private commandFont(value: number): void {
+    if (!this.hasFont) return
     const id = value & FONT_ID_MASK
     if (id !== FONT_CP437_6X8) return
     const layer = value & FONT_DESTINATION_LAYER_1 ? LAYER_1 : LAYER_0
@@ -2655,8 +2687,10 @@ export class Video implements IO {
     this.displayLine = readNumber(state, 'displayLine') % TOTAL_SCANLINES
     this.frameReady = readBoolean(state, 'frameReady')
     // Pending `FONT` loads (§7), from VDP-SPEC draft 0.5. An older snapshot has
-    // none to carry, so it restores with nothing waiting for vertical blank.
-    this.fontLoads = readFontLoads(state)
+    // none to carry, so it restores with nothing waiting for vertical blank. A
+    // card without the font has none to load, whatever the snapshot's card had.
+    const fontLoads = readFontLoads(state)
+    this.fontLoads = this.hasFont ? fontLoads : [null, null]
 
     // The register file arrives as bytes, which is the one path into it that
     // does not go through `setRegister`. `IRQEN` b0 is the home of the vblank

@@ -246,6 +246,40 @@ describe('run --vdp', () => {
     }
   })
 
+  it('fits a PICOVDP without its font on --no-vdp-font, and says so', async () => {
+    const spy = jest.spyOn(cards, 'createVideoCard')
+    try {
+      const { code, err } = await withStderr([
+        ...briefly, '--console', 'video', '--vdp', 'picovdp', '--no-vdp-font'
+      ])
+      expect(code).toBe(0)
+      expect((spy.mock.results[0]!.value as Video).peekStatus(6)).toBe(0x3f)
+      expect(err).toContain('6502: headless, video console (picovdp, no font), 1 MHz, turbo')
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('refuses --no-vdp-font where there is no PICOVDP to fit, before booting', async () => {
+    const spy = jest.spyOn(cards, 'createVideoCard')
+    const video = ['--console', 'video']
+    const picovdp = ['--vdp', 'picovdp']
+    try {
+      for (const [flags, message] of [
+        [[...video], '--no-vdp-font: needs --vdp picovdp'],
+        [[...video, '--vdp', 'tms9918a'], '--no-vdp-font: needs --vdp picovdp'],
+        [[...picovdp], '--no-vdp-font: needs --console video'],
+        [[...video, ...picovdp, '--empty', 'video'], '--no-vdp-font: --empty video leaves no video card']
+      ] as const) {
+        await expect(runCommand([...briefly, ...flags, '--no-vdp-font'])).rejects.toThrow(message)
+      }
+      expect(spy).not.toHaveBeenCalled()
+    } finally {
+      spy.mockRestore()
+    }
+    expect(() => buildBootConfig({ vdp: 'picovdp', 'no-vdp-font': true }, [])).toThrow(/--no-vdp-font/)
+  })
+
   it('boots the TMS9918A when no card is named, and names no card on a serial console', async () => {
     const spy = jest.spyOn(cards, 'createVideoCard')
     try {

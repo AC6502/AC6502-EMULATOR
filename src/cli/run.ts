@@ -87,6 +87,9 @@ Headless (--headless)
                             ram1, ram2, rtc, storage, serial, via, sound, video
                             (or io1..io8). Use it to exercise what a program
                             does on a machine that lacks a card.
+  --no-vdp-font             Fit a PICOVDP without its built-in font, so that a BIOS
+                            that relies on the font can be tested without it
+                            (needs --console video --vdp picovdp)
   --cf-busy <duration>      Keep the CF card busy after each reset, as a real
                             one is, e.g. 500ms (default: ready at once)
   --realtime                Pace against the wall clock instead of running flat out
@@ -131,6 +134,11 @@ Notes
   --rom is given: BIOS 1.6 for tms9918a, BIOS 2.0 for picovdp. A ROM never
   picks the card. With --console serial the video
   slot is empty whichever card is named, but the bundled BIOS still follows it.
+
+  --no-vdp-font is a PICOVDP that lacks the font: its capability byte (STAT6)
+  reads $3F instead of $BF, a reset leaves no font in video memory, and the
+  register that loads one does nothing. BIOS 2.x has no character set of its
+  own, so it passes such a card over and takes the serial console instead.
 
   The app the CLI launches is the one that installed it — the shim runs this
   command inside the app's own Electron, so the two can never be different
@@ -236,6 +244,7 @@ Examples
 const OPTIONS = {
   rom: { type: 'string' },
   vdp: { type: 'string' },
+  'no-vdp-font': { type: 'boolean' },
   cart: { type: 'string' },
   'cart-save': { type: 'string' },
   'no-cart-save': { type: 'boolean' },
@@ -399,6 +408,7 @@ export async function runCommand(argv: string[]): Promise<number> {
   const emptySlots = parseEmptySlots(values.empty)
   const screenshotPath = values.screenshot
   if (screenshotPath !== undefined) checkScreenshot(consoleMode, emptySlots)
+  if (values['no-vdp-font']) checkNoVdpFont(vdp, consoleMode, emptySlots)
 
   const programPath = values.program ?? positionals[0]
   const binaries: BinaryLoad[] = (values.bin ?? []).map((spec) => {
@@ -441,6 +451,7 @@ export async function runCommand(argv: string[]): Promise<number> {
     nvram: values.nvram ? readFile(values.nvram, '--nvram') : undefined,
     console: consoleMode as ConsoleMode,
     vdp,
+    ...(values['no-vdp-font'] ? { vdpFont: false } : {}),
     emptySlots,
     frequency: values.freq !== undefined ? parseFrequency(values.freq) : undefined,
     baudRate: values.baud ? parseCount(values.baud, '--baud') : undefined,
@@ -493,7 +504,7 @@ export async function runCommand(argv: string[]): Promise<number> {
     // nobody should have to discover that by debugging a phantom bug.
     process.stderr.write(
       // The card is named only when there is one: a serial console empties io8.
-      `6502: headless, ${consoleMode} console${consoleMode === 'video' ? ` (${vdp})` : ''}, ` +
+      `6502: headless, ${consoleMode} console${consoleMode === 'video' ? ` (${vdp}${values['no-vdp-font'] ? ', no font' : ''})` : ''}, ` +
         `${(host.session.machine.frequency / 1e6).toFixed(0)} MHz` +
         // The serial card only when it is not the ACE with both jumpers at
         // ground: a jumper at the cable is what makes a silent machine likely.
@@ -602,6 +613,28 @@ export function checkScreenshot(consoleMode: string, emptySlots: SlotName[] | un
   }
   if (emptySlots?.includes('io8')) {
     throw new UsageError('--screenshot: --empty video leaves no video card to take one from')
+  }
+}
+
+/**
+ * Refuse `--no-vdp-font` on a machine with no PICOVDP to leave the font out of,
+ * rather than run the test it was given for on some other machine.
+ */
+export function checkNoVdpFont(
+  vdp: VdpModel,
+  consoleMode: string,
+  emptySlots: SlotName[] | undefined
+): void {
+  if (vdp !== 'picovdp') {
+    throw new UsageError('--no-vdp-font: needs --vdp picovdp, because the TMS9918A has no built-in font')
+  }
+  if (consoleMode !== 'video') {
+    throw new UsageError(
+      '--no-vdp-font: needs --console video, because a serial console boots with the video slot empty'
+    )
+  }
+  if (emptySlots?.includes('io8')) {
+    throw new UsageError('--no-vdp-font: --empty video leaves no video card')
   }
 }
 

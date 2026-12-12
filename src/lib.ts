@@ -58,7 +58,7 @@ export {
   VIDEO_STATUS_COUNT,
   VIDEO_PALETTE_ENTRIES
 } from './core/IO/Video'
-export type { VideoMode, VideoGeometryName, LegacyModeName, VideoPortState } from './core/IO/Video'
+export type { VideoMode, VideoGeometryName, LegacyModeName, VideoOptions, VideoPortState } from './core/IO/Video'
 export { TMS9918A, TmsMode, TmsColor } from './core/IO/TMS9918A'
 export { createVideoCard } from './core/IO/createVideoCard'
 export { VDP_MODELS } from './core/IO/VideoCard'

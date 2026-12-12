@@ -394,6 +394,32 @@ describe('HeadlessHost', () => {
       expect(pico.vdp).toBe('picovdp')
       expect(pico.session.machine.io8).toBeInstanceOf(Video)
     })
+
+    /**
+     * BIOS 2.x has no character set, so it only takes a PICOVDP with the font
+     * as its console, and it asks the card: `STAT6` b7, kept in `VDP_CAPS`.
+     * Both machines run the same ROM, so the card is the only difference.
+     */
+    it.each([
+      [true, 0xbf, 0x80],
+      [false, 0x3f, 0x00]
+    ])('lets BIOS 2.x find out whether the PICOVDP has its font (%s)', async (vdpFont, caps, hwVid) => {
+      const BIOS2 = new Uint8Array(readFileSync(join(__dirname, '../../../assets/roms/BIOS2.bin')))
+      const { host: h, read } = host({ rom: BIOS2, console: 'video', vdp: 'picovdp', vdpFont })
+      await h.run('turbo')
+
+      const machine = h.session.machine
+      expect(machine.peek(0x0395)).toBe(caps) // VDP_CAPS
+      expect(machine.peek(0x030d) & 0x80).toBe(hwVid) // HW_PRESENT's HW_VID
+      const screen = machine.video()!.textGrid().join('\n')
+      if (vdpFont) {
+        expect(screen).toMatch(/^AC6502 BIOS v2\./m)
+      } else {
+        // Passed over, so the header and the prompt go to the serial console.
+        expect(screen).not.toContain('BIOS')
+        expect(read()).toMatch(/AC6502 BIOS v2\.[^]*OK/)
+      }
+    })
   })
 
   describe('screenshots', () => {

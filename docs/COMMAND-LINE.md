@@ -58,7 +58,7 @@ one of them:
 | Console     | The video card and the keyboard               | stdin/stdout, or `--console video`            |
 | Speed       | Real time                                     | Flat out, unless `--realtime`                 |
 | Ends when   | The window is closed                          | `--timeout`, `--exit-on`, `--max-cycles`, ^C  |
-| Also has    | `--fullscreen`, `--detach`, `--serial <port>` | `--console`, `--empty`, `--input-after`, `--screenshot`, `--json` |
+| Also has    | `--fullscreen`, `--detach`, `--serial <port>` | `--console`, `--empty`, `--cf-busy`, `--no-vdp-font`, `--input-after`, `--screenshot`, `--json` |
 
 Flags from the wrong column are refused with the reason, rather than accepted
 and quietly ignored.
@@ -90,6 +90,21 @@ The CF card is ready the moment the machine resets, which a real one is not: its
 answering `$80` (busy) meanwhile. `--cf-busy 545ms` makes the emulated card do the
 same after every reset, which is how a test shows the BIOS's boot probe finding a
 slow card, or giving up on one that never comes ready.
+
+The PICOVDP can be fitted without its built-in font. A BIOS that has no character
+set of its own has to check for the font (bit 7 of the card's `STAT6`) before it
+makes the card its console, and `--no-vdp-font` is the card that check is for:
+
+```sh
+6502 run --headless --console video --vdp picovdp --no-vdp-font
+```
+
+`STAT6` reads `$3F` instead of `$BF`, a reset leaves no font at `$0800` in video
+memory, and the `FONT` register (`$30`) stores what is written and loads nothing,
+as a reserved register does ([VDP-SPEC.md](VDP-SPEC.md) §5 to §7). The rest of the
+card is unchanged. BIOS 2.x passes the card over and boots to the serial console,
+with `VDP` missing from its hardware line. The flag needs both `--console video`
+and `--vdp picovdp`, and is refused without them.
 
 ### Flash carts
 
