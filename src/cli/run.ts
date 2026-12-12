@@ -58,10 +58,10 @@ Machine
                             The serial card (default: ace, the ACE's own R6551)
   --cts <ground|cable>      Where CTS EN connects CTS (default: ground); standard, ace
   --dcd <ground|cable>      Where DCD EN connects DCD (default: ground); pro, ace
-  --peer-rts <honour|ignore>
+  --peer-rts <honor|ignore>
                             Whether the console holds its input while the machine
-                            raises RTS (default: honour)
-  --flow-control            Deprecated: --peer-rts honour
+                            raises RTS (default: honor)
+  --flow-control            Deprecated: --peer-rts honor
   --no-flow-control         Deprecated: --peer-rts ignore
   --freq <1|2>              CPU clock in MHz (default: 1, the standard). 2 MHz is
                             untested on most machines. The SID, on the CPU's
@@ -159,7 +159,7 @@ Notes
   is sent regardless, and what reaches the ACIA while its receiver is off
   (command register bit 0 clear, as after a reset) is lost, as on the board.
   --flow-control and --no-flow-control are the older spelling, and still work
-  for this release.
+  for this release. --peer-rts honour still works too, as honor.
 
   --serial-card and the two jumpers are the other half of the handshake: whether
   the far end can stop the machine. On the ACE and the Serial Card, CTS EN at

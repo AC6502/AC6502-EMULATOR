@@ -139,14 +139,16 @@ describe('parseSerialCardFlags', () => {
 })
 
 /**
- * `--peer-rts honour|ignore`, and the deprecated `--[no-]flow-control` that
- * says the same, which still works.
+ * `--peer-rts honor|ignore`, its other spelling `honour`, and the deprecated
+ * `--[no-]flow-control` that says the same. All of them still work.
  */
 describe('parseFlowControlFlags', () => {
   it.each([
     [{}, undefined],
-    [{ 'peer-rts': 'honour' }, true],
     [{ 'peer-rts': 'honor' }, true],
+    [{ 'peer-rts': 'honour' }, true],
+    [{ 'peer-rts': ' Honour ' }, true],
+    [{ 'peer-rts': 'honour', 'flow-control': true }, true],
     [{ 'peer-rts': 'IGNORE' }, false],
     [{ 'flow-control': true }, true],
     [{ 'no-flow-control': true }, false],
@@ -157,11 +159,14 @@ describe('parseFlowControlFlags', () => {
 
   it('refuses a value it does not know, and flags that disagree', () => {
     expect(() => parseFlowControlFlags({ 'peer-rts': 'on' })).toThrow(
-      '--peer-rts: expected "honour" or "ignore", got "on"'
+      '--peer-rts: expected "honor" or "ignore", got "on"'
     )
-    expect(() => parseFlowControlFlags({ 'peer-rts': 'honour', 'no-flow-control': true })).toThrow(
-      '--peer-rts honour and --no-flow-control say opposite things'
-    )
+    // Named as it was typed, whichever spelling that was.
+    for (const spelling of ['honor', 'honour']) {
+      expect(() => parseFlowControlFlags({ 'peer-rts': spelling, 'no-flow-control': true })).toThrow(
+        `--peer-rts ${spelling} and --no-flow-control say opposite things`
+      )
+    }
   })
 })
 

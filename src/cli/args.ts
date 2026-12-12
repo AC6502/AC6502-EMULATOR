@@ -294,10 +294,11 @@ export const SERIAL_FLOW_DEPRECATED =
 
 /**
  * Whether the far end of the console honors the machine's RTS:
- * `--peer-rts honour|ignore`, or the older `--flow-control` /
+ * `--peer-rts honor|ignore`, or the older `--flow-control` /
  * `--no-flow-control`, which say the same and are deprecated in 3.3 but still
- * work. Undefined when none was given, so a caller can fall back to its default
- * (honour) or, in the app, to the saved setting.
+ * work. The value's first spelling, `honour`, still works too. Undefined when
+ * none was given, so a caller can fall back to its default (honor) or, in the
+ * app, to the saved setting.
  *
  * This is the console or pipe, never a real port: a real device honors RTS or
  * not by itself.
@@ -317,13 +318,13 @@ export function parseFlowControlFlags(values: {
 
   const normalized = text.trim().toLowerCase()
   const honors =
-    normalized === 'honour' || normalized === 'honor'
+    normalized === 'honor' || normalized === 'honour'
       ? true
       : normalized === 'ignore'
         ? false
         : null
   if (honors === null) {
-    throw new UsageError(`--peer-rts: expected "honour" or "ignore", got "${text}"`)
+    throw new UsageError(`--peer-rts: expected "honor" or "ignore", got "${text}"`)
   }
   if (legacy !== undefined && legacy !== honors) {
     throw new UsageError(

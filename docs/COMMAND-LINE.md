@@ -156,11 +156,11 @@ usable as a build step — assemble, look at it, close it, back to the shell.
 **Anything the Settings panel configures, the command line can set too** —
 `--vdp`, `--freq` (`1` or `2`, MHz), `--cf`, `--nvram`, `--baud`, `--serial-config` (framing, as `8N1`
 or `7E2`), `--serial-card` (`standard`, `pro` or `ace`) with its jumpers `--cts`
-and `--dcd` (`ground` or `cable`), and `--peer-rts` (`honour` or `ignore`; the
-older `--[no-]flow-control` still works). `--serial-flow` is deprecated and
-ignored: a port opens without the OS's own RTS/CTS, and the machine drives the
-port's RTS itself. They show up in the panel as the values in effect, but apply to that
-launch alone: nothing is written to your saved settings, and what you change in
+and `--dcd` (`ground` or `cable`), and `--peer-rts` (`honor` or `ignore`; the
+spelling `honour` and the older `--[no-]flow-control` still work).
+`--serial-flow` is deprecated and ignored: a port opens without the OS's own
+RTS/CTS, and the machine drives the port's RTS itself. They show up in the panel
+as the values in effect, but apply to that launch alone: nothing is written to your saved settings, and what you change in
 the panel afterwards persists exactly as it always did. The machine does write
 back to a `--cf` or `--nvram` image as it would to any card, so point those at a
 copy of anything you want kept byte for byte.

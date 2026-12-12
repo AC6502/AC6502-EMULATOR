@@ -170,6 +170,8 @@ describe('buildBootConfig', () => {
       serialCard: { card: 'standard', jumpers: { cts: 'cable' } }
     })
     expect(buildBootConfig({ 'peer-rts': 'ignore' }, []).settings).toEqual({ flowControl: false })
+    expect(buildBootConfig({ 'peer-rts': 'honor' }, []).settings).toEqual({ flowControl: true })
+    expect(buildBootConfig({ 'peer-rts': 'honour' }, []).settings).toEqual({ flowControl: true })
     expect(() => buildBootConfig({ 'serial-card': 'pro', cts: 'ground' }, [])).toThrow(
       /the Serial Card Pro has no CTS jumper/
     )
