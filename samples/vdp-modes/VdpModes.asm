@@ -712,7 +712,7 @@ Title0:
   .byte "  AC6502-PICOVDP  VMODE $1: TEXT MODE   "
 Title0End:
 Title1:
-  .byte "  40 x 24 of 6 x 8, a colour per cell   "
+  .byte "   40 x 24 of 6 x 8, a color per cell   "
 Title1End:
 
 .assert (Title0End - Title0) = 40, error, "title line 0 is not 40 columns"
