@@ -523,13 +523,16 @@ async function resetROM() {
 
 // ── Video card ────────────────────────────────────────────────────────────────
 
-/** Named with the BIOS each card boots, so the label moves when BIOS 2 is bundled. */
+/**
+ * Named with the BIOS line each card boots, not its release, so a newly bundled
+ * 1.x or 2.x needs no change here.
+ */
 const vdpOptions: { model: VdpModel; label: string }[] = [
-  { model: 'tms9918a', label: 'TMS9918A (BIOS 1.6)' },
+  { model: 'tms9918a', label: 'TMS9918A (BIOS 1.x)' },
   {
     model: 'picovdp',
     label: BUNDLED_ROM.picovdp === BUNDLED_ROM.tms9918a
-      ? 'AC6502-PICOVDP (BIOS 1.6 in legacy mode)'
+      ? 'AC6502-PICOVDP (BIOS 1.x in legacy mode)'
       : 'AC6502-PICOVDP (BIOS 2.x)'
   }
 ]

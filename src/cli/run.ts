@@ -131,7 +131,7 @@ Notes
   about a headless run. Without --peer-rts the app uses its saved setting.
 
   --vdp picks the video card, and with it the bundled BIOS a run boots when no
-  --rom is given: BIOS 1.6 for tms9918a, BIOS 2.0 for picovdp. A ROM never
+  --rom is given: BIOS 1.x for tms9918a, BIOS 2.x for picovdp. A ROM never
   picks the card. With --console serial the video
   slot is empty whichever card is named, but the bundled BIOS still follows it.
 
@@ -151,11 +151,11 @@ Notes
   — it is the reading on the emulated clock's face, not an instant — and the
   clock still advances from there in emulated time.
 
-  On tms9918a, BIOS 1.6's splash takes ENTER for BASIC or ESC for the Monitor
+  On tms9918a, BIOS 1.x's splash takes ENTER for BASIC or ESC for the Monitor
   and acts on it at once, so a leading CR skips the countdown entirely.
   Anything sent before that choice is made gets swallowed by the boot menu —
   lead with the CR, or hold input back with --input-after until a prompt
-  appears. On picovdp, BIOS 2.0 has no splash and no Monitor: it boots
+  appears. On picovdp, BIOS 2.x has no splash and no Monitor: it boots
   straight to BASIC.
 
   The console honors the machine's RTS by default, as a terminal set up for
@@ -227,13 +227,13 @@ Examples
   # The same on the AC6502-PICOVDP card instead of the TMS9918A.
   6502 run --headless --console video --vdp picovdp --cart build/game.crt --screenshot game.png
 
-  # Straight into BASIC, run a line, stop at the next prompt (BIOS 1.6).
+  # Straight into BASIC, run a line, stop at the next prompt (BIOS 1.x).
   printf '\\rPRINT 2+2\\r' | 6502 run --headless --exit-on 'OK[^]*OK' --timeout 10s
 
-  # The same on BIOS 2.0, which needs no CR to leave a splash.
+  # The same on BIOS 2.x, which needs no CR to leave a splash.
   printf 'PRINT 2+2\\r' | 6502 run --headless --vdp picovdp --exit-on 'OK[^]*OK' --timeout 10s
 
-  # Straight into BIOS 1.6's machine-code Monitor.
+  # Straight into BIOS 1.x's machine-code Monitor.
   printf '\\x1b' | 6502 run --headless --timeout 10s
 
   # Serve a debugger, paused at reset, with symbols loaded — windowed or not.
