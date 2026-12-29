@@ -71,6 +71,14 @@ describe('RTC', () => {
 			expect(rtc.read(0x03)).toBe(0x07)
 		})
 
+		// Measured on an ACE with an RTC Adapter 1.1, 2026-12-29: $40, $59 and $99 read back $00, $19 and $19
+		it('should keep only the six bits a century has', () => {
+			for (const [written, kept] of [[0x20, 0x20], [0x39, 0x39], [0x40, 0x00], [0x59, 0x19], [0x80, 0x00], [0x99, 0x19]]) {
+				rtc.write(0x07, written!)
+				expect(rtc.read(0x07)).toBe(kept)
+			}
+		})
+
 		it('should clear control flags on Control A read', () => {
 			rtc.reset(true)
 			const first = rtc.read(0x0e)

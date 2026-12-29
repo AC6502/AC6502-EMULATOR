@@ -473,7 +473,7 @@ export class RTC implements IO {
         this.markUserTimeWrite()
         break
       case 0x07:
-        this.userCentury = data
+        this.userCentury = data & 0x3F // bits 7 and 6 don't exist, and read back 0
         this.markUserTimeWrite()
         break
       case 0x08:
