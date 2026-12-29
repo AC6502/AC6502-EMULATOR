@@ -26,14 +26,15 @@ console boots, since the BIOS's own console auto-detection finds no video card
 and routes everything to the ACIA.
 
 - **Source** — the AC6502-BIOS repository, `BIOS.bin` at tag
-  **`v1.8`** (`932021a429bf2c9cdc3a9cbd6a974bef9268e183`, 2026-11-23), branch
+  **`v1.9`** (`382dd25dbd92e1cc79c9d9e15e874afe36e40c4d`, 2026-12-29), branch
   `v1.x`
-- **Version string** — `6502 BIOS v1.8`
-- **SHA-256** — `0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51`
+- **Version string** — `6502 BIOS v1.9`
+- **SHA-256** — `0c33cdbf62e9d8d3455825692df7ff655789ee1717500b62d595c565dacc4195`
 
-1.8 is the three changes below, on top of 1.7; every 1.6 routine address still
-holds. Earlier images this repository bundled, newest first: 1.7 at `387d29d`
-(`49be5865…`), the two probes further down; 1.6 at `8acb4fc`
+1.9 is the four fixes below, on top of 1.8; every 1.6 routine address still
+holds. Earlier images this repository bundled, newest first: 1.8 at `932021a`
+(`0343d53e…`), the three changes further down; 1.7 at `387d29d` (`49be5865…`),
+the two probes after them; 1.6 at `8acb4fc`
 (`4b4154af…`), the last of its in-place reissues, always as 1.6 and always with
 the same banner; `f858890`
 (`29ed506f…`), the serial output path dropping RTS around each byte; `27bd4e0`
@@ -47,18 +48,34 @@ other ROM.
 
 The 2.x BIOS, what the **PICOVDP** boots.
 
-- **Source** — the same repository, `BIOS.bin` on `main` at tag **`v2.2.0`**
-  (`1603ed1b7316a27b5b29ec894a181cf7ff1ac4fd`, 2026-11-23)
-- **Version string** — `AC6502 BIOS v2.2`
-- **SHA-256** — `ff71d4182e9810932205645383e831dc50f5c2f84edeec5512dc42f351b62181`
+- **Source** — the same repository, `BIOS.bin` on `main` at tag **`v2.3.0`**
+  (`b40ccd8637504395066e62defa32746f2f535734`, 2026-12-29)
+- **Version string** — `AC6502 BIOS v2.3`
+- **SHA-256** — `b123322bbbe026a8ce0d914545df80173a4cda2f731860e052d6e107d20dad44`
 
 The banner has no patch field, so `v2.0`, `v2.0.1` and `v2.0.2` all read `v2.0`
 and only the digest told them apart. Earlier images this repository bundled,
-newest first: `v2.1.0` (`6f9e137`, sha256 `991ba3c2…`), the two probes further
-down; `v2.0.2` (`bd476a8`, sha256 `7a71252d…`), the border a first
+newest first: `v2.2.0` (`1603ed1`, sha256 `ff71d418…`), the serial mirror and two
+fixes; `v2.1.0` (`6f9e137`, sha256 `991ba3c2…`), the two probes further down; `v2.0.2` (`bd476a8`, sha256 `7a71252d…`), the border a first
 `COLOR` shows (below); `v2.0.1` (`62254c1`, sha256 `f5fb454b…`), which fixed
 serial flow control; and `v2.0` (`b185e37`, sha256 `4702fad7…`), which
 deadlocked on a long paste over the serial console.
+
+## Four fixes, in both, and a cursor in 2.x
+
+`v1.9` and `v2.3.0` have the same four fixes:
+
+- **BASIC no longer takes leftover RAM for a program** after a power-on
+  (AC6502-BIOS issue #7). This emulator's RAM starts as zeros, so it never showed.
+- **`JOY()` adds no false keys** on a machine with no keyboard encoder (issue #6).
+- **`SETDATE` refuses a century over 39**, which the clock can't hold (issue #8).
+- **A comparison keeps its sign** while its right side is worked out:
+  `PRINT 3>(1=1)` gave 0 and gives -1 (issue #9).
+
+`v2.3.0` also **blinks a cursor** where the next character goes, at BASIC's prompt
+and at `INPUT`: 30 pictures on and 30 off. So a screen that waits for a key is two
+different pictures, and a capture of one depends on the cycle it is taken at. It
+uses `$0320–$0323`.
 
 ## A direct GOTO, the DS1501, and the serial mirror, in both
 

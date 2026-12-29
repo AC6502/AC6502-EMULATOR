@@ -30,15 +30,14 @@ const ROOT = join(__dirname, '../..')
 const ROMS = [
   {
     file: 'BIOS.bin',
-    // AC6502-BIOS tag v1.8 (932021a429bf2c9cdc3a9cbd6a974bef9268e183) — the 1.x line: 1.7, plus a
-    // direct GOTO that runs, the DS1501's Crystal Select bit cleared, and the serial mirror
-    sha256: '0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51',
+    // AC6502-BIOS tag v1.9 (382dd25dbd92e1cc79c9d9e15e874afe36e40c4d) — the 1.x line: 1.8, plus four fixes
+    sha256: '0c33cdbf62e9d8d3455825692df7ff655789ee1717500b62d595c565dacc4195',
     banner: /6502 BIOS v1\.\d+/
   },
   {
     file: 'BIOS2.bin',
-    // AC6502-BIOS tag v2.2.0 (1603ed1b7316a27b5b29ec894a181cf7ff1ac4fd) — v2.1.0, plus the same three changes as 1.8
-    sha256: 'ff71d4182e9810932205645383e831dc50f5c2f84edeec5512dc42f351b62181',
+    // AC6502-BIOS tag v2.3.0 (b40ccd8637504395066e62defa32746f2f535734) — v2.2.0, plus the same four fixes as 1.9, and a cursor
+    sha256: 'b123322bbbe026a8ce0d914545df80173a4cda2f731860e052d6e107d20dad44',
     banner: /AC6502 BIOS v2\.\d+/
   }
 ]
