@@ -144,11 +144,11 @@
     0,
     0
   ],
-  "vramSha256": "2f82cecb6a13016e230dca831d87060f5193ff2dde4f0359b76f8744685bb34b",
+  "vramSha256": "78f1d4bec9bfd365a8f74a3dd3ae1c32cc10080e1311d106910ecd207ca3e423",
   "textGrid": [
     "        █ █ █▄▄ █▄█ ▄▄█ █▄█ █▄▄         ",
     "                                        ",
-    "AC6502 BIOS v2.2                        ",
+    "AC6502 BIOS v2.3                        ",
     "BASIC v2.0 30718 BYTES FREE             ",
     "RAM RTC CF SER VIA SID VDP              ",
     "                                        ",
