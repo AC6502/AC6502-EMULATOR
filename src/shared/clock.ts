@@ -1,17 +1,16 @@
 /**
  * PHI2, the CPU clock: 1 MHz, the AC6502's standard, or 2 MHz.
  *
- * Every machine in the family is drawn, built and tested at 1 MHz. 2 MHz is an
- * ACE Rev 1.1's PHI2 SELECT option, at the builder's risk: on the bench
- * (AC6502-ACE, 2026-11-11) an ACE read its RAM clean at 2 MHz with the Hitachi
- * HM62256LP-70 at U7 that its parts list now orders (2026-11-28), on the
- * 74HC00 at U14, where an Alliance AS6C62256 misread. No other machine is
- * cleared for it. So the emulator offers it as a Setting with a note beside
- * it, and on the command line, but never on the control bar, where a toggle
- * presented it as tested and expected (3.5 removed that toggle).
+ * Every machine in the family is drawn and built for 1 MHz, and programs are
+ * written for it. An ACE has a jumper for 2 MHz; the others would need another
+ * oscillator. With the RAM their parts lists order, an ACE, a KIM, a VCS and a
+ * COB have each run the bench tests clean at 2 MHz (AC6502-ACE's
+ * `Bench/2MHZ.md`, 2027-01-01). So the emulator offers it as a Setting with a
+ * note beside it, and on the command line, but never on the control bar, where
+ * a toggle presented it as expected (3.5 removed that toggle).
  *
- * The note says only that 2 MHz is untested and what it changes here. It names
- * no board, revision or part: the emulator's Settings are not the place for
+ * The note says only what 1 MHz is and what 2 MHz changes here (owner,
+ * 2027-01-01). It names no board, revision or part: the emulator's Settings are not the place for
  * build notes, which belong in each board's own documentation (owner,
  * 2026-11-21).
  */
@@ -25,7 +24,7 @@ export const DEFAULT_FREQUENCY = CLOCK_1MHZ
 
 /** What the Settings panel, `--help` and the docs say beside the choice. */
 export const CLOCK_NOTE =
-  '1 MHz is the AC6502 standard, and every machine is tested at it. 2 MHz is untested on most machines. ' +
+  '1 MHz is the AC6502 standard, and programs are written for it. ' +
   'At 2 MHz the SID, which runs on the CPU’s clock, plays an octave higher.'
 
 /** True for a clock this emulator runs at. */

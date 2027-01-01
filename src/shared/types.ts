@@ -268,7 +268,7 @@ export interface AppSettings {
  * loses the field, and one that said 2 MHz runs at 1 MHz like any other.
  *
  * 5 (3.7): `frequency` came back, as a Setting with a note (owner, 2026-11-21):
- * 2 MHz is a builder's option on an ACE Rev 1.1, untested elsewhere. Every
+ * 2 MHz is an option, and 1 MHz the standard. Every
  * older file starts at 1 MHz, a version 3 file's 2 MHz included, since that was
  * chosen from a toolbar toggle that presented 2 MHz as tested. From version 5
  * a saved choice is kept.

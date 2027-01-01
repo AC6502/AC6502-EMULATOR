@@ -63,9 +63,9 @@ Machine
                             raises RTS (default: honor)
   --flow-control            Deprecated: --peer-rts honor
   --no-flow-control         Deprecated: --peer-rts ignore
-  --freq <1|2>              CPU clock in MHz (default: 1, the standard). 2 MHz is
-                            untested on most machines. The SID, on the CPU's
-                            clock, plays an octave higher at 2
+  --freq <1|2>              CPU clock in MHz (default: 1, the standard,
+                            which programs are written for). The SID, on the
+                            CPU's clock, plays an octave higher at 2
   --rtc <iso8601>           Fix what the clock reads instead of using wall time
 
 Execution

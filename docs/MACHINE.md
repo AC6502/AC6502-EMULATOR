@@ -41,7 +41,7 @@ with the **TMS9918A** video card unless another is chosen. The card's bundled
 
 | Component | Details |
 |---|---|
-| **CPU** | W65C02S, cycle-accurate, IRQ / NMI, full opcode set including the `WAI` / `STP` halt states. 1 MHz, the AC6502 standard; 2 MHz in Settings or with `--freq 2`, untested on most machines |
+| **CPU** | W65C02S, cycle-accurate, IRQ / NMI, full opcode set including the `WAI` / `STP` halt states. 1 MHz, the AC6502 standard; 2 MHz in Settings or with `--freq 2` |
 | **RAM** | 32 KB system RAM + 2 × optional expansion banks |
 | **ROM** | 32 KB (BIOS bundled, one per video card: 1.9 for the TMS9918A, 2.3.0 for the PICOVDP; replaceable via Load ROM) |
 | **Video** | Either of two cards (`--vdp`). **TMS9918A** (the default) — the card of emulator 2.x: Text, Graphics I, Graphics II and Multicolor, 32 sprites, 16 KB VRAM. **AC6502-PICOVDP** — a superset of the TMS9918A's Text and Graphics I: two tile layers at 1/2/4/8 bpp, four display modes up to 320×240, 64 sprites (up to 32 per line), 256 colors from 4096, hardware scrolling, scanline interrupts, 64 KB VRAM, and a built-in CP437 font loaded at reset (spec draft 0.5). See [VDP-SPEC.md](VDP-SPEC.md) |
